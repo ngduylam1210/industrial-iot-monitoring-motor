@@ -1,0 +1,86 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.12.1
+2 info using node@v24.15.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:D:\HK1_Nam5\Du-an-cua-toi\motor_INA219_roadmap\embedded_motor_roadmap\dashboard\.npmrc
+5 silly config load:file:C:\Users\HP\.npmrc
+6 silly config load:file:C:\Users\HP\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install"
+9 verbose logfile logs-max:10 dir:D:\HK1_Nam5\Du-an-cua-toi\motor_INA219_roadmap\embedded_motor_roadmap\dashboard\.npm-cache\_logs\2026-11-08T01_25_42_054Z-
+10 verbose logfile D:\HK1_Nam5\Du-an-cua-toi\motor_INA219_roadmap\embedded_motor_roadmap\dashboard\.npm-cache\_logs\2026-11-08T01_25_42_054Z-debug-0.log
+11 silly logfile done cleaning log files
+12 http fetch GET https://registry.npmjs.org/npm attempt 1 failed with ECONNREFUSED
+13 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+14 silly idealTree buildDeps
+15 silly fetch manifest @fontsource/be-vietnam-pro@^5.2.8
+16 silly packumentCache full:https://registry.npmjs.org/@fontsource%2fbe-vietnam-pro cache-miss
+17 http fetch GET https://registry.npmjs.org/@fontsource%2fbe-vietnam-pro attempt 1 failed with ECONNREFUSED
+18 http fetch GET https://registry.npmjs.org/npm attempt 2 failed with ECONNREFUSED
+19 http fetch GET https://registry.npmjs.org/@fontsource%2fbe-vietnam-pro attempt 2 failed with ECONNREFUSED
+20 http fetch GET https://registry.npmjs.org/npm attempt 3 failed with ECONNREFUSED
+21 http fetch GET https://registry.npmjs.org/@fontsource%2fbe-vietnam-pro attempt 3 failed with ECONNREFUSED
+22 silly fetch manifest @radix-ui/react-slot@^1.2.4
+23 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-slot cache-miss
+24 http fetch GET https://registry.npmjs.org/@radix-ui%2freact-slot attempt 1 failed with ECONNREFUSED
+25 http fetch GET https://registry.npmjs.org/@radix-ui%2freact-slot attempt 2 failed with ECONNREFUSED
+26 http fetch GET https://registry.npmjs.org/@radix-ui%2freact-slot attempt 3 failed with ECONNREFUSED
+27 silly fetch manifest @radix-ui/react-tooltip@^1.2.8
+28 silly packumentCache full:https://registry.npmjs.org/@radix-ui%2freact-tooltip cache-miss
+29 http fetch GET https://registry.npmjs.org/@radix-ui%2freact-tooltip attempt 1 failed with ECONNREFUSED
+30 http fetch GET https://registry.npmjs.org/@radix-ui%2freact-tooltip attempt 2 failed with ECONNREFUSED
+31 http fetch GET https://registry.npmjs.org/@radix-ui%2freact-tooltip attempt 3 failed with ECONNREFUSED
+32 silly fetch manifest class-variance-authority@^0.7.1
+33 silly packumentCache full:https://registry.npmjs.org/class-variance-authority cache-miss
+34 http fetch GET https://registry.npmjs.org/class-variance-authority attempt 1 failed with ECONNREFUSED
+35 http fetch GET https://registry.npmjs.org/class-variance-authority attempt 2 failed with ECONNREFUSED
+36 http fetch GET https://registry.npmjs.org/class-variance-authority attempt 3 failed with ECONNREFUSED
+37 silly fetch manifest clsx@^2.1.1
+38 silly packumentCache full:https://registry.npmjs.org/clsx cache-miss
+39 http fetch GET https://registry.npmjs.org/clsx attempt 1 failed with ECONNREFUSED
+40 http fetch GET https://registry.npmjs.org/clsx attempt 2 failed with ECONNREFUSED
+41 http fetch GET https://registry.npmjs.org/clsx attempt 3 failed with ECONNREFUSED
+42 silly fetch manifest lucide-react@^0.468.0
+43 silly packumentCache full:https://registry.npmjs.org/lucide-react cache-miss
+44 http fetch GET https://registry.npmjs.org/lucide-react attempt 1 failed with ECONNREFUSED
+45 http fetch GET https://registry.npmjs.org/lucide-react attempt 2 failed with ECONNREFUSED
+46 http fetch GET https://registry.npmjs.org/lucide-react attempt 3 failed with ECONNREFUSED
+47 silly fetch manifest react@^19.0.0
+48 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+49 http fetch GET https://registry.npmjs.org/react attempt 1 failed with ECONNREFUSED
+50 http fetch GET https://registry.npmjs.org/react attempt 2 failed with ECONNREFUSED
+51 http fetch GET https://registry.npmjs.org/react attempt 3 failed with ECONNREFUSED
+52 silly fetch manifest react-dom@^19.0.0
+53 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+54 http fetch GET https://registry.npmjs.org/react-dom attempt 1 failed with ECONNREFUSED
+55 http fetch GET https://registry.npmjs.org/react-dom attempt 2 failed with ECONNREFUSED
+56 http fetch GET https://registry.npmjs.org/react-dom attempt 3 failed with ECONNREFUSED
+57 silly fetch manifest recharts@^3.0.0
+58 silly packumentCache full:https://registry.npmjs.org/recharts cache-miss
+59 http fetch GET https://registry.npmjs.org/recharts attempt 1 failed with ECONNREFUSED
+60 http fetch GET https://registry.npmjs.org/recharts attempt 2 failed with ECONNREFUSED
+61 http fetch GET https://registry.npmjs.org/recharts attempt 3 failed with ECONNREFUSED
+62 silly fetch manifest tailwind-merge@^3.0.0
+63 silly packumentCache full:https://registry.npmjs.org/tailwind-merge cache-miss
+64 http fetch GET https://registry.npmjs.org/tailwind-merge attempt 1 failed with ECONNREFUSED
+65 http fetch GET https://registry.npmjs.org/tailwind-merge attempt 2 failed with ECONNREFUSED
+66 http fetch GET https://registry.npmjs.org/tailwind-merge attempt 3 failed with ECONNREFUSED
+67 silly fetch manifest zustand@^5.0.0
+68 silly packumentCache full:https://registry.npmjs.org/zustand cache-miss
+69 http fetch GET https://registry.npmjs.org/zustand attempt 1 failed with ECONNREFUSED
+70 http fetch GET https://registry.npmjs.org/zustand attempt 2 failed with ECONNREFUSED
+71 http fetch GET https://registry.npmjs.org/zustand attempt 3 failed with ECONNREFUSED
+72 silly fetch manifest @playwright/test@^1.56.0
+73 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest cache-miss
+74 http fetch GET https://registry.npmjs.org/@playwright%2ftest attempt 1 failed with ECONNREFUSED
+75 http fetch GET https://registry.npmjs.org/@playwright%2ftest attempt 2 failed with ECONNREFUSED
+76 http fetch GET https://registry.npmjs.org/@playwright%2ftest attempt 3 failed with ECONNREFUSED
+77 silly fetch manifest @tailwindcss/vite@^4.1.0
+78 silly packumentCache full:https://registry.npmjs.org/@tailwindcss%2fvite cache-miss
+79 http fetch GET https://registry.npmjs.org/@tailwindcss%2fvite attempt 1 failed with ECONNREFUSED
+80 http fetch GET https://registry.npmjs.org/@tailwindcss%2fvite attempt 2 failed with ECONNREFUSED
+81 http fetch GET https://registry.npmjs.org/@tailwindcss%2fvite attempt 3 failed with ECONNREFUSED
+82 silly fetch manifest @types/node@^24.0.0
+83 silly packumentCache full:https://registry.npmjs.org/@types%2fnode cache-miss
+84 http fetch GET https://registry.npmjs.org/@types%2fnode attempt 1 failed with ECONNREFUSED
+85 http fetch GET https://registry.npmjs.org/@types%2fnode attempt 2 failed with ECONNREFUSED

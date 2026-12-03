@@ -1,0 +1,120 @@
+project:
+  id: motor-monitor-ml
+  title: "Thiết kế mạch đo giám sát thiết bị và phát hiện bất thường ứng dụng Machine Learning"
+  english: "Industrial Equipment Monitoring and Machine Learning-Based Anomaly Detection System"
+  owner: user
+  methodology: "Embedded Scrum + Engineering Gates + AI Agent Protocol"
+  current_phase: "P0 hardware/measurement stabilization"
+  sprint_length_days: 7
+
+system:
+  mcu: STM32F103C8T6
+  motor: GA25-370
+  driver: DRV8871
+  sensor: INA219
+  display: "LCD 16x2 I2C"
+  supply: "12 V DC"
+  gateway: "ESP32 (future, not current firmware scope)"
+  pc_ml: "PC-side V4 workflow exists in current/STM32_Project; hardware P0 verification remains the active priority."
+
+confirmed_targets:
+  measurement_period_ms: 100
+  measurement_rate_hz: 10
+  pwm_target_hz: 20000
+  current_target_rshunt_ohm: 0.1
+  current_max_design_a: 1.3
+  ina219_shunt_lsb_uv: 10
+  ina219_bus_lsb_mv: 4
+  encoder_motor_ppr: 11
+  gearbox_ratio: 45
+  encoder_total_cpr: 1980
+  encoder_timer_mode: "TIM_ENCODERMODE_TI12"
+  pwm_pin: "PA0 (TIM2_CH1)"
+  dir_pin: "PA1 (GPIO_Output)"
+  uart_port: "USART1 (PA9 TX, PA10 RX) 115200bps"
+
+  ina219_calibration_verified: "Cal=4096 (Current_LSB=100uA, Rshunt=0.1ohm, Config=0x3FFF)"
+
+verify_required:
+  - actual_tim2_clock
+  - actual_i2c_address
+  - motor_current_specification
+  - drv8871_rilim_and_current_limit
+  - power_supply_current_capability
+
+proposed_v1:
+  data_window_s: 5
+  samples_per_window: 50
+  feature_stride_s: 1
+  ring_buffer_samples: 128
+  csv_rate_hz: 10
+  isolation_forest_estimators: 300
+
+web_dashboard:
+  path: current/dashboard
+  task_id: UI-001
+  scope: "Giao diện độc lập, dữ liệu mô phỏng; không thay đổi phần cứng hoặc firmware V1."
+  design_confirmed_on: "2026-11-08"
+  stack: "React + TypeScript + Vite + TailwindCSS + Recharts + Lucide + Zustand"
+  status: "IMPLEMENTED_VERIFICATION_BLOCKED"
+  mock_update_period_ms: 300
+  temperature_source: "SIMULATED_ONLY"
+  core_tests: "15/15 PASS"
+  browser_verification: "PENDING_VITE_SPAWN_PERMISSION"
+  typecheck: "PASS after ORG-001 relocation"
+  evidence: "current/dashboard/docs/VERIFICATION.md"
+
+dataset_experiment:
+  task_id: DATA-001
+  version: normal_first_v5
+  status: VERIFIED_PENDING_GIT
+  authorization: "Explicit owner request 2026-11-17; isolated PC experiment; hardware P0 remains active."
+  path: current/STM32_Project/data/in-progress/normal_first_v5
+  build_script: current/STM32_Project/scripts/build_normal_first_v5.py
+  train_samples: 20722
+  train_normal_samples: 20722
+  validation_samples: 6786
+  validation_anomaly_samples: 130
+  test_samples: 6771
+  test_anomaly_samples: 115
+  synthetic_rows: 0
+  output_formats: [csv, xlsx]
+  schema: [ms, mV, mA, mW, rpm, label, scenario]
+  independent_session_holdout: false
+  experimental_source_provenance: VERIFY_REQUIRED
+  replaces_current_v4: false
+  tests: "10/10 pytest PASS; CSV/XLSX/source/hash verification PASS"
+  selected_threshold: -0.013441079876872708
+  common_test_fpr: 0.01817908653846154
+  common_test_recall: 1.0
+  common_test_fault_events: 2
+  evidence: engineering/DATA-001-VERIFICATION.md
+  future_improvements:
+    status: DEFERRED
+    owner_direction_date: "2026-11-17"
+    dataset_replacement_now: false
+    report_use: "Retrospective V5 results with explicit limits; no independent-run or misalignment detection claim."
+    measurement_priority: "Independent Normal medium-load runs; verify old sources and expand other Normal/overload/stall runs when resumed."
+    misalignment_status: NOT_PERFORMED
+    misalignment_evaluated: false
+    backlog_ids: [DATA-002, DATA-003]
+    note: engineering/DATA-FUTURE-IMPROVEMENTS.md
+
+file_layout:
+  task_id: ORG-001
+  organized_on: "2026-11-15"
+  current: current
+  archived: archived
+  obsolete: obsolete
+  firmware: current/STM32_Project/motor
+  pc_version: V4
+  pc_scripts: current/STM32_Project/scripts
+  pc_models: current/STM32_Project/models
+  raw_data: current/STM32_Project/data/raw
+  derived_data: current/STM32_Project/data/in-progress
+  train_data: current/STM32_Project/data/in-progress/datamain/train_data.csv
+  test_data: current/STM32_Project/data/in-progress/datamain/test_data.csv
+  historical_ml_versions: [v0, v1, v2, v3]
+  relocation_manifest: engineering/ORG-001-moves.json
+  verification: engineering/ORG-001-VERIFICATION.md
+  git_traceability: "PENDING: project root is not a Git repository."

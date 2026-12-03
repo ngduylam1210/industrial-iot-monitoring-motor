@@ -1,0 +1,973 @@
+{
+  "environment": {
+    "python": "3.12.6",
+    "numpy": "2.2.6",
+    "pandas": "3.0.2",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3",
+    "openpyxl": "3.1.5"
+  },
+  "features": [
+    "mV",
+    "mA",
+    "mW",
+    "rpm"
+  ],
+  "hyperparameters": {
+    "bootstrap": false,
+    "contamination": 0.01,
+    "max_features": 1.0,
+    "max_samples": "auto",
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold_policy": {
+    "alphas": [
+      0.001,
+      0.0025,
+      0.005,
+      0.01
+    ],
+    "maximum_validation_normal_fpr": 0.01,
+    "minimum_validation_recall_per_fault": 0.95,
+    "selection_data": "validation only; no held-out test threshold search"
+  },
+  "baseline_training_exposure": "Heavy early rows shared with V5 training; new common validation/test rows have no exact seven-column match in V4 training.",
+  "comparisons": [
+    {
+      "threshold": -0.0613,
+      "tn": 4530,
+      "fp": 2126,
+      "fn": 0,
+      "tp": 115,
+      "precision": 0.051316376617581434,
+      "recall": 1.0,
+      "fpr": 0.3194110576923077,
+      "f1": 0.09762308998302208,
+      "average_precision": 0.38765091869499874,
+      "roc_auc": 0.9717881218645485,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1657,
+          "normal_fpr": 0.2564876282438141,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1657,
+          "normal_fpr": 0.017501508750754374,
+          "anomaly_recall": null
+        },
+        "normal_no_load": {
+          "rows": 1657,
+          "normal_fpr": 1.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 100,
+          "normal_fpr": null,
+          "anomaly_recall": 1.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.08108108108108109,
+          "anomaly_recall": 1.0
+        }
+      },
+      "events": [
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 100,
+          "detected": true,
+          "delay_ms": 0
+        },
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 0
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 2,
+      "normal_exposure_hours": 0.19668222222222223,
+      "raw_false_flag_runs": 379,
+      "raw_false_flag_runs_per_hour": 1926.96622865988,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V4",
+      "policy": "inherited",
+      "dataset": "normal_first_test"
+    },
+    {
+      "threshold": -0.09170417765216232,
+      "tn": 6625,
+      "fp": 31,
+      "fn": 115,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.004657451923076923,
+      "f1": 0.0,
+      "average_precision": 0.38765091869499874,
+      "roc_auc": 0.9717881218645485,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1657,
+          "normal_fpr": 0.018708509354254676,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_no_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 100,
+          "normal_fpr": null,
+          "anomaly_recall": 0.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.0,
+          "anomaly_recall": 0.0
+        }
+      },
+      "events": [
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 100,
+          "detected": false,
+          "delay_ms": null
+        },
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": false,
+          "delay_ms": null
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 0,
+      "normal_exposure_hours": 0.19668222222222223,
+      "raw_false_flag_runs": 30,
+      "raw_false_flag_runs_per_hour": 152.53030833719367,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V4",
+      "policy": "normal_only_1pct",
+      "dataset": "normal_first_test"
+    },
+    {
+      "threshold": -0.09170417765216232,
+      "tn": 6625,
+      "fp": 31,
+      "fn": 115,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.004657451923076923,
+      "f1": 0.0,
+      "average_precision": 0.38765091869499874,
+      "roc_auc": 0.9717881218645485,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1657,
+          "normal_fpr": 0.018708509354254676,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_no_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 100,
+          "normal_fpr": null,
+          "anomaly_recall": 0.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.0,
+          "anomaly_recall": 0.0
+        }
+      },
+      "events": [
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 100,
+          "detected": false,
+          "delay_ms": null
+        },
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": false,
+          "delay_ms": null
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 0,
+      "normal_exposure_hours": 0.19668222222222223,
+      "raw_false_flag_runs": 30,
+      "raw_false_flag_runs_per_hour": 152.53030833719367,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V4",
+      "policy": "few_fault_validation",
+      "dataset": "normal_first_test"
+    },
+    {
+      "threshold": -0.0613,
+      "tn": 4670,
+      "fp": 15,
+      "fn": 0,
+      "tp": 3015,
+      "precision": 0.995049504950495,
+      "recall": 1.0,
+      "fpr": 0.0032017075773745998,
+      "f1": 0.9975186104218362,
+      "average_precision": 0.9999937353511031,
+      "roc_auc": 0.9999962478606611,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 3000,
+          "normal_fpr": null,
+          "anomaly_recall": 1.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.08108108108108109,
+          "anomaly_recall": 1.0
+        }
+      },
+      "events": [
+        {
+          "source": "legacy/anomaly_overload",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 3000,
+          "detected": true,
+          "delay_ms": 0
+        },
+        {
+          "source": "legacy/anomaly_stall",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 0
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 2,
+      "normal_exposure_hours": 0.13,
+      "raw_false_flag_runs": 12,
+      "raw_false_flag_runs_per_hour": 92.3076923076923,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V4",
+      "policy": "inherited",
+      "dataset": "legacy_v4_test"
+    },
+    {
+      "threshold": -0.09170417765216232,
+      "tn": 4685,
+      "fp": 0,
+      "fn": 3015,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.9999937353511031,
+      "roc_auc": 0.9999962478606611,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 3000,
+          "normal_fpr": null,
+          "anomaly_recall": 0.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.0,
+          "anomaly_recall": 0.0
+        }
+      },
+      "events": [
+        {
+          "source": "legacy/anomaly_overload",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 3000,
+          "detected": false,
+          "delay_ms": null
+        },
+        {
+          "source": "legacy/anomaly_stall",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": false,
+          "delay_ms": null
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 0,
+      "normal_exposure_hours": 0.13,
+      "raw_false_flag_runs": 0,
+      "raw_false_flag_runs_per_hour": 0.0,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V4",
+      "policy": "normal_only_1pct",
+      "dataset": "legacy_v4_test"
+    },
+    {
+      "threshold": -0.09170417765216232,
+      "tn": 4685,
+      "fp": 0,
+      "fn": 3015,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.9999937353511031,
+      "roc_auc": 0.9999962478606611,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 3000,
+          "normal_fpr": null,
+          "anomaly_recall": 0.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.0,
+          "anomaly_recall": 0.0
+        }
+      },
+      "events": [
+        {
+          "source": "legacy/anomaly_overload",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 3000,
+          "detected": false,
+          "delay_ms": null
+        },
+        {
+          "source": "legacy/anomaly_stall",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": false,
+          "delay_ms": null
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 0,
+      "normal_exposure_hours": 0.13,
+      "raw_false_flag_runs": 0,
+      "raw_false_flag_runs_per_hour": 0.0,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V4",
+      "policy": "few_fault_validation",
+      "dataset": "legacy_v4_test"
+    },
+    {
+      "threshold": -0.0613,
+      "tn": 6652,
+      "fp": 4,
+      "fn": 106,
+      "tp": 9,
+      "precision": 0.6923076923076923,
+      "recall": 0.0782608695652174,
+      "fpr": 0.0006009615384615385,
+      "f1": 0.140625,
+      "average_precision": 0.5196299812787202,
+      "roc_auc": 0.9916721101588629,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0024140012070006035,
+          "anomaly_recall": null
+        },
+        "normal_no_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 100,
+          "normal_fpr": null,
+          "anomaly_recall": 0.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.0,
+          "anomaly_recall": 0.6
+        }
+      },
+      "events": [
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 100,
+          "detected": false,
+          "delay_ms": null
+        },
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 200
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 1,
+      "normal_exposure_hours": 0.19668222222222223,
+      "raw_false_flag_runs": 4,
+      "raw_false_flag_runs_per_hour": 20.337374444959156,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V5",
+      "policy": "inherited",
+      "dataset": "normal_first_test"
+    },
+    {
+      "threshold": -0.013441079876872708,
+      "tn": 6535,
+      "fp": 121,
+      "fn": 0,
+      "tp": 115,
+      "precision": 0.4872881355932203,
+      "recall": 1.0,
+      "fpr": 0.01817908653846154,
+      "f1": 0.6552706552706553,
+      "average_precision": 0.5196299812787202,
+      "roc_auc": 0.9916721101588629,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1657,
+          "normal_fpr": 0.07242003621001811,
+          "anomaly_recall": null
+        },
+        "normal_no_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 100,
+          "normal_fpr": null,
+          "anomaly_recall": 1.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.005405405405405406,
+          "anomaly_recall": 1.0
+        }
+      },
+      "events": [
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 100,
+          "detected": true,
+          "delay_ms": 0
+        },
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 0
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 2,
+      "normal_exposure_hours": 0.19668222222222223,
+      "raw_false_flag_runs": 98,
+      "raw_false_flag_runs_per_hour": 498.26567390149927,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V5",
+      "policy": "normal_only_1pct",
+      "dataset": "normal_first_test"
+    },
+    {
+      "threshold": -0.013441079876872708,
+      "tn": 6535,
+      "fp": 121,
+      "fn": 0,
+      "tp": 115,
+      "precision": 0.4872881355932203,
+      "recall": 1.0,
+      "fpr": 0.01817908653846154,
+      "f1": 0.6552706552706553,
+      "average_precision": 0.5196299812787202,
+      "roc_auc": 0.9916721101588629,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1657,
+          "normal_fpr": 0.07242003621001811,
+          "anomaly_recall": null
+        },
+        "normal_no_load": {
+          "rows": 1657,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 100,
+          "normal_fpr": null,
+          "anomaly_recall": 1.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.005405405405405406,
+          "anomaly_recall": 1.0
+        }
+      },
+      "events": [
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 100,
+          "detected": true,
+          "delay_ms": 0
+        },
+        {
+          "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 0
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 2,
+      "normal_exposure_hours": 0.19668222222222223,
+      "raw_false_flag_runs": 98,
+      "raw_false_flag_runs_per_hour": 498.26567390149927,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V5",
+      "policy": "few_fault_validation",
+      "dataset": "normal_first_test"
+    },
+    {
+      "threshold": -0.0613,
+      "tn": 4685,
+      "fp": 0,
+      "fn": 3006,
+      "tp": 9,
+      "precision": 1.0,
+      "recall": 0.0029850746268656717,
+      "fpr": 0.0,
+      "f1": 0.005952380952380952,
+      "average_precision": 0.9999986790605774,
+      "roc_auc": 0.999999433639345,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 3000,
+          "normal_fpr": null,
+          "anomaly_recall": 0.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.0,
+          "anomaly_recall": 0.6
+        }
+      },
+      "events": [
+        {
+          "source": "legacy/anomaly_overload",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 3000,
+          "detected": false,
+          "delay_ms": null
+        },
+        {
+          "source": "legacy/anomaly_stall",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 200
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 1,
+      "normal_exposure_hours": 0.13,
+      "raw_false_flag_runs": 0,
+      "raw_false_flag_runs_per_hour": 0.0,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V5",
+      "policy": "inherited",
+      "dataset": "legacy_v4_test"
+    },
+    {
+      "threshold": -0.013441079876872708,
+      "tn": 4684,
+      "fp": 1,
+      "fn": 0,
+      "tp": 3015,
+      "precision": 0.9996684350132626,
+      "recall": 1.0,
+      "fpr": 0.00021344717182497332,
+      "f1": 0.9998341900182391,
+      "average_precision": 0.9999986790605774,
+      "roc_auc": 0.999999433639345,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 3000,
+          "normal_fpr": null,
+          "anomaly_recall": 1.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.005405405405405406,
+          "anomaly_recall": 1.0
+        }
+      },
+      "events": [
+        {
+          "source": "legacy/anomaly_overload",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 3000,
+          "detected": true,
+          "delay_ms": 0
+        },
+        {
+          "source": "legacy/anomaly_stall",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 0
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 2,
+      "normal_exposure_hours": 0.13,
+      "raw_false_flag_runs": 1,
+      "raw_false_flag_runs_per_hour": 7.692307692307692,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V5",
+      "policy": "normal_only_1pct",
+      "dataset": "legacy_v4_test"
+    },
+    {
+      "threshold": -0.013441079876872708,
+      "tn": 4684,
+      "fp": 1,
+      "fn": 0,
+      "tp": 3015,
+      "precision": 0.9996684350132626,
+      "recall": 1.0,
+      "fpr": 0.00021344717182497332,
+      "f1": 0.9998341900182391,
+      "average_precision": 0.9999986790605774,
+      "roc_auc": 0.999999433639345,
+      "scenarios": {
+        "normal_light_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_medium_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "normal_heavy_load": {
+          "rows": 1500,
+          "normal_fpr": 0.0,
+          "anomaly_recall": null
+        },
+        "anomaly_overload": {
+          "rows": 3000,
+          "normal_fpr": null,
+          "anomaly_recall": 1.0
+        },
+        "anomaly_stall": {
+          "rows": 200,
+          "normal_fpr": 0.005405405405405406,
+          "anomaly_recall": 1.0
+        }
+      },
+      "events": [
+        {
+          "source": "legacy/anomaly_overload",
+          "scenario": "anomaly_overload",
+          "start_ms": 300000,
+          "samples": 3000,
+          "detected": true,
+          "delay_ms": 0
+        },
+        {
+          "source": "legacy/anomaly_stall",
+          "scenario": "anomaly_stall",
+          "start_ms": 50000,
+          "samples": 15,
+          "detected": true,
+          "delay_ms": 0
+        }
+      ],
+      "event_count": 2,
+      "detected_events": 2,
+      "normal_exposure_hours": 0.13,
+      "raw_false_flag_runs": 1,
+      "raw_false_flag_runs_per_hour": 7.692307692307692,
+      "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+      "model": "V5",
+      "policy": "few_fault_validation",
+      "dataset": "legacy_v4_test"
+    }
+  ],
+  "calibration": {
+    "V4": [
+      {
+        "alpha": 0.001,
+        "threshold": -0.0933815782992079,
+        "validation_fpr": 0.0,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.0,
+          "anomaly_stall": 0.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.0025,
+        "threshold": -0.09314251360699799,
+        "validation_fpr": 0.002253605769230769,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.0,
+          "anomaly_stall": 0.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.005,
+        "threshold": -0.09242015394043757,
+        "validation_fpr": 0.004957932692307692,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.0,
+          "anomaly_stall": 0.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.01,
+        "threshold": -0.09170417765216232,
+        "validation_fpr": 0.009314903846153846,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.0,
+          "anomaly_stall": 0.0
+        },
+        "recall_constraint_pass": false,
+        "selected": true
+      }
+    ],
+    "V5": [
+      {
+        "alpha": 0.001,
+        "threshold": -0.05016897084470795,
+        "validation_fpr": 0.0009014423076923077,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.0,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.0025,
+        "threshold": -0.03821040088894101,
+        "validation_fpr": 0.002403846153846154,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.0,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.005,
+        "threshold": -0.026294387197918545,
+        "validation_fpr": 0.004957932692307692,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.9,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.01,
+        "threshold": -0.013441079876872708,
+        "validation_fpr": 0.009915865384615384,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 1.0,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": true,
+        "selected": true
+      }
+    ]
+  },
+  "limitations": [
+    "Retrospective same-session chronological blocks, not independent hardware runs.",
+    "Source measurement provenance/labels are inherited, not newly bench-verified.",
+    "Sparse test contains one overload excerpt and one stall event; no population recall claim.",
+    "Legacy test and source data were already examined during prior research.",
+    "Original data is unresampled: serial logs ~9.2 Hz; XLSX nominal 10 Hz.",
+    "No normal-domain override, physical rule or temporal filter in these AI-only comparisons.",
+    "New model is research only; current V4 inference/model registry is not replaced.",
+    "Validation/test overload excerpts come from the same continuous original positive episode."
+  ]
+}

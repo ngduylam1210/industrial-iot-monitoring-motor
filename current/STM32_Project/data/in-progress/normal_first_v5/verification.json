@@ -1,0 +1,22 @@
+{
+  "source_rows_disjoint": true,
+  "exact_rows_disjoint": true,
+  "source_values_labels_timestamps_preserved": true,
+  "normal_embargo_ms": 5000,
+  "train_only_normal": true,
+  "evaluation_normal_fraction_at_least": 0.98,
+  "csv_xlsx_roundtrip": true,
+  "original_header_template": true,
+  "protected_inputs_unchanged": {
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\raw\\measurements\\dataset_normal_light_load_20261021_200209.csv": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\raw\\measurements\\dataset_normal_medium_load_20261021_203956.csv": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\raw\\measurements\\dataset_normal_no_load_20261021_103017.csv": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\raw\\reference-xlsx\\normal_heavy_load_10Hz_9000samples_plain.xlsx": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\raw\\reference-xlsx\\anomaly_overload_10Hz_6000samples_plain.xlsx": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\raw\\reference-xlsx\\anomaly_stall_10Hz_600samples_plain.xlsx": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\models\\isolation_forest_v4.pkl": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\models\\scaler_v4.pkl": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\in-progress\\datamain\\train_data.csv": true,
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\STM32_Project\\data\\in-progress\\datamain\\test_data.csv": true
+  }
+}

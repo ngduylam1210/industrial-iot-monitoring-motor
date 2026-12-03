@@ -1,0 +1,16 @@
+Debug/
+Release/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.d
+.vscode/
+__pycache__/
+*.pyc
+.venv/
+venv/
+STM32CubeIDE/third_parties_plugins/
+STM32CubeIDE/

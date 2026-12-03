@@ -1,0 +1,73 @@
+{
+  "dataset": "data/splits/v2/validation_v2.csv",
+  "total_samples": 7900,
+  "model": "isolation_forest_v2.pkl",
+  "threshold": -0.0613,
+  "ai_confusion_matrix": [
+    [
+      4786,
+      84
+    ],
+    [
+      0,
+      3030
+    ]
+  ],
+  "hybrid_confusion_matrix": [
+    [
+      4786,
+      84
+    ],
+    [
+      0,
+      3030
+    ]
+  ],
+  "scenarios": {
+    "anomaly_overload": {
+      "samples": 3000,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 3000,
+      "fpr_%": 0.0,
+      "recall_%": 100.0
+    },
+    "anomaly_stall": {
+      "samples": 400,
+      "tn": 286,
+      "fp": 84,
+      "fn": 0,
+      "tp": 30,
+      "fpr_%": 22.703,
+      "recall_%": 100.0
+    },
+    "normal_heavy_load": {
+      "samples": 1500,
+      "tn": 1500,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "fpr_%": 0.0,
+      "recall_%": 0.0
+    },
+    "normal_light_load": {
+      "samples": 1500,
+      "tn": 1500,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "fpr_%": 0.0,
+      "recall_%": 0.0
+    },
+    "normal_medium_load": {
+      "samples": 1500,
+      "tn": 1500,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "fpr_%": 0.0,
+      "recall_%": 0.0
+    }
+  }
+}

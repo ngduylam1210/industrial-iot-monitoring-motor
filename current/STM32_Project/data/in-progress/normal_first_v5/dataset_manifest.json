@@ -1,0 +1,150 @@
+{
+  "task": "DATA-001",
+  "version": "normal_first_v5",
+  "schema": [
+    "ms",
+    "mV",
+    "mA",
+    "mW",
+    "rpm",
+    "label",
+    "scenario"
+  ],
+  "template": "current/STM32_Project/data/raw/reference-xlsx/normal_heavy_load_10Hz_9000samples_plain.xlsx",
+  "template_sha256": "d392d0865c151f9c21dd3adee4488893d7055b80f10dbe74b81e4d9f19700b24",
+  "synthetic_rows": 0,
+  "independent_session_holdout": false,
+  "source_experimental_provenance": "VERIFY_REQUIRED; file lineage is CONFIRMED",
+  "selection": "Normal: chronological 60/20/20 logs, legacy heavy boundaries; 5 s embargo. Overload: [0,10000) validation, [300000,310000) test. Stall: [0,40000) validation, [40000,60000) test, including Normal context.",
+  "sources": [
+    {
+      "path": "current/STM32_Project/data/raw/measurements/dataset_normal_light_load_20261021_200209.csv",
+      "sha256": "983eef593d4b0a33a2ec168df323697a3a36320c283adba6c7b23e7df06b83c2",
+      "rows": 8284,
+      "kind": "serial_log",
+      "median_delta_ms": 102.0,
+      "effective_hz": 9.202453987730062,
+      "selected_rows": {
+        "train": 4924,
+        "validation": 1612,
+        "test": 1657
+      },
+      "excluded_rows": 91
+    },
+    {
+      "path": "current/STM32_Project/data/raw/measurements/dataset_normal_medium_load_20261021_203956.csv",
+      "sha256": "792f1013e2d2018bd8947341f429654d1b22770ab7379e50ace81a7f3a2c750e",
+      "rows": 8284,
+      "kind": "serial_log",
+      "median_delta_ms": 102.0,
+      "effective_hz": 9.202453987730062,
+      "selected_rows": {
+        "train": 4924,
+        "validation": 1612,
+        "test": 1657
+      },
+      "excluded_rows": 91
+    },
+    {
+      "path": "current/STM32_Project/data/raw/measurements/dataset_normal_no_load_20261021_103017.csv",
+      "sha256": "4ba7c35f56370d173ca0ab002efafc7c946b89ba5424309d171d0c5feb1f8ca1",
+      "rows": 8284,
+      "kind": "serial_log",
+      "median_delta_ms": 102.0,
+      "effective_hz": 9.202453987730062,
+      "selected_rows": {
+        "train": 4924,
+        "validation": 1612,
+        "test": 1657
+      },
+      "excluded_rows": 91
+    },
+    {
+      "path": "current/STM32_Project/data/raw/reference-xlsx/normal_heavy_load_10Hz_9000samples_plain.xlsx",
+      "sha256": "d392d0865c151f9c21dd3adee4488893d7055b80f10dbe74b81e4d9f19700b24",
+      "rows": 9000,
+      "kind": "reference_xlsx",
+      "median_delta_ms": 100.0,
+      "effective_hz": 10.0,
+      "selected_rows": {
+        "train": 5950,
+        "validation": 1450,
+        "test": 1500
+      },
+      "excluded_rows": 100
+    },
+    {
+      "path": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+      "sha256": "7f95990475efa29b0d75c3a11cfae5f640230e086debfc8636191936d2bfd6b7",
+      "rows": 6000,
+      "kind": "reference_xlsx",
+      "median_delta_ms": 100.0,
+      "effective_hz": 10.0,
+      "selected_rows": {
+        "train": 0,
+        "validation": 100,
+        "test": 100
+      },
+      "excluded_rows": 5800
+    },
+    {
+      "path": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+      "sha256": "014468ae0b7f0996ae37d08dbfa082a6e22a2b982f07c855673bbade32963f26",
+      "rows": 600,
+      "kind": "reference_xlsx",
+      "median_delta_ms": 100.0,
+      "effective_hz": 10.0,
+      "selected_rows": {
+        "train": 0,
+        "validation": 400,
+        "test": 200
+      },
+      "excluded_rows": 0
+    }
+  ],
+  "splits": {
+    "train": {
+      "rows": 20722,
+      "normal": 20722,
+      "anomaly": 0,
+      "normal_fraction": 1.0,
+      "scenario_counts": {
+        "normal_heavy_load": 5950,
+        "normal_light_load": 4924,
+        "normal_medium_load": 4924,
+        "normal_no_load": 4924
+      },
+      "csv_sha256": "7941cb3da96368f74e2555dd815eed0a56cb0f7bf57b32e8f090294db5245da4"
+    },
+    "validation": {
+      "rows": 6786,
+      "normal": 6656,
+      "anomaly": 130,
+      "normal_fraction": 0.9808429118773946,
+      "scenario_counts": {
+        "normal_light_load": 1612,
+        "normal_medium_load": 1612,
+        "normal_no_load": 1612,
+        "normal_heavy_load": 1450,
+        "anomaly_stall": 400,
+        "anomaly_overload": 100
+      },
+      "csv_sha256": "816b1c131a35fc8b6734840143bfb8eb3ec9e81fce8c7e4f258cbffa75a53998"
+    },
+    "test": {
+      "rows": 6771,
+      "normal": 6656,
+      "anomaly": 115,
+      "normal_fraction": 0.9830158026879339,
+      "scenario_counts": {
+        "normal_light_load": 1657,
+        "normal_medium_load": 1657,
+        "normal_no_load": 1657,
+        "normal_heavy_load": 1500,
+        "anomaly_stall": 200,
+        "anomaly_overload": 100
+      },
+      "csv_sha256": "d5e001aa82105aa570f2c985c1c72df5f610d14578554639399d5188d66b251f"
+    }
+  }
+}

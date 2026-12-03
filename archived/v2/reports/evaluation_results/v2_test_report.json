@@ -1,0 +1,19 @@
+{
+  "dataset": "data/splits/v2/test_v2.csv",
+  "total_samples": 7700,
+  "model": "isolation_forest_v2.pkl",
+  "threshold": -0.0613,
+  "confusion_matrix": [
+    [
+      4670,
+      15
+    ],
+    [
+      0,
+      3015
+    ]
+  ],
+  "accuracy": 0.9980519480519481,
+  "recall_anomaly_%": 100.0,
+  "fpr_normal_%": 0.32017075773745995
+}

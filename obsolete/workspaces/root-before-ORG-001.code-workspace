@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../../STM32CubeIDE/ProjectSTM32/motor"
+		}
+	],
+	"settings": {}
+}

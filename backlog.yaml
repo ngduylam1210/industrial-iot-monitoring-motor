@@ -1,0 +1,277 @@
+backlog_version: 1
+items:
+  - id: DATA-002
+    epic: data
+    title: "Future independent-run measurements and successor dataset, prioritizing Normal medium load"
+    priority: P2
+    status: DEFERRED
+    implementation_status: NOT_STARTED
+    sprint_candidate: false
+    authorization: "Owner request 2026-11-17: record improvements now; defer dataset replacement unless report acceptance requires additional evidence."
+    depends_on: [P0-002, P0-003, P1-002]
+    acceptance:
+      - "Verify historical source provenance; remeasure only sources needing verification or independent-run coverage."
+      - "Prioritize independent Normal medium-load runs; cover other Normal loads/transitions and independently confirmed overload/stall events."
+      - "Keep original schema/template, raw timestamps, measurements and labels; record run conditions and ground-truth event timing separately."
+      - "Split by actual run before feature generation; compare with frozen V5 on untouched independent test runs and owner-confirmed criteria."
+    evidence:
+      - "engineering/DATA-FUTURE-IMPROVEMENTS.md: priorities, source references, deferred measurement plan and report limitations."
+
+  - id: DATA-003
+    epic: data
+    title: "Future mechanical misalignment dataset and feasibility evaluation"
+    priority: P2
+    status: DEFERRED
+    implementation_status: NOT_STARTED
+    measurement_status: NOT_PERFORMED
+    sprint_candidate: false
+    authorization: "Owner confirms misalignment has not been performed; record as future improvement, not a completed result."
+    depends_on: [P0-003, P1-003]
+    acceptance:
+      - "Owner confirms mechanical test conditions/limits; record independent evidence of actual misalignment and matched Normal controls."
+      - "Collect real anomaly_misalign runs using original data template; do not relabel other faults or synthetic signals as measured misalignment."
+      - "Evaluate observability with existing V1 signals and event/run holdout; document limitations without silently adding hardware."
+    evidence:
+      - "engineering/DATA-FUTURE-IMPROVEMENTS.md: NOT_PERFORMED status, measurement conditions to define and future evaluation criteria."
+
+  - id: DATA-001
+    epic: data
+    title: "Create Normal-first V5 research dataset from original CSV/XLSX and compare with V4"
+    priority: P2
+    status: VERIFIED_PENDING_GIT
+    implementation_status: COMPLETE
+    remaining: "Git traceability and final owner acceptance remain; hardware P0 and independent-session ML validation are not closed."
+    authorization: "Explicit owner request 2026-11-17 for an isolated PC data experiment while hardware P0 remains open; no deployment or firmware changes."
+    acceptance:
+      - "Keep original seven columns, units, timestamps, measurements and labels; export CSV and original-style XLSX."
+      - "Train contains only Normal; validation/test contain at least 98% Normal and contiguous sparse fault excerpts."
+      - "Trace every output row to original file/row/hash; separate chronological blocks with 5 s Normal embargo."
+      - "No source row crosses splits; disclose same-session dependence and unverified experimental provenance."
+      - "Compare frozen V4 and candidate on common held-out data, calibrating thresholds on validation only."
+      - "Record integrity tests, per-scenario recall, FPR, precision, event detection and limitations; preserve V4 and raw files."
+    evidence:
+      - "current/STM32_Project/data/in-progress/normal_first_v5/README.md: CSV/XLSX, 20722/6786/6771 rows, 100/98.08/98.30% Normal."
+      - "current/STM32_Project/data/in-progress/normal_first_v5/verification.json: exact source lineage, disjoint rows, 5 s Normal embargo, CSV/XLSX roundtrip and protected hashes PASS."
+      - "current/STM32_Project/data/in-progress/normal_first_v5/evaluation.json: common new and unchanged legacy tests, all threshold policies and per-scenario/event metrics."
+      - "engineering/DATA-001-VERIFICATION.md: 10/10 pytest PASS, initial verification failure retained, scope and Git limitations."
+
+  - id: ORG-001
+    epic: repository_organization
+    title: "Organize current, archived versions, obsolete files and raw/derived data"
+    priority: P3
+    status: VERIFIED_PENDING_GIT
+    implementation_status: COMPLETE
+    remaining: "Git traceability is pending because the project root is not a Git repository; do not mark Done under the project DoD."
+    authorization: "Explicit owner request in this session; administrative relocation only, no firmware behavior changes."
+    acceptance:
+      - "Current firmware, dashboard and V4 PC workflow live under current/."
+      - "V0/V1/V2/V3 historical material is grouped under archived/ by version."
+      - "Backups, generated build files and old patch tools are retained under obsolete/."
+      - "Original measurements are separated from derived/generated data."
+      - "All files are traceable by old/new path and size; project sources/data/models retain SHA-256 evidence; no files deleted."
+      - "Current Python paths and archived V2 regression checks pass after relocation."
+      - "Documentation, workspace and project state point to the new layout."
+    evidence:
+      - "engineering/ORG-001-moves.json: 14,064 original files mapped; 902 SHA-256 records outside node_modules."
+      - "engineering/ORG-001-integrity.json: all files present, 74 Python files parsed, no unexpected changes."
+      - "engineering/ORG-001-test-results.json: V2 13/13 (sequential backend), V4 11/11, dashboard 15/15, TypeScript PASS."
+      - "engineering/ORG-001-VERIFICATION.md: scope, limitations, commands and Git status."
+
+  - id: P0-001
+    epic: hardware
+    title: "Audit complete STM32 timer/GPIO/I2C/encoder mapping"
+    priority: P0
+    status: DONE
+    estimate: 3
+    sprint_candidate: true
+    acceptance:
+      - "main.c, main.h, stm32f1xx_hal_msp.c and .ioc reviewed"
+      - "TIM2/TIM3, I2C1, motor pins and encoder pins recorded"
+      - "contradictions documented"
+    evidence:
+      - "archived/project-history/DONE.md: P0-001 completed"
+      - "current/docs/DEBUG_GUIDE.md section 1 hardware mapping specification (see current-layout caveat)"
+
+  - id: P0-002
+    epic: pwm
+    title: "Correct PWM configuration to 20 kHz after verifying timer clock"
+    priority: P0
+    status: IN_PROGRESS
+    estimate: 3
+    sprint_candidate: true
+    depends_on: [P0-001]
+    acceptance:
+      - "timer clock calculated from RCC/APB configuration"
+      - "PSC/ARR produce 20 kHz within measurement tolerance"
+      - "scope/logic-analyzer verification recorded"
+    evidence:
+      - "main.c configured with PSC=0, ARR=3599 for 20 kHz"
+
+  - id: P0-003
+    epic: motor
+    title: "Verify DRV8871 IN1/IN2 behavior and safe Motor_Stop"
+    priority: P0
+    status: IN_PROGRESS
+    estimate: 3
+    sprint_candidate: true
+    depends_on: [P0-001]
+    acceptance:
+      - "truth table checked against actual wiring"
+      - "startup never commands unintended motion"
+      - "Motor_Stop drives a verified safe state"
+    evidence:
+      - "Motor_Control and Motor_Stop implemented in main.c"
+
+  - id: P0-004
+    epic: encoder
+    title: "Verify encoder PPR, gear ratio and timer counting mode"
+    priority: P0
+    status: DONE
+    estimate: 5
+    sprint_candidate: true
+    depends_on: [P0-001]
+    acceptance:
+      - "encoder datasheet/listing/source identified"
+      - "PPR reference shaft identified"
+      - "timer encoder mode verified"
+      - "CPR/counts-per-output-rev derived"
+    evidence:
+      - "TEST_LOG.md: T-ENC-01 pass"
+      - "archived/project-history/DONE.md: 11 PPR * 45 * 4 = 1980 CPR verified"
+
+  - id: P0-005
+    epic: measurement
+    title: "Audit and correct INA219 address/configuration/calibration"
+    priority: P0
+    status: DONE
+    estimate: 5
+    sprint_candidate: true
+    depends_on: [P0-001]
+    acceptance:
+      - "register map confirmed"
+      - "I2C address confirmed"
+      - "Rshunt and Current_LSB traced"
+      - "calibration formula reproduced"
+      - "reference measurement comparison recorded"
+    evidence:
+      - "TEST_LOG.md: T-INA-01 pass (Config=16383, Cal=4096 verified via debugger)"
+      - "TEST_LOG.md: T-MSR-01 pass (V=12.1V, I=68mA, P=832mW, R=146 RPM)"
+
+  - id: P0-006
+    epic: safety
+    title: "Separate INA219 sensor fault from valid zero measurement"
+    priority: P0
+    status: DONE
+    estimate: 3
+    sprint_candidate: true
+    depends_on: [P0-005]
+    acceptance:
+      - "INA219_OK/ERROR state exists"
+      - "fault is visible on LCD/log"
+      - "safety behavior on sensor fault is explicit"
+    evidence:
+      - "main.c: Read_INA219 detects I2C bus error, flags ina219_ok=0, and periodic auto-recovery"
+      - "main.c: Check_Protection enters critical fault & executes Motor_Stop() if sensor is lost"
+      - "main.c: Update_LCD displays INA219: FAULT and STOP:SENS instead of deceptive 0.0V/0mA"
+      - "main.c: Send_Data outputs ERR,ERR,ERR over USB CDC instead of fake zeroes"
+
+  - id: P1-001
+    epic: measurement
+    title: "Validate RPM calculation at known motor speeds"
+    priority: P1
+    status: BACKLOG
+    estimate: 5
+    sprint_candidate: false
+    depends_on: [P0-004]
+    acceptance:
+      - "RPM formula verified from actual CPR and 100 ms sampling"
+      - "at least three reference speed points measured"
+      - "error percentage documented"
+    evidence: []
+
+  - id: UI-001
+    epic: web_dashboard
+    title: "Dashboard React tiếng Việt theo hai PNG tham chiếu, dữ liệu mô phỏng và bộ chuyển tiếp WebSocket"
+    priority: P1
+    status: BLOCKED
+    sprint_candidate: false
+    authorization: "Người dùng yêu cầu dashboard độc lập và xác nhận thiết kế ngày 2026-11-08; không thay đổi firmware."
+    blocked_reason: "Sau ORG-001 đã chạy được kiểm thử lõi và TypeScript. Vite build bị spawn EPERM khi esbuild tạo tiến trình; kiểm thử trình duyệt còn chờ."
+    acceptance:
+      - "Bám hai PNG đã xác nhận; toàn bộ giao diện tiếng Việt, sáng/tối và responsive."
+      - "Đủ sáu KPI, biểu đồ 30/60 giây, đồng hồ PWM và so sánh dòng/ngưỡng."
+      - "Điều khiển mô phỏng có trạng thái, khóa dừng khẩn và nhật ký có dấu thời gian."
+      - "Kiểm tra kiểu/build thành công và kiểm thử giao diện tại sáu kích thước màn hình."
+      - "Có hướng dẫn và hợp đồng thay mock bằng WebSocket thực; không giả định START/STOP logging là điều khiển motor."
+    evidence:
+      - "current/dashboard/docs/DESIGN.md: khung bố cục và thông số thiết kế đã xác nhận."
+      - "current/dashboard/tests/core.test.ts: 15/15 kiểm thử lõi đạt sau di chuyển."
+      - "current/dashboard/docs/VERIFICATION.md: TypeScript PASS; Vite bị spawn EPERM; trình duyệt còn chờ."
+      - "current/dashboard/docs/API.md: giao thức JSON/ACK và giới hạn tích hợp firmware."
+
+  - id: P1-002
+    epic: data
+    title: "Create MotorData_t and 10 Hz CSV logging"
+    priority: P1
+    status: IN_PROGRESS
+    estimate: 5
+    sprint_candidate: false
+    depends_on: [P0-005, P1-001]
+    acceptance:
+      - "timestamp, sequence, RPM, V, I, P, duty, status present"
+      - "sequence continuity checked"
+      - "CSV line parsing tested on PC"
+      - "controlled streaming: only log when enabled and motor is in stable state"
+    evidence:
+      - "main.c: Send_Data gates streaming with data_logging_enabled, motor_state != 0, and 2s stability filter"
+      - "usbd_cdc_if.c: CDC_Receive_FS parses START/STOP/1/0 to control data_logging_enabled"
+      - "collect_data.py & read_motor_usb.py: automatic START on open and STOP on close"
+
+  - id: P1-003
+    epic: protection
+    title: "Validate protection thresholds from measured operating data"
+    priority: P1
+    status: IN_PROGRESS
+    estimate: 5
+    sprint_candidate: true
+    depends_on: [P0-003, P0-005]
+    acceptance:
+      - "motor no-load/current/load behavior measured"
+      - "warning/critical values explicitly labeled measured or proposed"
+      - "debounce/hysteresis tested"
+      - "dual-level stall protection with locked rotor detection and safe latch implemented"
+    evidence:
+      - "main.c: Check_Protection adds STALL protection (RPM < 20, I >= 950mA, timeout 1.2s)"
+      - "main.c: auto-retry after 2s pause implemented (StallState_t: WAIT_RETRY -> RETRYING -> LOCKED)"
+      - "main.c: if stall persists on retry -> locked stop; if load clears -> resumes normal operation"
+      - "main.c: latched fault state stops chatter; safe reset via PB12 button or 'R' command"
+      - "main.c: LCD displays WAIT:2s, RETRYING, and STOP:STAL"
+      - "collect_data.py & read_motor_usb.py: updated to highlight safety alerts"
+
+  - id: P2-001
+    epic: rtos
+    title: "Refactor stable polling firmware to FreeRTOS"
+    priority: P2
+    status: BACKLOG
+    estimate: 8
+    sprint_candidate: false
+    depends_on: [P1-003]
+    acceptance:
+      - "Task_Sens around 100 ms"
+      - "protection blocks/yields"
+      - "no regression in measurement timing"
+    evidence: []
+
+  - id: P2-002
+    epic: ml
+    title: "Build PC dataset pipeline and Isolation Forest baseline"
+    priority: P2
+    status: BACKLOG
+    estimate: 8
+    sprint_candidate: false
+    depends_on: [P1-002]
+    acceptance:
+      - "5 s windows / 50 samples"
+      - "run-based train/validation split"
+      - "baseline score thresholds derived from validation data"
+    evidence: []
