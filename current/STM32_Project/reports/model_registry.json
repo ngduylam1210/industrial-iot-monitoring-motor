@@ -1,0 +1,193 @@
+{
+  "registry_version": "2.1",
+  "updated_at": "2026-12-10",
+  "models": [
+    {
+      "model_name": "isolation_forest_v2.pkl",
+      "version": "v2",
+      "status": "ARCHIVED_REFERENCE",
+      "path": "archived/v2/models/isolation_forest_v2.pkl",
+      "scaler_name": "scaler_v2.pkl",
+      "scaler_path": "archived/v2/models/scaler_v2.pkl",
+      "algorithm": "IsolationForest",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "contamination": 0.01,
+        "random_state": 42,
+        "max_samples": "auto",
+        "n_jobs": -1
+      },
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "archived/v2/data/in-progress/splits/train_v2.csv",
+      "training_samples": 18000,
+      "decision_threshold": -0.0613,
+      "performance_validation_v2": {
+        "accuracy": 0.99,
+        "f1_score": 0.99,
+        "normal_fpr_%": 1.725,
+        "stall_recall_%": 100.0,
+        "overload_recall_%": 100.0,
+        "stall_detection_delay_ms": 0
+      },
+      "sha256": "049a5f4fa5a6525f79d4c25999f0a5c4da46dee15ac5cac7b9db059ebc193a75"
+    },
+    {
+      "model_name": "scaler_v2.pkl",
+      "version": "v2",
+      "status": "ARCHIVED_REFERENCE",
+      "path": "archived/v2/models/scaler_v2.pkl",
+      "algorithm": "StandardScaler",
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "archived/v2/data/in-progress/splits/train_v2.csv",
+      "sha256": "1b02bc29a67bb4d8faa5cdd1cafac63273f35a2445dbf1ae6541b880fa296c3c"
+    },
+    {
+      "model_name": "isolation_forest_v1.pkl",
+      "version": "v1",
+      "status": "ARCHIVE / LEGACY",
+      "path": "archived/v1/models/isolation_forest_v1.pkl",
+      "scaler_name": "scaler.pkl",
+      "scaler_path": "archived/v1/models/scaler.pkl",
+      "algorithm": "IsolationForest",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "contamination": 0.01,
+        "random_state": 42,
+        "max_samples": "auto",
+        "n_jobs": -1
+      },
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "archived/v1/data/in-progress/splits/train.csv",
+      "training_samples": 6000,
+      "decision_threshold": 0.0,
+      "sha256": "c45b830e9b2f269d5a40eec75f192b3596e70adec76c0b809e3bf61a6d505072"
+    },
+    {
+      "model_name": "scaler.pkl",
+      "version": "v1",
+      "status": "ARCHIVE / LEGACY",
+      "path": "archived/v1/models/scaler.pkl",
+      "algorithm": "StandardScaler",
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "archived/v1/data/in-progress/splits/train.csv",
+      "sha256": "ed343d79a2cdf22abf47c7433d1acdfdca10215a82316f69727b7e80bbb6b9e1"
+    },
+    {
+      "model_name": "isolation_forest.pkl",
+      "version": "v0_prototype",
+      "status": "ARCHIVE / PROTOTYPE",
+      "path": "archived/v0/models/isolation_forest.pkl",
+      "algorithm": "IsolationForest",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "contamination": 0.05,
+        "random_state": 42
+      },
+      "features": "5 features (legacy)",
+      "sha256": "96f93b67935c6bf552e4cee43186125e2abb175f87e3a1ed233cdd3e7c0780d4"
+    },
+    {
+      "model_name": "isolation_forest_v4.pkl",
+      "version": "v4",
+      "model_id": "isolation_forest_v4",
+      "status": "ROLLBACK_REFERENCE",
+      "path": "current/STM32_Project/models/isolation_forest_v4.pkl",
+      "algorithm": "IsolationForest",
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "current/STM32_Project/data/in-progress/datamain/train_data.csv",
+      "training_samples": 18000,
+      "test_dataset": "current/STM32_Project/data/in-progress/datamain/test_data.csv",
+      "test_samples": 7700,
+      "sha256": "fed03c54c9893828b6ac286d0a3444e65f84ff8a7c7610beeb78fa9371600a67",
+      "scaler_path": "current/STM32_Project/models/scaler_v4.pkl",
+      "scaler_sha256": "0dc015005a6232e41dd1e4124bbb3292025d801ea4cdad2332ee0b6539872133",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "contamination": 0.01,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "decision_threshold": -0.0613,
+      "threshold_origin": "Inherited from V2; not newly tuned by ORG-001",
+      "evaluation_artifact": "current/STM32_Project/reports/figures/ml_metrics_v4.csv"
+    },
+    {
+      "model_name": "scaler_v4.pkl",
+      "version": "v4",
+      "status": "ROLLBACK_REFERENCE",
+      "path": "current/STM32_Project/models/scaler_v4.pkl",
+      "algorithm": "StandardScaler",
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "current/STM32_Project/data/in-progress/datamain/train_data.csv",
+      "training_samples": 18000,
+      "test_dataset": "current/STM32_Project/data/in-progress/datamain/test_data.csv",
+      "test_samples": 7700,
+      "sha256": "0dc015005a6232e41dd1e4124bbb3292025d801ea4cdad2332ee0b6539872133"
+    },
+    {
+      "model_name": "isolation_forest.pkl",
+      "model_id": "isolation_forest_v5_augmented",
+      "version": "v5_augmented",
+      "status": "CURRENT_PC_BENCH_PENDING",
+      "path": "current/STM32_Project/data/in-progress/codex_ablation/03_interpolate_target/isolation_forest.pkl",
+      "sha256": "9085856626e97e94000b6125b92df96c007802f2e101073f39c0632e852ce7ce",
+      "scaler_path": "current/STM32_Project/data/in-progress/codex_ablation/03_interpolate_target/scaler.pkl",
+      "scaler_sha256": "1bc98f5290a756db326ad282859f9dd74e356b44ad3e889631c34ed6d31d49b6",
+      "algorithm": "IsolationForest",
+      "features": ["mV", "mA", "mW", "rpm"],
+      "hyperparameters": {
+        "n_estimators": 200,
+        "contamination": 0.01,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "training_dataset": "current/STM32_Project/data/in-progress/codex_ablation/best_train_data.csv",
+      "training_sha256": "c635c35423d7c3ecb744e741450cf7eea83860fc8d2a1a83a7d4a8c6cde1ed6b",
+      "training_samples": 23134,
+      "synthetic_training_samples": 2412,
+      "validation_dataset": "current/STM32_Project/data/in-progress/normal_first_v5/validation_data.csv",
+      "validation_sha256": "816b1c131a35fc8b6734840143bfb8eb3ec9e81fce8c7e4f258cbffa75a53998",
+      "test_dataset": "current/STM32_Project/data/in-progress/normal_first_v5/test_data.csv",
+      "test_sha256": "d5e001aa82105aa570f2c985c1c72df5f610d14578554639399d5188d66b251f",
+      "test_samples": 6771,
+      "decision_threshold": -0.013960601199091038,
+      "threshold_origin": "DATA-001 few_fault_validation from ablation 03_interpolate_target",
+      "evaluation_artifact": "current/STM32_Project/reports/codex_ablation/selection.json"
+    }
+  ],
+  "active_pc_version": "v5_augmented",
+  "current_working_model": "isolation_forest.pkl",
+  "historical_production_model": "isolation_forest_v2.pkl",
+  "layout_manifest": "engineering/ORG-001-moves.json",
+  "dataset_provenance_note": "V4 train/test are byte-identical to V2 splits. V2 light/medium Normal and all Normal V3 sessions are generated data, not new hardware measurement sessions."
+}

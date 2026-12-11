@@ -1,0 +1,5 @@
+ms,mV,mA,mW,rpm,score,AI_RAW,AI_DEFAULT,RULE,ALARM,model_version,threshold,receive_time,processing_latency_ms
+100,11724.0,450.0,5275.0,85.0,0.009350,0,0,0,Normal,isolation_forest_v4,-0.0613,2026-12-10T10:05:10.881020,6.877
+200,11300.0,1050.0,11865.0,10.0,-0.082406,1,1,1,ANOMALY(Rule),isolation_forest_v4,-0.0613,2026-12-10T10:05:10.888020,6.528
+2200,11300.0,1050.0,11865.0,10.0,-0.082406,1,1,1,ANOMALY(Rule),isolation_forest_v4,-0.0613,2026-12-10T10:05:10.895020,6.393
+2400,11724.0,450.0,5275.0,85.0,0.009350,0,0,0,Normal,isolation_forest_v4,-0.0613,2026-12-10T10:05:10.902021,7.345

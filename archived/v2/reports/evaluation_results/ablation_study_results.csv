@@ -1,0 +1,6 @@
+feature_subset,features_count,normal_fpr_%,stall_recall_%,overload_recall_%
+"full [mV,mA,mW,rpm]",4,1.72,100.0,100.0
+"no_voltage [mA,mW,rpm]",3,0.0,0.0,0.0
+"no_power [mV,mA,rpm]",3,1.31,100.0,99.97
+"current_rpm [mA,rpm]",2,0.7,0.0,0.0
+current_only [mA],1,0.0,0.0,0.0

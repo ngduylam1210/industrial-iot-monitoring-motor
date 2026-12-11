@@ -1,0 +1,2 @@
+receive_time,raw_line,error_type,error_detail
+2026-12-10T10:05:10.815018,"2300,ERR,ERR,ERR,85",SENSOR_FAULT,"Loi cam bien INA219 tu firmware (dong: 2300,ERR,ERR,ERR,85)"

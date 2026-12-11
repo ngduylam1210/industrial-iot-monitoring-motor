@@ -1,0 +1,100 @@
+{
+  "run_id": "06_test_drift",
+  "change_description": "Test: apply -3% voltage/power and +4% RPM to every row",
+  "test": {
+    "threshold": -0.013441079876872708,
+    "tn": 5770,
+    "fp": 886,
+    "fn": 0,
+    "tp": 115,
+    "precision": 0.11488511488511488,
+    "recall": 1.0,
+    "fpr": 0.13311298076923078,
+    "f1": 0.2060931899641577,
+    "average_precision": 0.9959830553325494,
+    "roc_auc": 0.9999327184364548,
+    "scenarios": {
+      "normal_light_load": {
+        "rows": 1657,
+        "normal_fpr": 0.003621001810500905,
+        "anomaly_recall": null
+      },
+      "normal_medium_load": {
+        "rows": 1657,
+        "normal_fpr": 0.3095956547978274,
+        "anomaly_recall": null
+      },
+      "normal_no_load": {
+        "rows": 1657,
+        "normal_fpr": 0.0,
+        "anomaly_recall": null
+      },
+      "normal_heavy_load": {
+        "rows": 1500,
+        "normal_fpr": 0.244,
+        "anomaly_recall": null
+      },
+      "anomaly_overload": {
+        "rows": 100,
+        "normal_fpr": null,
+        "anomaly_recall": 1.0
+      },
+      "anomaly_stall": {
+        "rows": 200,
+        "normal_fpr": 0.005405405405405406,
+        "anomaly_recall": 1.0
+      }
+    },
+    "events": [
+      {
+        "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+        "scenario": "anomaly_overload",
+        "start_ms": 300000,
+        "samples": 100,
+        "detected": true,
+        "delay_ms": 0
+      },
+      {
+        "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+        "scenario": "anomaly_stall",
+        "start_ms": 50000,
+        "samples": 15,
+        "detected": true,
+        "delay_ms": 0
+      }
+    ],
+    "event_count": 2,
+    "detected_events": 2,
+    "normal_exposure_hours": 0.19668222222222223,
+    "raw_false_flag_runs": 480,
+    "raw_false_flag_runs_per_hour": 2440.484933395099,
+    "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+    "counts_by_scenario": {
+      "anomaly_overload": {
+        "fp": 0,
+        "fn": 0
+      },
+      "anomaly_stall": {
+        "fp": 1,
+        "fn": 0
+      },
+      "normal_heavy_load": {
+        "fp": 366,
+        "fn": 0
+      },
+      "normal_light_load": {
+        "fp": 6,
+        "fn": 0
+      },
+      "normal_medium_load": {
+        "fp": 513,
+        "fn": 0
+      },
+      "normal_no_load": {
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "notes": "Stress on fixed V5; excluded from selection"
+}

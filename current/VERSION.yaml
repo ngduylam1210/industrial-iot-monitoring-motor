@@ -1,0 +1,15 @@
+layout_version: 1
+organized_on: "2026-11-15"
+firmware:
+  version: V1
+  path: STM32_Project/motor
+  acceptance: "Hardware P0 verification remains open; see root backlog.yaml."
+pc_ml:
+  version: V4
+  path: STM32_Project
+  training_data: STM32_Project/data/in-progress/datamain/train_data.csv
+  test_data: STM32_Project/data/in-progress/datamain/test_data.csv
+dashboard:
+  version: "1.0.0"
+  path: dashboard
+  mode: simulated

@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-17",
+  "scope": "Documentation and future backlog only; no training, data mutation or hardware work",
+  "initial_check_failure": "Link collector expected a path prefix and missed the bare relative note link; fixed regex, no broken target found",
+  "final_check": "PASS",
+  "yaml_checks": {
+    "backlog.yaml": "PASS",
+    "project_state.yaml": "PASS"
+  },
+  "python_syntax": "PASS",
+  "future_tasks": "DATA-002 and DATA-003 DEFERRED",
+  "note_links": [
+    {
+      "from": "README.md",
+      "target": "engineering/DATA-FUTURE-IMPROVEMENTS.md"
+    },
+    {
+      "from": "current\\STM32_Project\\README.md",
+      "target": "../../engineering/DATA-FUTURE-IMPROVEMENTS.md"
+    },
+    {
+      "from": "current\\STM32_Project\\data\\in-progress\\normal_first_v5\\README.md",
+      "target": "../../../../../engineering/DATA-FUTURE-IMPROVEMENTS.md"
+    },
+    {
+      "from": "engineering\\DATA-001-VERIFICATION.md",
+      "target": "DATA-FUTURE-IMPROVEMENTS.md"
+    }
+  ],
+  "protected_artifacts": {
+    "current/STM32_Project/data/in-progress/normal_first_v5/comparison_metrics.csv": {
+      "sha256_before": "d6cefd31d3e808aa2006d246cdba073368a5fc93f12325f6cc9f5ba98dd010a9",
+      "sha256_after": "d6cefd31d3e808aa2006d246cdba073368a5fc93f12325f6cc9f5ba98dd010a9",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/isolation_forest_v5.pkl": {
+      "sha256_before": "bedc8781b1183305d3dfa38f6bd020829e95b493d7d070d9a86ebf0e66f89da9",
+      "sha256_after": "bedc8781b1183305d3dfa38f6bd020829e95b493d7d070d9a86ebf0e66f89da9",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/row_provenance.csv": {
+      "sha256_before": "af23cb6fcd4f0d5aba864de5ff32815b93a1245bede64c55b78b86d330ac656a",
+      "sha256_after": "af23cb6fcd4f0d5aba864de5ff32815b93a1245bede64c55b78b86d330ac656a",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/scaler_v5.pkl": {
+      "sha256_before": "6bde1c18f8b967649964bb401e4f6d4229794dc4b39eb0768d8e6c195d56cc62",
+      "sha256_after": "6bde1c18f8b967649964bb401e4f6d4229794dc4b39eb0768d8e6c195d56cc62",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/test_data.csv": {
+      "sha256_before": "d5e001aa82105aa570f2c985c1c72df5f610d14578554639399d5188d66b251f",
+      "sha256_after": "d5e001aa82105aa570f2c985c1c72df5f610d14578554639399d5188d66b251f",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/test_data.xlsx": {
+      "sha256_before": "ad5951c07052a6b00be5116ff36d4e9a8137f74dc88f66d1d52506dba9bcb7a0",
+      "sha256_after": "ad5951c07052a6b00be5116ff36d4e9a8137f74dc88f66d1d52506dba9bcb7a0",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/train_data.csv": {
+      "sha256_before": "7941cb3da96368f74e2555dd815eed0a56cb0f7bf57b32e8f090294db5245da4",
+      "sha256_after": "7941cb3da96368f74e2555dd815eed0a56cb0f7bf57b32e8f090294db5245da4",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/train_data.xlsx": {
+      "sha256_before": "d80036a270761fdf87bbb9eedd37948fa217fc32f6fe46f309f4b2b7738067fa",
+      "sha256_after": "d80036a270761fdf87bbb9eedd37948fa217fc32f6fe46f309f4b2b7738067fa",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/validation_data.csv": {
+      "sha256_before": "816b1c131a35fc8b6734840143bfb8eb3ec9e81fce8c7e4f258cbffa75a53998",
+      "sha256_after": "816b1c131a35fc8b6734840143bfb8eb3ec9e81fce8c7e4f258cbffa75a53998",
+      "unchanged": true
+    },
+    "current/STM32_Project/data/in-progress/normal_first_v5/validation_data.xlsx": {
+      "sha256_before": "ecf9955935f704bcf077fb734ac26c3fc50aee487558ebb14b2bdee212a3e391",
+      "sha256_after": "ecf9955935f704bcf077fb734ac26c3fc50aee487558ebb14b2bdee212a3e391",
+      "unchanged": true
+    }
+  },
+  "original_source_hashes_unchanged": {
+    "current/STM32_Project/data/raw/measurements/dataset_normal_light_load_20261021_200209.csv": true,
+    "current/STM32_Project/data/raw/measurements/dataset_normal_medium_load_20261021_203956.csv": true,
+    "current/STM32_Project/data/raw/measurements/dataset_normal_no_load_20261021_103017.csv": true,
+    "current/STM32_Project/data/raw/reference-xlsx/normal_heavy_load_10Hz_9000samples_plain.xlsx": true,
+    "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx": true,
+    "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx": true
+  },
+  "misalignment_rows": 0,
+  "scenario_counts": {
+    "train": {
+      "normal_heavy_load": 5950,
+      "normal_light_load": 4924,
+      "normal_medium_load": 4924,
+      "normal_no_load": 4924
+    },
+    "validation": {
+      "normal_light_load": 1612,
+      "normal_medium_load": 1612,
+      "normal_no_load": 1612,
+      "normal_heavy_load": 1450,
+      "anomaly_stall": 400,
+      "anomaly_overload": 100
+    },
+    "test": {
+      "normal_light_load": 1657,
+      "normal_medium_load": 1657,
+      "normal_no_load": 1657,
+      "normal_heavy_load": 1500,
+      "anomaly_stall": 200,
+      "anomaly_overload": 100
+    }
+  }
+}

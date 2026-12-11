@@ -1,0 +1,162 @@
+{
+  "run_id": "04_repeat_all_medium",
+  "change_description": "Train: append one copy of every medium-load row",
+  "test": {
+    "threshold": -0.026139098845809894,
+    "tn": 6620,
+    "fp": 36,
+    "fn": 0,
+    "tp": 115,
+    "precision": 0.7615894039735099,
+    "recall": 1.0,
+    "fpr": 0.005408653846153846,
+    "f1": 0.8646616541353384,
+    "average_precision": 0.7734526772366268,
+    "roc_auc": 0.997483800167224,
+    "scenarios": {
+      "normal_light_load": {
+        "rows": 1657,
+        "normal_fpr": 0.0,
+        "anomaly_recall": null
+      },
+      "normal_medium_load": {
+        "rows": 1657,
+        "normal_fpr": 0.02112251056125528,
+        "anomaly_recall": null
+      },
+      "normal_no_load": {
+        "rows": 1657,
+        "normal_fpr": 0.0,
+        "anomaly_recall": null
+      },
+      "normal_heavy_load": {
+        "rows": 1500,
+        "normal_fpr": 0.0,
+        "anomaly_recall": null
+      },
+      "anomaly_overload": {
+        "rows": 100,
+        "normal_fpr": null,
+        "anomaly_recall": 1.0
+      },
+      "anomaly_stall": {
+        "rows": 200,
+        "normal_fpr": 0.005405405405405406,
+        "anomaly_recall": 1.0
+      }
+    },
+    "events": [
+      {
+        "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_overload_10Hz_6000samples_plain.xlsx",
+        "scenario": "anomaly_overload",
+        "start_ms": 300000,
+        "samples": 100,
+        "detected": true,
+        "delay_ms": 0
+      },
+      {
+        "source": "current/STM32_Project/data/raw/reference-xlsx/anomaly_stall_10Hz_600samples_plain.xlsx",
+        "scenario": "anomaly_stall",
+        "start_ms": 50000,
+        "samples": 15,
+        "detected": true,
+        "delay_ms": 0
+      }
+    ],
+    "event_count": 2,
+    "detected_events": 2,
+    "normal_exposure_hours": 0.19668222222222223,
+    "raw_false_flag_runs": 34,
+    "raw_false_flag_runs_per_hour": 172.86768278215283,
+    "note": "Instantaneous flags, no temporal alarm filter; observed excerpts, not deployment alarms/hour.",
+    "counts_by_scenario": {
+      "anomaly_overload": {
+        "fp": 0,
+        "fn": 0
+      },
+      "anomaly_stall": {
+        "fp": 1,
+        "fn": 0
+      },
+      "normal_heavy_load": {
+        "fp": 0,
+        "fn": 0
+      },
+      "normal_light_load": {
+        "fp": 0,
+        "fn": 0
+      },
+      "normal_medium_load": {
+        "fp": 35,
+        "fn": 0
+      },
+      "normal_no_load": {
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "notes": "Clean common test",
+  "validation": {
+    "threshold": -0.026139098845809894,
+    "fp_normal": 16,
+    "fp_medium_load": 15,
+    "medium_blocks": [
+      {
+        "samples": 806,
+        "fp": 15,
+        "fpr": 0.018610421836228287
+      },
+      {
+        "samples": 806,
+        "fp": 0,
+        "fpr": 0.0
+      }
+    ],
+    "calibration_trials": [
+      {
+        "alpha": 0.001,
+        "threshold": -0.041386768107383176,
+        "validation_fpr": 0.0009014423076923077,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 0.23,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": false
+      },
+      {
+        "alpha": 0.0025,
+        "threshold": -0.026139098845809894,
+        "validation_fpr": 0.002403846153846154,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 1.0,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": true,
+        "selected": true
+      },
+      {
+        "alpha": 0.005,
+        "threshold": -0.010691524746240466,
+        "validation_fpr": 0.004957932692307692,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 1.0,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": true
+      },
+      {
+        "alpha": 0.01,
+        "threshold": 0.0011687459473492812,
+        "validation_fpr": 0.009915865384615384,
+        "validation_recall_by_fault": {
+          "anomaly_overload": 1.0,
+          "anomaly_stall": 1.0
+        },
+        "recall_constraint_pass": true
+      }
+    ]
+  },
+  "original_train_rows": 20722,
+  "added_rows": 4924
+}

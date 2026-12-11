@@ -1,0 +1,49 @@
+{
+  "task": "DATA-001",
+  "date": "2026-11-17",
+  "status": "VERIFIED_PENDING_GIT",
+  "build": {
+    "command": "python -B current/STM32_Project/scripts/build_normal_first_v5.py",
+    "initial_result": "FAIL: openpyxl StyleProxy equality check; copied styles and style arrays confirmed matching workbook headers",
+    "correction": "Compare copies of font/fill/border values across workbooks; no presentation or measurements changed",
+    "final_exit_code": 0,
+    "csv_hashes_stable_across_successful_builds": true
+  },
+  "pytest": {
+    "command": "python -B -m pytest -q -p no:cacheprovider current/STM32_Project/scripts/tests/test_normal_first_v5.py",
+    "exit_code": 0,
+    "passed": 10,
+    "failed": 0,
+    "seconds": 9.96,
+    "warnings": ["External pytz datetime.datetime.utcfromtimestamp deprecation"]
+  },
+  "integrity": {
+    "csv_xlsx_roundtrip": "PASS",
+    "header_template": "PASS",
+    "source_row_lineage": "PASS",
+    "split_source_row_disjointness": "PASS",
+    "normal_embargo_5_seconds": "PASS",
+    "protected_source_and_v4_files": 10,
+    "protected_hashes_unchanged": true,
+    "synthetic_measurements": 0
+  },
+  "evaluation": {
+    "report": "current/STM32_Project/data/in-progress/normal_first_v5/evaluation.json",
+    "new_common_test": {
+      "normal": 6656,
+      "anomaly": 115,
+      "v4_original_threshold": {"fp": 2126, "fn": 0},
+      "v5_validation_threshold": {"fp": 121, "fn": 0},
+      "positive_excerpts": 2,
+      "independent_session_holdout": false
+    },
+    "unchanged_legacy_test": {
+      "rows": 7700,
+      "v4_original_threshold": {"fp": 15, "fn": 0},
+      "v5_validation_threshold": {"fp": 1, "fn": 0}
+    }
+  },
+  "firmware_build_and_bench": "NOT RUN; isolated PC data experiment",
+  "git_commit": "PENDING: project root has no Git repository",
+  "prepared_commit_message": "DATA-001: derive Normal-first dataset and compare isolated V5 baseline"
+}

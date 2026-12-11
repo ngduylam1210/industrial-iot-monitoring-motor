@@ -1,0 +1,58 @@
+{
+  "task": "DATA-004",
+  "profile": "v5_augmented",
+  "default_realtime_self_test": {
+    "passed": 11,
+    "total": 11,
+    "mean_processing_ms": 6.487
+  },
+  "rollback_realtime_self_test": {
+    "passed": 11,
+    "total": 11,
+    "mean_processing_ms": 6.265
+  },
+  "retrained_bundle_hashes_match_registry": true,
+  "training_report": "current/STM32_Project/models/training_runs/v5_augmented_adoption_check/evaluation.json",
+  "mocked_uart": {
+    "v5_augmented": {
+      "mock_uart_writes": [
+        "START",
+        "N",
+        "A",
+        "N"
+      ],
+      "valid_rows": 4,
+      "sensor_fault_rows": 1
+    },
+    "v4": {
+      "mock_uart_writes": [
+        "START",
+        "N",
+        "A",
+        "N"
+      ],
+      "valid_rows": 4,
+      "sensor_fault_rows": 1
+    }
+  },
+  "common_test_replay_per_sample": {
+    "v5_augmented": {
+      "ai_only_fp": 19,
+      "ai_only_fn": 0,
+      "per_sample_alarm_fp": 1,
+      "per_sample_alarm_fn": 0
+    },
+    "v4": {
+      "ai_only_fp": 2126,
+      "ai_only_fn": 0,
+      "per_sample_alarm_fp": 1,
+      "per_sample_alarm_fn": 0
+    }
+  },
+  "physical_bench_run": false,
+  "protected_file_hashes_verified": 90,
+  "legacy_layout_read_only_verification": {
+    "hashes_checked": 902,
+    "resolved_paths": 19
+  }
+}

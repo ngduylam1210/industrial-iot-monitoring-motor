@@ -1,0 +1,111 @@
+{
+  "registry_version": "1.0",
+  "updated_at": "2026-10-28",
+  "production_model": "isolation_forest_v2.pkl",
+  "models": [
+    {
+      "model_name": "isolation_forest_v2.pkl",
+      "version": "v2",
+      "status": "ACTIVE",
+      "path": "models/active/isolation_forest_v2.pkl",
+      "scaler_name": "scaler_v2.pkl",
+      "scaler_path": "models/active/scaler_v2.pkl",
+      "algorithm": "IsolationForest",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "contamination": 0.01,
+        "random_state": 42,
+        "max_samples": "auto",
+        "n_jobs": -1
+      },
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "data/splits/v2/train_v2.csv",
+      "training_samples": 18000,
+      "decision_threshold": -0.0613,
+      "performance_validation_v2": {
+        "accuracy": 0.99,
+        "f1_score": 0.99,
+        "normal_fpr_%": 1.725,
+        "stall_recall_%": 100.0,
+        "overload_recall_%": 100.0,
+        "stall_detection_delay_ms": 0
+      },
+      "sha256": "049a5f4fa5a6525f79d4c25999f0a5c4da46dee15ac5cac7b9db059ebc193a75"
+    },
+    {
+      "model_name": "scaler_v2.pkl",
+      "version": "v2",
+      "status": "ACTIVE",
+      "path": "models/active/scaler_v2.pkl",
+      "algorithm": "StandardScaler",
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "data/splits/v2/train_v2.csv",
+      "sha256": "1b02bc29a67bb4d8faa5cdd1cafac63273f35a2445dbf1ae6541b880fa296c3c"
+    },
+    {
+      "model_name": "isolation_forest_v1.pkl",
+      "version": "v1",
+      "status": "ARCHIVE / LEGACY",
+      "path": "models/archive/isolation_forest_v1.pkl",
+      "scaler_name": "scaler.pkl",
+      "scaler_path": "models/archive/scaler.pkl",
+      "algorithm": "IsolationForest",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "contamination": 0.01,
+        "random_state": 42,
+        "max_samples": "auto",
+        "n_jobs": -1
+      },
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "data/archive/train.csv",
+      "training_samples": 6000,
+      "decision_threshold": 0.0,
+      "sha256": "c45b830e9b2f269d5a40eec75f192b3596e70adec76c0b809e3bf61a6d505072"
+    },
+    {
+      "model_name": "scaler.pkl",
+      "version": "v1",
+      "status": "ARCHIVE / LEGACY",
+      "path": "models/archive/scaler.pkl",
+      "algorithm": "StandardScaler",
+      "features": [
+        "mV",
+        "mA",
+        "mW",
+        "rpm"
+      ],
+      "training_dataset": "data/archive/train.csv",
+      "sha256": "ed343d79a2cdf22abf47c7433d1acdfdca10215a82316f69727b7e80bbb6b9e1"
+    },
+    {
+      "model_name": "isolation_forest.pkl",
+      "version": "v0_prototype",
+      "status": "ARCHIVE / PROTOTYPE",
+      "path": "models/archive/isolation_forest.pkl",
+      "algorithm": "IsolationForest",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "contamination": 0.05,
+        "random_state": 42
+      },
+      "features": "5 features (legacy)",
+      "sha256": "96f93b67935c6bf552e4cee43186125e2abb175f87e3a1ed233cdd3e7c0780d4"
+    }
+  ]
+}

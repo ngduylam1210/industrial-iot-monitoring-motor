@@ -1,0 +1,2 @@
+receive_time,raw_line,error_type,error_detail
+2026-12-09T17:35:24.268942,[FAULT] UNDERVOLTAGE DETECTED! MOTOR STOPPED.,INCOMPLETE_DATA,"Yeu cau it nhat 5 truong, nhan 1"
