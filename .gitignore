@@ -1,16 +1,38 @@
-Debug/
-Release/
-*.o
-*.elf
-*.bin
-*.hex
-*.map
-*.su
-*.d
-.vscode/
-__pycache__/
-*.pyc
+# Local environments and dependencies
 .venv/
 venv/
-STM32CubeIDE/third_parties_plugins/
-STM32CubeIDE/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.npm-cache/
+
+# Local credentials (keep configuration examples)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Generated firmware, frontend and test output
+Debug/
+Release/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.verification/
+.sites/
+current/STM32_Project/reports/cdc-build-*/
+obsolete/build-artifacts/
+obsolete/caches/
+
+# Unrelated vendored Git checkout; retained locally
+obsolete/tools/Antigravity-cheaper/
+
+# OS metadata
+Thumbs.db
+.DS_Store

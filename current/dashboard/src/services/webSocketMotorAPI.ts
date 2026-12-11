@@ -150,7 +150,7 @@ export function isSensorReading(value: unknown): value is SensorReading {
     Number.isFinite(v.duty) &&
     v.duty >= 0 &&
     v.duty <= 100 &&
-    ["voltage", "current", "power", "rpm", "temperature"].every(
+    ["voltage", "current", "power", "rpm"].every(
       (key) =>
         v[key] === null ||
         (typeof v[key] === "number" && Number.isFinite(v[key])),
@@ -171,7 +171,7 @@ export function isMotorState(value: unknown): value is MotorState {
     v.targetDuty <= 100 &&
     typeof v.emergencyLatched === "boolean" &&
     (v.fault === null ||
-      ["overcurrent", "overtemperature", "sensor"].includes(String(v.fault))) &&
+      ["overcurrent", "sensor"].includes(String(v.fault))) &&
     (v.startedAt === null ||
       (typeof v.startedAt === "number" && Number.isFinite(v.startedAt)))
   );

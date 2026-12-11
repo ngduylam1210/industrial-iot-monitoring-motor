@@ -1,0 +1,9 @@
+run_id,change_description,threshold,f1_anomaly,precision,recall,fp,fn,fp_medium_load,notes
+baseline_v5,"Clean V5 re-fit, original validation policy",-0.013441079876872708,0.6552706552706553,0.4872881355932203,1.0,121,0,120,Clean common test; ablation reference
+baseline_v4,Saved realtime V4 on the same clean test,-0.0613,0.09762308998302208,0.051316376617581434,1.0,2126,0,29,Clean common test; frozen reference
+01_repeat_target_1x,Train: append one copy of each targeted medium-load row,-0.0356869055085699,0.8984375,0.8156028368794326,1.0,26,0,25,Clean common test
+02_repeat_target_3x,Train: append three copies of each targeted medium-load row,-0.01628099961065521,0.9090909090909091,0.8333333333333334,1.0,23,0,22,Clean common test
+03_interpolate_target,Train: add three local interpolations per targeted medium-load row,-0.013960601199091038,0.9236947791164659,0.8582089552238806,1.0,19,0,17,Clean common test
+04_repeat_all_medium,Train: append one copy of every medium-load row,-0.026139098845809894,0.8646616541353384,0.7615894039735099,1.0,36,0,35,Clean common test
+05_tight_threshold,Validation: impose alpha=0.5% without per-fault recall gate,-0.026294387197918545,0.6853146853146853,0.5730994152046783,0.8521739130434782,73,17,73,Stress on fixed V5; excluded from selection
+06_test_drift,Test: apply -3% voltage/power and +4% RPM to every row,-0.013441079876872708,0.2060931899641577,0.11488511488511488,1.0,886,0,513,Stress on fixed V5; excluded from selection

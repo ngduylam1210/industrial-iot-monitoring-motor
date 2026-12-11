@@ -34,16 +34,8 @@ export function readingSeverity(
     reading.rpm === null
   )
     return "danger";
-  if (
-    reading.current >= thresholds.dangerCurrent ||
-    (reading.temperature ?? 0) >= thresholds.dangerTemperature
-  )
-    return "danger";
-  if (
-    reading.current >= thresholds.warningCurrent ||
-    (reading.temperature ?? 0) >= thresholds.warningTemperature
-  )
-    return "warning";
+  if (reading.current >= thresholds.dangerCurrent) return "danger";
+  if (reading.current >= thresholds.warningCurrent) return "warning";
   return "normal";
 }
 export function downloadFile(

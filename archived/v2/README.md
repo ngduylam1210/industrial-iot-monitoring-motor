@@ -8,6 +8,7 @@
 - `scripts/data-prep/`: chuẩn bị Normal V2, scaler và ghép các tập dữ liệu.
 - `scripts/research/`: thí nghiệm V2 ban đầu.
 - `data/in-progress/splits/`: train_v2.csv, validation_v2.csv, test_v2.csv và tập con Normal.
+- `data/in-progress/generated-normal/`: Normal tải nhẹ/vừa được sinh mô phỏng.
 - `models/`: isolation_forest_v2.pkl và scaler_v2.pkl.
 - `reports/`: kết quả đánh giá V2 và nghiên cứu đặc trưng.
 

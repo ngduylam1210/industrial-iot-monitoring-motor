@@ -16,7 +16,7 @@ Máy tính, từ 1280 px
 │ Logo / tên trạm       Trạng thái kết nối · Kết nối/ngắt · Sáng/tối · HP│
 ├─────┬────────────────────────────────────────────────────────────────┤
 │     │ Tiêu đề tổng quan                         Trạng thái động cơ    │
-│Điều │ Điện áp | Dòng | Công suất | Nhiệt độ | RPM | PWM              │
+│Điều │ Điện áp | Dòng | Công suất | RPM | PWM                        │
 │hướng├─────────────────────────────────┬──────────────────────────────┤
 │thu  │ Tín hiệu thời gian thực         │ Bảng điều khiển              │
 │gọn  │ Điện áp / Dòng / Công suất      │ Chế độ, 4 nút, PWM, chiều    │

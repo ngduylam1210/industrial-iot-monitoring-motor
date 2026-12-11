@@ -23,6 +23,7 @@
 
 /* USER CODE BEGIN INCLUDE */
 #include "main.h"
+#include <string.h>
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,6 +96,9 @@ uint8_t UserTxBufferFS[APP_TX_DATA_SIZE];
 
 /* USER CODE BEGIN PRIVATE_VARIABLES */
 extern volatile uint8_t ai_alarm_flag;
+static char stream_command[6];
+static uint8_t stream_command_length;
+static uint8_t stream_command_discard;
 /* USER CODE END PRIVATE_VARIABLES */
 
 /**
@@ -164,6 +168,10 @@ static int8_t CDC_Init_FS(void)
 static int8_t CDC_DeInit_FS(void)
 {
   /* USER CODE BEGIN 4 */
+  ml_state_stream_enabled = 0;
+  data_logging_enabled = 0;
+  stream_command_length = 0;
+  stream_command_discard = 0;
   return (USBD_OK);
   /* USER CODE END 4 */
 }
@@ -256,24 +264,81 @@ static int8_t CDC_Control_FS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
   * @param  Len: Number of data received (in bytes)
   * @retval Result of the operation: USBD_OK if all operations are OK else USBD_FAIL
   */
+static void Handle_CDC_Command(const char *command)
+{
+  if (strcmp(command, "START") == 0 || strcmp(command, "S") == 0) {
+    ml_state_stream_enabled = 0;
+    data_logging_enabled = 1;
+    return;
+  }
+  if (strcmp(command, "STOP") == 0) {
+    ml_state_stream_enabled = 0;
+    data_logging_enabled = 0;
+    return;
+  }
+  if (command[1] != '\0') {
+    return;
+  }
+  switch (command[0]) {
+    case 'Q': /* Subscribe to telemetry and versioned status. */
+      data_logging_enabled = 1;
+      ml_state_stream_enabled = 1;
+      break;
+    case 'A': ai_alarm_flag = 1; break;
+    case 'N': ai_alarm_flag = 0; break;
+    case '1':
+    case 'L':
+      ml_state_stream_enabled = 0;
+      data_logging_enabled = 1;
+      break;
+    case '0':
+    case 'X':
+    case 'E':
+      ml_state_stream_enabled = 0;
+      data_logging_enabled = 0;
+      Safety_Reset();
+      break;
+    case 'R': Safety_Reset(); break;
+    default: break;
+  }
+}
+
+static char Upper_CDC_Byte(char cmd)
+{
+  return (cmd >= 'a' && cmd <= 'z') ? (char)(cmd - 'a' + 'A') : cmd;
+}
+
 static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
 {
   /* USER CODE BEGIN 6 */
-  if (*Len > 0) {
-    char cmd = (char)Buf[0];
-    if (cmd == 'A') {
-      ai_alarm_flag = 1; /* Bật cờ cảnh báo AI */
-    } else if (cmd == 'N') {
-      ai_alarm_flag = 0; /* Tắt cờ cảnh báo AI */
-    } else if (cmd == '1' || cmd == 'L' || cmd == 'l' || cmd == 'S' || cmd == 's') {
-      data_logging_enabled = 1;
-    } else if (cmd == '0' || cmd == 'X' || cmd == 'x' || cmd == 'E' || cmd == 'e') {
-      data_logging_enabled = 0;
-      Safety_Reset();
-    } else if (cmd == 'R' || cmd == 'r') {
-      Safety_Reset();
+  /* The older inference client emits A/N as single-byte USB transfers. */
+  if (*Len == 1 && !stream_command_length && !stream_command_discard) {
+    char cmd = Upper_CDC_Byte((char)Buf[0]);
+    if (cmd != '\0' && strchr("AN1L0XER", cmd) != NULL) {
+      char legacy[] = {cmd, '\0'};
+      Handle_CDC_Command(legacy);
+      goto receive_next;
     }
   }
+
+  for (uint32_t i = 0; i < *Len; i++) {
+    char cmd = Upper_CDC_Byte((char)Buf[i]);
+    if (cmd == '\r' || cmd == '\n') {
+      if (stream_command_length && !stream_command_discard) {
+        stream_command[stream_command_length] = '\0';
+        Handle_CDC_Command(stream_command);
+      }
+      stream_command_length = 0;
+      stream_command_discard = 0;
+    } else if (!stream_command_discard) {
+      if (cmd < 0x20 || stream_command_length >= sizeof(stream_command) - 1U) {
+        stream_command_discard = 1;
+      } else {
+        stream_command[stream_command_length++] = cmd;
+      }
+    }
+  }
+receive_next:
   USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
   USBD_CDC_ReceivePacket(&hUsbDeviceFS);
   return (USBD_OK);
@@ -296,10 +361,15 @@ uint8_t CDC_Transmit_FS(uint8_t* Buf, uint16_t Len)
   uint8_t result = USBD_OK;
   /* USER CODE BEGIN 7 */
   USBD_CDC_HandleTypeDef *hcdc = (USBD_CDC_HandleTypeDef*)hUsbDeviceFS.pClassData;
+  if (hcdc == NULL || hUsbDeviceFS.dev_state != USBD_STATE_CONFIGURED || Len > sizeof(UserTxBufferFS)) {
+    return USBD_FAIL;
+  }
   if (hcdc->TxState != 0){
     return USBD_BUSY;
   }
-  USBD_CDC_SetTxBuffer(&hUsbDeviceFS, Buf, Len);
+  /* USB keeps the buffer until the asynchronous IN transfer completes. */
+  memcpy(UserTxBufferFS, Buf, Len);
+  USBD_CDC_SetTxBuffer(&hUsbDeviceFS, UserTxBufferFS, Len);
   result = USBD_CDC_TransmitPacket(&hUsbDeviceFS);
   /* USER CODE END 7 */
   return result;

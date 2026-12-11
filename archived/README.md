@@ -2,10 +2,10 @@
 
 | Thư mục | Vai trò |
 |---|---|
-| `v0/` | Model prototype |
+| `v0/` | Model prototype và script sinh dữ liệu mẫu |
 | `v1/` | Tiền xử lý V1, các tập chia và model/scaler V1 |
 | `v2/` | Pipeline hybrid, kiểm thử, dữ liệu và model V2 |
-| `v3/` | Nghiên cứu Normal V3 và các tập chia |
+| `v3/` | Nghiên cứu Normal V3, dữ liệu sinh theo session và các tập chia |
 | `audits/2026-10-28/` | Báo cáo kiểm toán và manifest dữ liệu cũ |
 | `research-index/` | Danh mục nghiên cứu trước khi sắp xếp; đường dẫn cũ là lịch sử |
 | `design-records/` | Tài liệu thiết kế firmware cũ, có thông số đã thay đổi |

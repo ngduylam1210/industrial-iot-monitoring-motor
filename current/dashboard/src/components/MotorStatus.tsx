@@ -34,7 +34,7 @@ export function StatusBadge() {
   );
 }
 
-function MotorDrawing({
+export function MotorDrawing({
   running,
   reverse,
 }: {

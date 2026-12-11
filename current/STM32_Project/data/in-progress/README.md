@@ -1,6 +1,12 @@
 # Dữ liệu dẫn xuất / đang xử lý
 
-`datamain/` chứa bộ dữ liệu V4 đang sử dụng:
+Tập train mặc định là [`codex_ablation/best_train_data.csv`](codex_ablation/best_train_data.csv),
+gồm 20.722 dòng Normal V5 gốc và 2.412 dòng nội suy tải vừa có truy vết.
+`normal_first_v5/validation_data.csv` và `normal_first_v5/test_data.csv`
+là validation và test sạch. [Cấu hình PC](../../reports/model_registry.json)
+ghi các đường dẫn và hash tương ứng.
+
+`datamain/` chứa bộ dữ liệu V4 để đối chiếu:
 
 | File | Mẫu | Vai trò |
 |---|---:|---|
@@ -15,7 +21,7 @@ trùng từng byte với bộ V2 trong `archived/v2/data/in-progress/splits/`.
 Schema: `ms,mV,mA,mW,rpm,label,scenario`.
 Model học `mV,mA,mW,rpm`; không dùng dự đoán của model để thay nhãn gốc.
 
-File làm sạch và các tập chia mới đều thuộc
+File làm sạch, dữ liệu sinh mô phỏng và các tập chia mới đều thuộc
 `in-progress/`; tên này phân biệt chúng với dữ liệu đầu vào bất biến trong `raw/`.
 
 ## DATA-001 — Normal-first V5
@@ -28,7 +34,7 @@ File làm sạch và các tập chia mới đều thuộc
 | `validation_data` | 6.786 | 6.656 | 130 |
 | `test_data` | 6.771 | 6.656 | 115 |
 
-Sáu đầu vào từ raw. Từng dòng giữ nguyên
+Sáu đầu vào từ raw; không lấy Normal mô phỏng V2/V3. Từng dòng giữ nguyên
 timestamp/số đo/nhãn, có provenance riêng. XLSX theo template gốc. Không gọi
 các đoạn train/validation/test cùng nguồn là phiên đo độc lập. Kết quả AI thuần,
 hiệu chỉnh ngưỡng từ validation và kiểm tra toàn vẹn được lưu cùng thư mục.

@@ -3,7 +3,7 @@ export type ConnectionStatus = "disconnected" | "connecting" | "connected";
 export type MotorMode = "manual" | "auto" | "test";
 export type MotorDirection = "cw" | "ccw";
 export type Severity = "info" | "success" | "warning" | "danger";
-export type FaultKind = "overcurrent" | "overtemperature" | "sensor";
+export type FaultKind = "overcurrent" | "sensor";
 export type Navigation =
   | "dashboard"
   | "control"
@@ -17,7 +17,6 @@ export interface SensorReading {
   voltage: number | null;
   current: number | null;
   power: number | null;
-  temperature: number | null;
   rpm: number | null;
   duty: number;
   simulated: boolean;
@@ -51,8 +50,6 @@ export interface MotorEvent {
 export interface Thresholds {
   warningCurrent: number;
   dangerCurrent: number;
-  warningTemperature: number;
-  dangerTemperature: number;
 }
 
 export interface TransportHandlers {
@@ -85,8 +82,6 @@ export const INITIAL_MOTOR: MotorState = {
 export const DEFAULT_THRESHOLDS: Thresholds = {
   warningCurrent: 900,
   dangerCurrent: 1300,
-  warningTemperature: 60,
-  dangerTemperature: 75,
 };
 
 export const STATUS_LABELS: Record<MotorStatus, string> = {
@@ -102,6 +97,5 @@ export const MODE_LABELS: Record<MotorMode, string> = {
 };
 export const FAULT_LABELS: Record<FaultKind, string> = {
   overcurrent: "Quá dòng",
-  overtemperature: "Quá nhiệt",
   sensor: "Mất cảm biến",
 };

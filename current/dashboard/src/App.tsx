@@ -13,8 +13,15 @@ import { TooltipProvider } from "./components/ui/tooltip";
 import { useMotorData, useClock } from "./hooks/useMotorData";
 import { useMotorStore, motorTransport } from "./store/motorStore";
 import { formatDuration } from "./lib/utils";
+import { LiveDashboard } from "./components/LiveDashboard";
 
 export default function App() {
+  return new URLSearchParams(window.location.search).get("demo") === "1"
+    ? <DemoDashboard />
+    : <LiveDashboard />;
+}
+
+function DemoDashboard() {
   useMotorData();
   const now = useClock();
   const sessionStartedAt = useMotorStore((s) => s.sessionStartedAt);

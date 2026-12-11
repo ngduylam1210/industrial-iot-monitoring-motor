@@ -74,8 +74,7 @@ export function SettingsDialog() {
             event.preventDefault();
             if (
               Object.values(draft).some((v) => !Number.isFinite(v) || v <= 0) ||
-              draft.warningCurrent >= draft.dangerCurrent ||
-              draft.warningTemperature >= draft.dangerTemperature
+              draft.warningCurrent >= draft.dangerCurrent
             ) {
               setError(
                 "Các ngưỡng phải lớn hơn 0; ngưỡng cảnh báo phải nhỏ hơn ngưỡng nguy hiểm.",
@@ -94,8 +93,6 @@ export function SettingsDialog() {
               [
                 ["warningCurrent", "Dòng cảnh báo", "mA", 10000],
                 ["dangerCurrent", "Dòng nguy hiểm", "mA", 10000],
-                ["warningTemperature", "Nhiệt độ cảnh báo", "°C", 150],
-                ["dangerTemperature", "Nhiệt độ nguy hiểm", "°C", 150],
               ] as const
             ).map(([key, label, unit, max]) => (
               <label key={key} className="settings-field">
@@ -123,8 +120,7 @@ export function SettingsDialog() {
           <div className="settings-notice">
             <Info size={17} />
             <p>
-              Nhiệt độ hiện chỉ là dữ liệu mô phỏng. Các ngưỡng giao diện không
-              thay thế bảo vệ trong firmware và không được ghi xuống STM32.
+              Các ngưỡng giao diện chỉ áp dụng cho màn hình này.
             </p>
           </div>
           {error && (

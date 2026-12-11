@@ -43,15 +43,18 @@ N = 3000
 DT_MS = 100
 
 def generate_session(scenario, session_id, config):
+    # Seed rieng cho moi phien
     rng = np.random.default_rng(
         20261028 + session_id
         + list(CONFIGS).index(scenario) * 100
     )
 
+    # Bien thien tham so giua cac phien
     base_current = config["mA"] + rng.uniform(-8, 8)
     base_rpm = config["rpm"] + rng.uniform(-4, 4)
     base_voltage = config["mV"] + rng.uniform(-75, 75)
 
+    # Nhiễu tải có tương quan theo thời gian
     load = np.zeros(N)
     noise = rng.normal(0, 1, N)
 

@@ -79,6 +79,70 @@
   No new training, data collection, firmware build, bench or ML test result claimed.
 - Verification: `engineering/DATA-FUTURE-protected-inputs.json`.
 
+## DATA-001 — Chạy lại V5 và đối chiếu V4, 2026-12-10
+
+Theo yêu cầu của chủ dự án, huấn luyện lại V5 trên PC rồi so với V4 đã lưu
+trên cùng test Normal-first và test V4 cũ. Đánh giá F1, precision, recall, FPR,
+average precision, ROC-AUC, khả năng phát hiện sự kiện và báo nhầm theo mức
+tải. V4 dùng ngưỡng `-0.0613`. V5 chọn ngưỡng trên validation, đạt
+`-0.013441079876872708`, FPR validation 0,9916% và recall 100% với từng loại
+overload/stall.
+
+| Tập test | Model | F1 Anomaly | Precision | Recall | FPR | FP | FN | Sự kiện |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Normal-first, 6.771 mẫu | V4 | 9,76% | 5,13% | 100% | 31,94% | 2.126 | 0 | 2/2 |
+| Normal-first, 6.771 mẫu | V5 | 65,53% | 48,73% | 100% | 1,82% | 121 | 0 | 2/2 |
+| V4 cũ, 7.700 mẫu | V4 | 99,75% | 99,50% | 100% | 0,3202% | 15 | 0 | 2/2 |
+| V4 cũ, 7.700 mẫu | V5 | 99,98% | 99,97% | 100% | 0,0213% | 1 | 0 | 2/2 |
+
+**Giữ V4 cho realtime.** Dù V5 cải thiện các chỉ số tổng hợp, trên 1.657 mẫu
+Normal tải vừa của test Normal-first, số báo nhầm tăng từ 29 (1,75%) lên
+120 (7,24%). Quyết định dùng cả FPR theo tải vì đây là một chế độ vận hành
+thực tế của motor. Trong test V4 cũ, hai bản đều có 0 báo nhầm trên 1.500 mẫu
+tải vừa. V5 tiếp tục là bản thử nghiệm PC. Hai phép thử dùng dữ liệu hồi cứu.
+Các đoạn V5 cùng phiên nguồn và chưa có đánh giá realtime/phiên đo độc lập mới.
+
+- Builder chạy thành công với `--output current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210`. Train/validation/test có 20.722/6.786/6.771 mẫu. Kiểm tra CSV/XLSX, truy vết và phân tách tập đạt.
+- Pytest DATA-001 chạy với bộ tệp đầu ra của lượt thử: **10 passed, 1 warning (pytz), 32,77 s**.
+- Nạp lại hai cặp model/scaler và tính lại các chỉ số ở ngưỡng sử dụng. Cả 12 dòng trong bảng so sánh trùng kết quả đã lưu. SHA-256 ba CSV chia tập khớp bộ V5 gốc. SHA-256 của 50 file được bảo vệ, gồm dữ liệu gốc, V4, registry, script realtime và bộ V5 gốc, khớp trước/sau.
+- [Bảng kết quả](../current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/comparison_metrics.csv) · [Chi tiết theo tải và sự kiện](../current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/evaluation.json) · [Kiểm tra dữ liệu](../current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/verification.json).
+- Git traceability vẫn chờ vì thư mục gốc chưa là Git repository. Commit message chuẩn bị: `DATA-001: rerun V5 benchmark and retain V4 for realtime`.
+
+## DATA-004 — Chuyển mặc định PC sang V5 Augmented, 2026-12-10
+
+- Chạy `train_active.py` trên 23.134 mẫu Normal. SHA-256 model/scaler khớp
+  cặp đã đăng ký. Ngưỡng tái lập `-0.013960601199091038`. Trên tập test sạch,
+  AI thuần có F1 92,37%, FP=19, FN=0.
+- Self-test realtime V5 Augmented 11/11, trung bình 6,487 ms/mẫu. Self-test
+  `--model v4` 11/11, trung bình 6,265 ms/mẫu.
+- Serial mô phỏng kiểm tra cả hai cấu hình, đúng chuỗi `START`, `N`, `A`,
+  `N`. Bốn dòng đo và một dòng lỗi cảm biến vào đúng file log. Log ghi đúng
+  phiên bản và ngưỡng. Khi tính cảnh báo kết hợp luật vật lý trên từng mẫu
+  của test sạch, cả hai cấu hình có FP=1, FN=0. Kết quả này tính theo mẫu,
+  trước điều kiện duy trì cảnh báo 2 giây.
+- Xuất biểu đồ test cho V5 Augmented. SHA-256 của 90 file dữ liệu gốc, các bộ
+  chia, model đã lưu và mã firmware đã kiểm khớp trước/sau. Bằng chứng ở
+  [`verification.json`](../current/STM32_Project/reports/active_ml/verification.json).
+  Thử nghiệm bench STM32, phiên đo độc lập và truy vết Git còn chờ.
+
+## P1-004 — PB13 và dashboard USB CDC, 2026-12-10
+
+- Firmware Cortex-M3 biên dịch và liên kết 35 nguồn bằng GNU Arm trong
+  STM32CubeIDE. Kích thước ELF: text 55.160 B, data 472 B, bss 8.488 B.
+  Linker báo segment RWX. Chưa nạp và thử trên bo thật.
+- Pytest motor agent 6/6: khung trạng thái chia gói, PB13 ON/OFF, nạp
+  model thật, `ERR` và khoảng trống, reset bộ đếm, reconnect qua cổng COM
+  mô phỏng. HTTP loopback trả mẫu từ fixture telemetry và reset PC.
+- Script `collect_data.py` nguyên bản chạy với COM mô phỏng, phát
+  `START\n`/`STOP\n` và ghi CSV bảy cột. SHA-256 của 48 file lịch sử
+  được bảo vệ và 5 artifact V5 Augmented khớp bản đã công bố.
+- Dashboard TypeScript/Vite build đạt. 15/15 kiểm thử demo đạt khi chạy
+  Node test runner trong cùng tiến trình. Playwright bị chặn khi tạo
+  worker (`spawn EPERM`). Thử Chrome trực tiếp cũng bị Windows từ chối
+  IPC (`Access is denied`). Kiểm thử trình duyệt và bench STM32 còn chờ.
+- Git root chưa có, chưa ghi commit. Commit dự kiến
+  `P1-004: toggle PC inference with PB13 and stream live telemetry`.
+
 ## Rules
 
 - Record numbers, units, test conditions and instrument/method.

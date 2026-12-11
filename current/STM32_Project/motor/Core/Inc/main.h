@@ -37,6 +37,7 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
 extern volatile uint8_t data_logging_enabled;
+extern volatile uint8_t ml_state_stream_enabled;
 extern uint8_t critical_flag;
 extern uint8_t motor_state;
 /* USER CODE END ET */

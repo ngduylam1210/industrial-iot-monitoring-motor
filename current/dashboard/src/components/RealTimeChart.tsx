@@ -59,7 +59,7 @@ export function RealTimeChart() {
   const live = connection === "connected" && !stale;
   const exportReadings = () => {
     const rows = [
-      "timestamp_ms,sequence,voltage_V,current_mA,power_W,temperature_C,rpm,pwm_percent,simulated",
+      "timestamp_ms,sequence,voltage_V,current_mA,power_W,rpm,pwm_percent,simulated",
       ...history.map((r) =>
         [
           r.timestamp,
@@ -67,7 +67,6 @@ export function RealTimeChart() {
           r.voltage ?? "",
           r.current ?? "",
           r.power ?? "",
-          r.temperature ?? "",
           r.rpm ?? "",
           r.duty,
           r.simulated,

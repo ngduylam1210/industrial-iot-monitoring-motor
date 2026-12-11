@@ -15,8 +15,8 @@ Triển khai đã hoàn tất và được kiểm tra; trạng thái backlog là
 
 Dữ liệu gốc CSV/XLSX và log realtime nằm trong `current/STM32_Project/data/raw/`.
 Mọi dữ liệu sinh, làm sạch, tổng hợp và chia tập nằm trong `data/in-progress/`
-của phiên bản tương ứng.
-Không thay đổi số đo, timestamp hoặc nhãn.
+của phiên bản tương ứng. Normal tải nhẹ/vừa V2 và cả chín session Normal V3
+được giữ với nhãn nguồn gốc mô phỏng. Không thay đổi số đo, timestamp hoặc nhãn.
 
 ## Kiểm kê và tính toàn vẹn
 

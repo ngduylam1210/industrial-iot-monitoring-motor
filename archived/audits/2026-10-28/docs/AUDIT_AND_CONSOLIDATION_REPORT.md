@@ -52,7 +52,7 @@
 | 25 | `compare_v3_alarm_state_validation.py`| Đo đạc đối chuẩn Ground Truth V3 | validation_normal_v3.csv | Raw=187, Sliding=20, Runs=7 | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T13; Lưu tại `archive/v3_research/` |
 | 26 | `test_v3_alarm_recurrence.py` | Thử nghiệm sự cố tái phát sau hồi phục | Không phụ thuộc | Gap 200ms giữ cảnh báo, 500ms ngắt | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T04; Lưu tại `archive/v3_research/` |
 | 27 | `test_v3_alarm_state_machine.py` | Kiểm thử máy trạng thái bật/tắt cảnh báo | Không phụ thuộc | On >=3, Off liên tiếp >=3 | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T01; Lưu tại `archive/v3_research/` |
-| 28 | `test_v3_end_to_end_alarm.py` | Kiểm thử chuỗi Normal -> Overload -> Normal |  | Chuỗi cảnh báo trọn vẹn | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T06; Lưu tại `archive/v3_research/` |
+| 28 | `test_v3_end_to_end_alarm.py` | Kiểm thử chuỗi Normal -> Overload -> Normal | Dữ liệu sinh mô phỏng | Chuỗi cảnh báo trọn vẹn | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T06; Lưu tại `archive/v3_research/` |
 | 29 | `test_v3_feature_robustness.py` | Kiểm tra tính bền vững của các bộ đặc trưng V3 | train/val_normal_v3.csv | 4 cấu hình đặc trưng | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T10; Lưu tại `archive/v3_research/` |
 | 30 | `test_v3_intermittent_detection.py` | Kiểm tra phát hiện sự cố gián đoạn | Không phụ thuộc | Pass chuỗi ngắt quãng | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T03; Lưu tại `archive/v3_research/` |
 | 31 | `test_v3_temporal_detection.py` | Kiểm tra độ trễ phát hiện theo thời lượng | Không phụ thuộc | Delay <= 400ms | **MERGE** | Hợp nhất vào `test_motor_pipeline.py` T02; Lưu tại `archive/v3_research/` |
@@ -69,7 +69,7 @@
 | 42 | `split_dataset.py` | Chia tách tập train/val/test V1 | dataset_time_fixed.csv | Tỷ lệ phân chia V1 | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_data_prep/split_dataset.py` |
 | 43 | `split_normal_v2.py` | Phân tách riêng dữ liệu Normal V2 | dataset V2 | train/val_normal_v2.csv | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_data_prep/split_normal_v2.py` |
 | 44 | `generate_normal_data.py` | Khám phá và ghép nối dữ liệu Normal | normal_light/medium.csv | Mẫu kiểm tra | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_data_prep/generate_normal_data.py` |
-| 45 | `generate_sample.py` |  | Không phụ thuộc | Mẫu demo V1 | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_data_prep/generate_sample.py` |
+| 45 | `generate_sample.py` | Sinh mẫu dữ liệu giả lập ban đầu | Không phụ thuộc | Mẫu demo V1 | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_data_prep/generate_sample.py` |
 | 46 | `visualize_data.py` | Vẽ đồ thị phân bố dữ liệu V1 | dataset_clean.csv | data_distribution.png | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_data_prep/visualize_data.py` |
 | 47 | `analyze_alert_sequences.py` | Phân tích độ dài các chuỗi cảnh báo V2 | validation_v2.csv | Chiều dài chuỗi cảnh báo | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_research/` |
 | 48 | `analyze_distribution_shift.py` | Khảo sát sai lệch phân bố giữa Train và Val | train_v2, val_v2 | Sai lệch phân bố đặc trưng | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_research/` |
@@ -86,8 +86,8 @@
 | 59 | `check_stall_events.py` | Thống kê số lần kẹt trục trong tập dữ liệu | dataset_time_fixed.csv | Số sự kiện kẹt trục | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_research/` |
 | 60 | `inspect_ai_only_coverage.py` | Đánh giá những mẫu mà chỉ AI phát hiện được | validation_v2.csv | Vai trò bổ trợ của AI so với Rule | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_research/` |
 | 61 | `inspect_filtered_alerts.py` | Đánh giá các cảnh báo bị bộ lọc thời gian triệt tiêu | validation_v2.csv | Hiệu quả giảm nhiễu tức thời | **ARCHIVE** | Lưu trữ tại `archive/v1_v2_research/` |
-| 62 | `generate_normal_v3.py` |  | Thư mục data/normal_v3 | train/val/test_normal_v3.csv | **ARCHIVE** | Lưu trữ tại `archive/v3_research/` |
-| 63 | `split_normal_v3.py` | Phân chia tập dữ liệu Normal V3 theo session |  | Phân bố 9000 mẫu mỗi tập | **ARCHIVE** | Lưu trữ tại `archive/v3_research/` |
+| 62 | `generate_normal_v3.py` | Sinh dữ liệu Normal V3 từ các phiên độc lập | Thư mục data/normal_v3 | train/val/test_normal_v3.csv | **ARCHIVE** | Lưu trữ tại `archive/v3_research/` |
+| 63 | `split_normal_v3.py` | Phân chia tập dữ liệu Normal V3 theo session | Dữ liệu sinh V3 | Phân bố 9000 mẫu mỗi tập | **ARCHIVE** | Lưu trữ tại `archive/v3_research/` |
 | 64 | `check_v3_session_shift.py` | Kiểm tra độ lệch trung bình giữa các session V3 | train/val_normal_v3.csv | Độ ổn định giữa các phiên đo | **ARCHIVE** | Lưu trữ tại `archive/v3_research/` |
 | 65 | `check_voltage_coverage_v3.py` | Kiểm tra phân bố điện áp theo từng phiên đo V3 | Các file session V3 | Dải dao động điện áp pin | **ARCHIVE** | Lưu trữ tại `archive/v3_research/` |
 

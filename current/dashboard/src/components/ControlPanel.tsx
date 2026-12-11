@@ -265,16 +265,6 @@ export function ControlPanel() {
               variant="outline"
               size="sm"
               disabled={!ready || !!pending || motor.status !== "running"}
-              onClick={() =>
-                void command({ type: "inject", value: "overtemperature" })
-              }
-            >
-              Quá nhiệt
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={!ready || !!pending || motor.status !== "running"}
               onClick={() => void command({ type: "inject", value: "sensor" })}
             >
               Mất cảm biến

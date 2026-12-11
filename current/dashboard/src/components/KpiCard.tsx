@@ -3,19 +3,18 @@ import {
   ArrowUpRight,
   Gauge,
   Minus,
-  Thermometer,
   Waves,
   Zap,
   BatteryMedium,
   CircleGauge,
   type LucideIcon,
 } from "lucide-react";
-import { motorTransport, useMotorStore } from "../store/motorStore";
+import { useMotorStore } from "../store/motorStore";
 import { formatNumber } from "../lib/utils";
 import type { SensorReading } from "../types/motor";
 import { Tip } from "./ui/tooltip";
 
-type Metric = "voltage" | "current" | "power" | "temperature" | "rpm" | "duty";
+type Metric = "voltage" | "current" | "power" | "rpm" | "duty";
 const metrics: {
   key: Metric;
   label: string;
@@ -47,14 +46,6 @@ const metrics: {
     digits: 2,
     icon: Waves,
     hint: "Công suất điện: P = V × I. Giao diện sử dụng đơn vị watt.",
-  },
-  {
-    key: "temperature",
-    label: "Nhiệt độ",
-    unit: "°C",
-    digits: 1,
-    icon: Thermometer,
-    hint: "Nhiệt độ chỉ được mô phỏng. Phần cứng V1 chưa có cảm biến nhiệt độ.",
   },
   {
     key: "rpm",
@@ -136,13 +127,6 @@ export function KpiCard({ metric }: { metric: (typeof metrics)[number] }) {
           : value >= thresholds.warningCurrent
             ? "warning"
             : "normal";
-    if (metric.key === "temperature")
-      tone =
-        value >= thresholds.dangerTemperature
-          ? "danger"
-          : value >= thresholds.warningTemperature
-            ? "warning"
-            : "normal";
     if (metric.key === "voltage")
       tone = value < 8.5 ? "danger" : value < 9.2 ? "warning" : "normal";
   }
@@ -192,22 +176,13 @@ export function KpiCard({ metric }: { metric: (typeof metrics)[number] }) {
           <Sparkline samples={history} metric={metric.key} tone={tone} />
         )}
       </div>
-      {metric.key === "temperature" && (
-        <span className="kpi-simulation">
-          {motorTransport.simulated
-            ? "Mô phỏng"
-            : reading?.temperature == null
-              ? "Chưa có cảm biến"
-              : "Từ thiết bị"}
-        </span>
-      )}
     </article>
   );
 }
 
 export function KpiCards() {
   return (
-    <section className="kpi-grid" aria-label="Sáu chỉ số giám sát">
+    <section className="kpi-grid" aria-label="Chỉ số giám sát">
       {metrics.map((metric) => (
         <KpiCard key={metric.key} metric={metric} />
       ))}

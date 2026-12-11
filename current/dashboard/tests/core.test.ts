@@ -26,11 +26,10 @@ describe("Hợp đồng dữ liệu thiết bị", () => {
     current: 100,
     power: 1.2,
     rpm: 145,
-    temperature: null,
     duty: 65,
     simulated: false,
   };
-  it("chấp nhận thiếu cảm biến nhiệt độ bằng null", () =>
+  it("chấp nhận mẫu đo bốn đại lượng", () =>
     assert.equal(isSensorReading(reading), true));
   it("giữ lỗi cảm biến bằng null, không biến thành số 0", () =>
     assert.equal(

@@ -1,0 +1,75 @@
+{
+  "status": "RESEARCH_ONLY",
+  "features": [
+    "mV",
+    "mA",
+    "mW",
+    "rpm"
+  ],
+  "threshold": -0.013441079876872708,
+  "threshold_policy": "few_fault_validation",
+  "calibration": [
+    {
+      "alpha": 0.001,
+      "threshold": -0.05016897084470795,
+      "validation_fpr": 0.0009014423076923077,
+      "validation_recall_by_fault": {
+        "anomaly_overload": 0.0,
+        "anomaly_stall": 1.0
+      },
+      "recall_constraint_pass": false
+    },
+    {
+      "alpha": 0.0025,
+      "threshold": -0.03821040088894101,
+      "validation_fpr": 0.002403846153846154,
+      "validation_recall_by_fault": {
+        "anomaly_overload": 0.0,
+        "anomaly_stall": 1.0
+      },
+      "recall_constraint_pass": false
+    },
+    {
+      "alpha": 0.005,
+      "threshold": -0.026294387197918545,
+      "validation_fpr": 0.004957932692307692,
+      "validation_recall_by_fault": {
+        "anomaly_overload": 0.9,
+        "anomaly_stall": 1.0
+      },
+      "recall_constraint_pass": false
+    },
+    {
+      "alpha": 0.01,
+      "threshold": -0.013441079876872708,
+      "validation_fpr": 0.009915865384615384,
+      "validation_recall_by_fault": {
+        "anomaly_overload": 1.0,
+        "anomaly_stall": 1.0
+      },
+      "recall_constraint_pass": true,
+      "selected": true
+    }
+  ],
+  "train_csv_sha256": "7941cb3da96368f74e2555dd815eed0a56cb0f7bf57b32e8f090294db5245da4",
+  "validation_csv_sha256": "816b1c131a35fc8b6734840143bfb8eb3ec9e81fce8c7e4f258cbffa75a53998",
+  "hyperparameters": {
+    "bootstrap": false,
+    "contamination": 0.01,
+    "max_features": 1.0,
+    "max_samples": "auto",
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "environment": {
+    "python": "3.12.6",
+    "numpy": "2.2.6",
+    "pandas": "3.0.2",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3",
+    "openpyxl": "3.1.5"
+  }
+}

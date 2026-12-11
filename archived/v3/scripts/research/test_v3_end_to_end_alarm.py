@@ -28,6 +28,7 @@ train = pd.read_csv(
     _resolve_data(os.path.join(DATA_DIR, "train_normal_v3.csv"), version='v3')
 )
 
+# Tao 50 mau: 20 Normal, 15 Overload, 15 Normal
 rng = np.random.default_rng(20261028)
 
 labels = np.r_[
@@ -41,6 +42,7 @@ n = len(labels)
 current = np.where(labels == 1, 650, 475)
 rpm = np.where(labels == 1, 65, 80)
 
+# Nhieu nho, tai lap duoc
 current = current + rng.normal(0, 3, n)
 rpm = rpm + rng.normal(0, 1.5, n)
 

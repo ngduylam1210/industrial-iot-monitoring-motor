@@ -1,7 +1,7 @@
 # Đang sử dụng
 
-- `STM32_Project/`: firmware V1 và workflow Python/ML V4 hiện tại.
-- `dashboard/`: dashboard đang phát triển, phiên bản ứng dụng 1.0.0.
+- `STM32_Project/`: firmware V1 và workflow Python/ML V5 Augmented.
+- `dashboard/`: dashboard mô phỏng đang phát triển, phiên bản ứng dụng 1.0.0.
 - `designs/`: ảnh thiết kế tham chiếu của dashboard.
 - `docs/`: hướng dẫn kỹ thuật đang được giữ để tra cứu.
 - `tools/`: công cụ quản lý đường dẫn và kiểm tra cấu trúc dự án.

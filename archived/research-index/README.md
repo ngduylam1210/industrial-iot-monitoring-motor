@@ -21,7 +21,7 @@ Chứa các script tiền xử lý, làm sạch và chia tách dữ liệu ban �
 - `prepare_dataset.py`, `prepare_dataset_v2.py`: Ghép nối các file thô thành tập dữ liệu tổng hợp.
 - `prepare_scaler.py`, `prepare_scaler_v2.py`: Khởi tạo và lưu `scaler.pkl`, `scaler_v2.pkl`.
 - `split_dataset.py`, `split_normal_v2.py`: Chia tách Train/Validation/Test cho V1 và V2.
-- `generate_normal_data.py`, `generate_sample.py`, `visualize_data.py`: Khám phá phân bố dữ liệu.
+- `generate_normal_data.py`, `generate_sample.py`, `visualize_data.py`: Khám phá phân bố dữ liệu và sinh mẫu.
 
 ### 2. `v1_v2_research/` (26 file)
 Chứa các kịch bản nghiên cứu chuyên sâu về Isolation Forest V1, V2, ranh giới vật lý và bộ lọc:
@@ -35,7 +35,7 @@ Chứa các kịch bản nghiên cứu chuyên sâu về Isolation Forest V1, V2
 
 ### 3. `v3_research/` (18 file)
 Chứa các nghiên cứu và thực nghiệm thế hệ V3 (Normal V3 độc lập phiên, phân tích biên 2D, suy giảm False Positive):
-- `generate_normal_v3.py`, `split_normal_v3.py`, `validate_new_normal.py`: phân tách tập dữ liệu Normal V3.
+- `generate_normal_v3.py`, `split_normal_v3.py`, `validate_new_normal.py`: Sinh và phân tách tập dữ liệu Normal V3.
 - `check_v3_session_shift.py`, `check_voltage_coverage_v3.py`, `compare_v3_candidates.py`: Chứng minh tính độc lập phiên và độ bao phủ điện áp.
 - `check_2d_boundary_v3.py`, `find_transition_boundary_v3.py`: Khảo sát ranh giới phân loại 2D (mA x rpm) và điểm chuyển tiếp biên (đã tích hợp vào `test_motor_pipeline.py` T11).
 - `analyze_v3_normal_false_positives.py`: Phân tích nguồn gốc FP trên Normal V3.

@@ -25,12 +25,14 @@ def generate_data(scenario, base_current, base_rpm, base_voltage):
     n = 9000
     ms = np.arange(n) * 100
 
+    # Dao dong tai cham, co tuong quan theo thoi gian
     noise = rng.normal(0, 1, n)
     load = np.zeros(n)
 
     for i in range(1, n):
         load[i] = 0.97 * load[i - 1] + 0.03 * noise[i]
 
+    # Dong dien tang thi toc do co xu huong giam
     current = (
         base_current
         + 10 * load
@@ -56,6 +58,7 @@ def generate_data(scenario, base_current, base_rpm, base_voltage):
     mA = np.rint(current).astype(int)
     rpm = np.rint(rpm).astype(int)
 
+    # Cong suat tuong thich voi dien ap va dong dien
     mW = np.rint(mV * mA / 1000).astype(int)
 
     return pd.DataFrame({

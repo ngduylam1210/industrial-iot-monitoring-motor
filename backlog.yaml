@@ -1,5 +1,35 @@
 backlog_version: 1
 items:
+  - id: P1-004
+    epic: integration
+    title: "Toggle PC ML with PB13 and display live USB CDC telemetry"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Owner request for PB13 ML toggle, a reconnecting monitor and a dashboard using four telemetry channels."
+    acceptance:
+      - "PB13 toggles ML after nonblocking debounce, defaults off and preserves PB12 and local protection behavior."
+      - "CDC status is opt-in and legacy five-field telemetry with START/STOP remains available."
+      - "Monitor skips scoring while off, resets on interruption and uses the existing registered model."
+      - "Local dashboard shows connection, PB13, readings and alerts. Reset is local to the PC."
+    evidence:
+      - "engineering/TEST_LOG.md: P1-004 firmware build, PC tests, legacy collector and dashboard verification."
+    remaining: "Bench PB13, CDC and manual collector with real STM32; browser test outside sandbox; Git traceability."
+
+  - id: DATA-004
+    epic: data
+    title: "Adopt V5 Augmented as the default PC training and realtime profile"
+    priority: P1
+    status: VERIFIED_PC_PENDING_BENCH_AND_GIT
+    authorization: "Owner request 2026-12-10 to use the ablation-selected dataset project-wide."
+    acceptance:
+      - "PC training, runtime and current dataset reporting use the registered V5 Augmented profile."
+      - "Model, scaler, threshold and train set match the frozen ablation selection. V4 remains selectable."
+      - "Preserve raw data, protected model bundles, physical rules and serial signaling. Verify both profiles without opening a real COM port."
+    evidence:
+      - "current/STM32_Project/reports/active_ml/verification.json"
+      - "engineering/TEST_LOG.md: DATA-004 PC verification."
+    remaining: "Bench verification with STM32 and independent runs, Git traceability."
+
   - id: DATA-002
     epic: data
     title: "Future independent-run measurements and successor dataset, prioritizing Normal medium load"
@@ -54,6 +84,8 @@ items:
       - "current/STM32_Project/data/in-progress/normal_first_v5/verification.json: exact source lineage, disjoint rows, 5 s Normal embargo, CSV/XLSX roundtrip and protected hashes PASS."
       - "current/STM32_Project/data/in-progress/normal_first_v5/evaluation.json: common new and unchanged legacy tests, all threshold policies and per-scenario/event metrics."
       - "engineering/DATA-001-VERIFICATION.md: 10/10 pytest PASS, initial verification failure retained, scope and Git limitations."
+      - "engineering/TEST_LOG.md (2026-12-10): isolated V5 retraining and 10/10 checks PASS. V4 retained for realtime after higher V5 false positives on Normal-first medium load (120 vs 29 of 1657)."
+      - "current/STM32_Project/reports/codex_ablation/SUMMARY.md: owner-requested isolated ablation, reproducible validation-selected training CSV, protected hash checks and legacy test comparison."
 
   - id: ORG-001
     epic: repository_organization

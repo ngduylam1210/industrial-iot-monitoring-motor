@@ -20,9 +20,10 @@
   --border-strong: #ffffff45;
   --hover: #ffffff0b;
   --grid-line: #ffffff12;
-  --chart-voltage: #f6f7e4;
-  --chart-current: #c1c1b8;
-  --chart-power: #8f9991;
+  --chart-voltage: #ef4444;
+  --chart-current: #3b82f6;
+  --chart-power: #f97316;
+  --chart-rpm: #22c55e;
   --warning: #e5ad48;
   --danger: #ef7878;
   --danger-bg: #d948481b;
@@ -56,9 +57,10 @@
   --border-strong: #2c322244;
   --hover: #2c322208;
   --grid-line: #2c322213;
-  --chart-voltage: #3d4834;
-  --chart-current: #727568;
-  --chart-power: #949a80;
+  --chart-voltage: #dc2626;
+  --chart-current: #2563eb;
+  --chart-power: #ea580c;
+  --chart-rpm: #16a34a;
   --warning: #916119;
   --danger: #bc3838;
   --danger-bg: #bc38380c;
@@ -925,30 +927,35 @@ h1 {
 }
 .chart-legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 13px;
+  gap: 8px;
 }
 .chart-legend button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: var(--text-muted);
-  border: 0;
-  background: none;
-  padding: 3px 0;
-  font-size: 9px;
+  gap: 6px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  padding: 5px 11px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 .chart-legend button > span {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 .chart-legend button small {
-  color: var(--text-faint);
-  font-size: 8px;
+  color: var(--text-muted);
+  font-size: 10px;
 }
 .chart-legend button.legend-hidden {
-  opacity: 0.35;
+  opacity: 0.42;
 }
 .sample-label {
   display: flex;

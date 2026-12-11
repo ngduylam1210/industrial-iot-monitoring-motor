@@ -1,3 +1,6 @@
+> DATA-004, 2026-12-10: Luồng PC hiện nạp V5 Augmented mặc định. Xem
+> [cấu hình hiện tại](../README.md). Các sơ đồ và đoạn code bên dưới mô tả V4.
+>
 > ORG-001, 2026-11-15: Đây là tài liệu giải thích được giữ từ trước khi sắp xếp.
 > Dữ liệu V4 hiện ở `../data/in-progress/datamain/`, model ở `../models/`, script
 > ở `../scripts/`. Các đoạn mã minh họa, mô tả bộ lọc và retry có thể khác mã

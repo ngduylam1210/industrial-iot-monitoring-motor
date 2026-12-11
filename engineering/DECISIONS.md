@@ -37,7 +37,8 @@ Place the currently used firmware V1, PC/ML V4 and dashboard under `current/`.
 Archive PC/ML V0–V3 under `archived/v0/` through `archived/v3/`; keep the two
 version sequences distinct. Store raw measurements/reference inputs under
 `current/STM32_Project/data/raw/`, and all generated, cleaned or split datasets
-under the relevant version's `data/in-progress/`.
+under the relevant version's `data/in-progress/`. Synthetic Normal V2/V3 must
+not be described as new hardware runs.
 
 Retain backups, old build products, patch scripts and caches under `obsolete/`;
 delete no original files. Keep governance documents and local environment at
@@ -80,3 +81,30 @@ DATA-003; its collection-menu entry is not measurement or detection evidence.
 Both follow-up items are DEFERRED outside the current sprint. Do not claim
 three evaluated fault types or generalization to independent runs. Active P0
 hardware requirements remain open. Details: DATA-FUTURE-IMPROVEMENTS.md.
+
+## ADR-010 — V5 Augmented là cấu hình PC mặc định
+
+Status: ACCEPTED — 2026-12-10, chủ dự án yêu cầu sử dụng tập mới (DATA-004).
+
+Đăng ký `best_train_data.csv` cùng cặp model/scaler `03_interpolate_target`
+và ngưỡng đã chọn trên validation. Cấu hình này được dùng mặc định khi
+huấn luyện lại, báo cáo dữ liệu và suy luận realtime trên PC. Tập train có
+2.412 dòng nội suy truy vết được. Validation/test sạch giữ theo V5.
+
+Realtime có tùy chọn `--model v4` dùng đúng cặp model/scaler và ngưỡng V4.
+Giữ các ngưỡng vật lý và giao thức UART hiện có. Việc đổi mặc định PC
+không nghiệm thu phần cứng. R-013 và các hạng mục P0 tiếp tục theo dõi.
+
+## ADR-011 — PB13 chỉ điều khiển suy luận ML trên PC
+
+Status: ACCEPTED — 2026-12-10, P1-004.
+
+PB13 dùng pull-up nội hiện có và debounce 40 ms theo tick. Mỗi lần nhấn
+ổn định đổi chế độ ML. Khi reset, ML mặc định OFF. PB12 và bảo vệ tại chỗ
+giữ hành vi hiện có. Agent đăng ký `@STATE` qua `Q\n`. Collector thủ
+công vẫn dùng `START/STOP` và CSV 5 trường trên đường USB.
+
+Agent mở API loopback cho dashboard, dùng V5 Augmented đã đăng ký, ghi
+log giám sát riêng và giữ nút reset trong phạm vi bộ đếm trên PC. Agent
+không phát lệnh tác động motor hay cập nhật model. UI-001 vẫn truy cập
+được dưới `/?demo=1`.

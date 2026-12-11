@@ -4,11 +4,7 @@ import sys as _layout_sys
 _layout_root = next(p for p in _LayoutPath(__file__).resolve().parents
                     if (p / "project_state.yaml").is_file())
 _layout_sys.path.insert(0, str(_layout_root / "current" / "tools"))
-from project_layout import (data_directory as _data_directory,
-                            model_directory as _model_directory,
-                            raw_directory as _raw_directory,
-                            resolve_data_path as _resolve_data,
-                            resolve_model_path as _resolve_model)
+from project_layout import pc_artifact, pc_model_profile
 
 
 import sys
@@ -32,19 +28,15 @@ BASE_DIR = Path(__file__).resolve().parent
 # Thư mục gốc STM32_Project
 PROJECT_DIR = BASE_DIR.parent.parent
 
-# Dữ liệu chuẩn dùng trong nghiên cứu V4 (từ thư mục datamain)
-INPUT_FILE = (
-    _LayoutPath(_resolve_data(PROJECT_DIR
-    / "data"
-    / "datamain"
-    / "dataset_main.csv", version='v4'))
-)
+# Biểu đồ đánh giá dùng test của cấu hình ML hiện tại.
+PROFILE = pc_model_profile()
+INPUT_FILE = pc_artifact(PROFILE, "test_dataset", "test_sha256")
 
 # Thư mục xuất biểu đồ
 OUTPUT_DIR = PROJECT_DIR / "reports" / "figures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUTPUT_IMG = OUTPUT_DIR / "data_distribution_v4.png"
+OUTPUT_IMG = OUTPUT_DIR / f"data_distribution_{PROFILE['version']}.png"
 
 # =====================================================
 # 2. ĐỌC DỮ LIỆU
@@ -57,7 +49,7 @@ if not INPUT_FILE.is_file():
 
 print(f"[INFO] Đọc dữ liệu: {INPUT_FILE}")
 
-df = pd.read_csv(_resolve_data(INPUT_FILE, version='v4'))
+df = pd.read_csv(INPUT_FILE)
 
 required_columns = ["mA", "rpm", "label"]
 
@@ -87,7 +79,7 @@ df = df[df["label"].isin([0, 1])].copy()
 normal_data = df[df["label"] == 0]
 anomaly_data = df[df["label"] == 1]
 
-print("\n========== THỐNG KÊ DATASET V4 ==========")
+print(f"\n========== THỐNG KÊ DATASET {PROFILE['version']} ==========")
 print(f"Tổng số mẫu : {len(df):,}")
 print(f"Normal      : {len(normal_data):,}")
 print(f"Anomaly     : {len(anomaly_data):,}")
@@ -132,7 +124,7 @@ ax.scatter(
 # =====================================================
 
 ax.set_title(
-    "Phân bố dòng điện và tốc độ quay - Dataset V4",
+    f"Phân bố dòng điện và tốc độ quay - Test {PROFILE['version']}",
     fontsize=15,
     fontweight="bold",
     pad=16

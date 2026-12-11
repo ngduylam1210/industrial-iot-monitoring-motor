@@ -19,6 +19,7 @@ np.random.seed(42)
 SAMPLE_RATE = 100  # Hz
 
 def generate_normal(duration_s, scenario):
+    """Tạo dữ liệu bình thường"""
     n = duration_s * SAMPLE_RATE
     t = np.arange(n) / SAMPLE_RATE
     
@@ -47,6 +48,7 @@ def generate_normal(duration_s, scenario):
     })
 
 def generate_anomaly(duration_s, scenario):
+    """Tạo dữ liệu bất thường"""
     n = duration_s * SAMPLE_RATE
     t = np.arange(n) / SAMPLE_RATE
     
@@ -76,6 +78,7 @@ def generate_anomaly(duration_s, scenario):
         'scenario': f'anomaly_{scenario}'
     })
 
+# ============ TẠO DATASET ============
 print("Đang tạo dataset mẫu...")
 
 df1 = generate_normal(60, 'no_load')

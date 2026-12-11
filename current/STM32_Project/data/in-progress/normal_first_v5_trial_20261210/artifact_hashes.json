@@ -1,0 +1,74 @@
+{
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/comparison_metrics.csv": {
+    "sha256": "d6cefd31d3e808aa2006d246cdba073368a5fc93f12325f6cc9f5ba98dd010a9",
+    "bytes": 2245
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/dataset_manifest.json": {
+    "sha256": "fe635e676e58e0f072bb4bd01689648d0a78a49e4aa06f76334b06aa6560afdb",
+    "bytes": 4897
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/evaluation.json": {
+    "sha256": "905196c2bb4d7597df08e6f257b2ff2c4b9f53f919a878a0c2e6a24945be0fe9",
+    "bytes": 28642
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/isolation_forest_v5.pkl": {
+    "sha256": "bedc8781b1183305d3dfa38f6bd020829e95b493d7d070d9a86ebf0e66f89da9",
+    "bytes": 3231193
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/model_metadata.json": {
+    "sha256": "a131bf344391e1cf40ea9ee775ca7845d33e1a7076d85b67114f0730990274ca",
+    "bytes": 1968
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/README.md": {
+    "sha256": "5bdb3df6b1d10b296ad85b066b1004d3362adef3e16e430e2c93359357b8170d",
+    "bytes": 7784
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/row_provenance.csv": {
+    "sha256": "af23cb6fcd4f0d5aba864de5ff32815b93a1245bede64c55b78b86d330ac656a",
+    "bytes": 6340981
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/scaler_v5.pkl": {
+    "sha256": "6bde1c18f8b967649964bb401e4f6d4229794dc4b39eb0768d8e6c195d56cc62",
+    "bytes": 679
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/test_data.csv": {
+    "sha256": "d5e001aa82105aa570f2c985c1c72df5f610d14578554639399d5188d66b251f",
+    "bytes": 311753
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/test_data.xlsx": {
+    "sha256": "9828fa9d8313168da285ecffc0ef8b585e141663164753d2484b43b1fb79283b",
+    "bytes": 212757
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/train_data.csv": {
+    "sha256": "7941cb3da96368f74e2555dd815eed0a56cb0f7bf57b32e8f090294db5245da4",
+    "bytes": 955648
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/train_data.xlsx": {
+    "sha256": "91f1f0276999420080332f5a8ae3d5ebb8494ed27519aa12977fd931ae32929e",
+    "bytes": 612028
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/validation_data.csv": {
+    "sha256": "816b1c131a35fc8b6734840143bfb8eb3ec9e81fce8c7e4f258cbffa75a53998",
+    "bytes": 310796
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/validation_data.xlsx": {
+    "sha256": "ab2c993dc4b04a0058221edfa35ca5607dd391384d0d6e0bc7f36006ed5ff481",
+    "bytes": 213625
+  },
+  "current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210/verification.json": {
+    "sha256": "4474340fb66bfe10e4e28e3f0d7e1c67a94eecdfc4a536226b49503968d234c7",
+    "bytes": 2033
+  },
+  "current/STM32_Project/scripts/build_normal_first_v5.py": {
+    "sha256": "ea0c8baf7898bfd88df1f87bc983af4c336fd2a1e1aa53854fb3600cf5016672",
+    "bytes": 31340
+  },
+  "requirements.txt": {
+    "sha256": "783574ac51d49f0dd4430cc0744c27532a042ea6123859e40917327f14886d97",
+    "bytes": 273
+  },
+  "current/STM32_Project/scripts/tests/test_normal_first_v5.py": {
+    "sha256": "2a36a2a7a9bfbcd65efa6eb2f373ea8cdb32e530331bc074bd02011ed01499d9",
+    "bytes": 6784
+  }
+}

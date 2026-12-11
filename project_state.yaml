@@ -15,7 +15,16 @@ system:
   display: "LCD 16x2 I2C"
   supply: "12 V DC"
   gateway: "ESP32 (future, not current firmware scope)"
-  pc_ml: "PC-side V4 workflow exists in current/STM32_Project; hardware P0 verification remains the active priority."
+  pc_ml: "V5 Augmented is the default for PC training and realtime inference; hardware P0 and bench verification remain open."
+
+active_pc_ml:
+  task_id: DATA-004
+  version: v5_augmented
+  status: VERIFIED_PC_PENDING_BENCH_AND_GIT
+  registry: current/STM32_Project/reports/model_registry.json
+  train_script: current/STM32_Project/scripts/train_active.py
+  evidence: current/STM32_Project/reports/active_ml/verification.json
+  realtime_rollback: "--model v4"
 
 confirmed_targets:
   measurement_period_ms: 100
@@ -64,6 +73,15 @@ web_dashboard:
   typecheck: "PASS after ORG-001 relocation"
   evidence: "current/dashboard/docs/VERIFICATION.md"
 
+live_motor_monitor:
+  task_id: P1-004
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  agent: current/STM32_Project/scripts/motor_agent.py
+  dashboard: current/dashboard/src/components/LiveDashboard.tsx
+  protocol: "USB CDC v1 status opt-in via Q; telemetry stays five-field CSV."
+  pb13_default: ML_OFF
+  evidence: engineering/TEST_LOG.md
+
 dataset_experiment:
   task_id: DATA-001
   version: normal_first_v5
@@ -89,6 +107,19 @@ dataset_experiment:
   common_test_recall: 1.0
   common_test_fault_events: 2
   evidence: engineering/DATA-001-VERIFICATION.md
+  latest_trial:
+    date: "2026-12-10"
+    path: current/STM32_Project/data/in-progress/normal_first_v5_trial_20261210
+    tests: "10/10 pytest PASS on trial artifacts; metrics reproduced; 50 protected hashes unchanged"
+    realtime_model: V4
+    reason: "Normal-first medium-load false positives increased from 29 to 120 of 1657 samples despite higher aggregate V5 F1."
+    evidence: engineering/TEST_LOG.md
+  ablation_trial:
+    status: VERIFIED_OFFLINE_PENDING_GIT
+    script: current/STM32_Project/scripts/run_codex_ablation.py
+    evidence: current/STM32_Project/reports/codex_ablation/SUMMARY.md
+    selected_training_data: current/STM32_Project/data/in-progress/codex_ablation/best_train_data.csv
+    realtime_model_at_trial: V4
   future_improvements:
     status: DEFERRED
     owner_direction_date: "2026-11-17"
@@ -107,14 +138,15 @@ file_layout:
   archived: archived
   obsolete: obsolete
   firmware: current/STM32_Project/motor
-  pc_version: V4
+  pc_version: V5_AUGMENTED
   pc_scripts: current/STM32_Project/scripts
   pc_models: current/STM32_Project/models
   raw_data: current/STM32_Project/data/raw
   derived_data: current/STM32_Project/data/in-progress
-  train_data: current/STM32_Project/data/in-progress/datamain/train_data.csv
-  test_data: current/STM32_Project/data/in-progress/datamain/test_data.csv
+  train_data: current/STM32_Project/data/in-progress/codex_ablation/best_train_data.csv
+  validation_data: current/STM32_Project/data/in-progress/normal_first_v5/validation_data.csv
+  test_data: current/STM32_Project/data/in-progress/normal_first_v5/test_data.csv
   historical_ml_versions: [v0, v1, v2, v3]
   relocation_manifest: engineering/ORG-001-moves.json
   verification: engineering/ORG-001-VERIFICATION.md
-  git_traceability: "PENDING: project root is not a Git repository."
+  git_traceability: "Git initialized on upload/project-20261211; commit BLOCKED by .git/index.lock write permission. Publication also blocked by unavailable Git proxy and read-only connector. See engineering/GIT-PUBLICATION.md."

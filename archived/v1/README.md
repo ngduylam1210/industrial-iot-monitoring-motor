@@ -9,4 +9,5 @@
 
 Các file đo gốc nằm tại `../../current/STM32_Project/data/raw/`.
 `clean_data.py` lọc theo nhãn và điều kiện I/RPM; `fix_time.py` chỉ sắp xếp
-timestamp, không resample hay sửa số đo.
+timestamp, không resample hay sửa số đo. Không chạy script tạo dữ liệu trong
+quá trình kiểm tra cấu trúc thư mục.

@@ -1,13 +1,10 @@
 """
 realtime_inference.py
 ---------------------
-Thu thap du lieu realtime tu STM32 qua Serial, suy luan Isolation Forest V4,
+Thu thap du lieu realtime tu STM32 qua Serial, suy luan Isolation Forest,
 hien thi va ghi log tach rieng AI_RAW, AI_DEFAULT, RULE, ALARM.
 
-Phien ban: V4 evidence collection (Buoc 5.1)
-Model   : isolation_forest_v4.pkl
-Scaler  : scaler_v4.pkl
-Nguong van hanh : -0.0613 (giu tu V2, khao sat tren V4)
+Model, scaler va nguong van hanh duoc lay cung nhau tu model_registry.json.
 Nguong tham khao: 0.0     (mac dinh sklearn decision_function)
 
 Thu tu dac trung: [mV, mA, mW, rpm] (Kich thuoc: 1x4, don vi chuan)
@@ -21,7 +18,7 @@ Alarm logic hien tai (KHONG dung sliding/state machine):
   else                -> "Normal"
 
 Chu thich an toan:
-  - Khong cho AI tu dong ngat hoac dieu khien motor (chi giam sat).
+  - Gui 'A' sau 2 giay canh bao lien tuc va 'N' cho mau Normal theo giao thuc hien co.
   - Khong lay AI_RAW, RULE hoac ALARM lam nhan ground truth.
   - Mau loi cam bien / truyen thong duoc phan biet rieng (SENSOR_FAULT, PARSE_ERROR),
     khong coi la Normal va khong am tham bo qua.
@@ -29,6 +26,7 @@ Chu thich an toan:
 Cach chay:
   python realtime_inference.py                  # Chay realtime tren COM8 (hoac tu tim)
   python realtime_inference.py --port COM3      # Chon cong cu the
+  python realtime_inference.py --model v4     # Chon cap V4 va nguong V4
   python realtime_inference.py --self-test      # Kiem thu phan mem (khong can Serial)
 """
 # ORG-001: locate the shared layout helper from any working directory.
@@ -37,11 +35,7 @@ import sys as _layout_sys
 _layout_root = next(p for p in _LayoutPath(__file__).resolve().parents
                     if (p / "project_state.yaml").is_file())
 _layout_sys.path.insert(0, str(_layout_root / "current" / "tools"))
-from project_layout import (data_directory as _data_directory,
-                            model_directory as _model_directory,
-                            raw_directory as _raw_directory,
-                            resolve_data_path as _resolve_data,
-                            resolve_model_path as _resolve_model)
+from project_layout import pc_artifact, pc_model_profile, raw_directory
 
 
 import os
@@ -64,31 +58,14 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 # ============ CAU HINH DUONG DAN & MODEL ============
-# Tu dong tim thu muc goc STM32_Project du chay tu scripts/ hay scripts/realtime/
-_curr = os.path.dirname(os.path.abspath(__file__))
-_probe = _curr
-while _probe and os.path.basename(_probe) != "STM32_Project":
-    _parent = os.path.dirname(_probe)
-    if _parent == _probe:
-        break
-    _probe = _parent
-
-if os.path.basename(_probe) == "STM32_Project":
-    PROJECT_DIR = _probe
-else:
-    PROJECT_DIR = os.path.abspath(os.path.join(_curr, ".."))
-
-MODEL_DIR = _model_directory('v4')
-MODEL_PATH = os.path.join(MODEL_DIR, "isolation_forest_v4.pkl")
-SCALER_PATH = os.path.join(MODEL_DIR, "scaler_v4.pkl")
-LOG_DIR = str(_raw_directory() / "realtime_logs")
+DEFAULT_PROFILE = pc_model_profile()
+LOG_DIR = str(raw_directory() / "realtime_logs")
 
 BAUD = 115200
-THRESHOLD = -0.0613          # Nguong van hanh (giu nguyen buoc 5.1)
+THRESHOLD = DEFAULT_PROFILE["decision_threshold"]
 THRESHOLD_DEFAULT = 0.0      # Nguong tham khao (mac dinh sklearn)
 FEATURES = ['mV', 'mA', 'mW', 'rpm']
-MODEL_VERSION = "isolation_forest_v4"
-N_FEATURES = 4
+N_FEATURES = len(FEATURES)
 
 # Cot CSV log du lieu
 LOG_COLUMNS = [
@@ -107,15 +84,14 @@ ERROR_LOG_COLUMNS = [
 
 # ============ LOAD MODEL ============
 
-def load_model_and_scaler():
-    """Tai model va scaler V4. Xac minh kich thuoc dau vao."""
-    if not os.path.exists(MODEL_PATH):
-        raise FileNotFoundError(f"Khong tim thay model tai: {MODEL_PATH}")
-    if not os.path.exists(SCALER_PATH):
-        raise FileNotFoundError(f"Khong tim thay scaler tai: {SCALER_PATH}")
-
-    model = joblib.load(_resolve_model(MODEL_PATH, version='v4'))
-    scaler = joblib.load(_resolve_model(SCALER_PATH, version='v4'))
+def load_model_and_scaler(profile=DEFAULT_PROFILE):
+    """Tai dung cap model/scaler, kiem tra hash va thu tu dac trung."""
+    if profile["features"] != FEATURES:
+        raise ValueError(f"Thu tu dac trung khong khop: {profile['features']}")
+    model_path = pc_artifact(profile, "path", "sha256")
+    scaler_path = pc_artifact(profile, "scaler_path", "scaler_sha256")
+    model = joblib.load(model_path)
+    scaler = joblib.load(scaler_path)
 
     # Xac minh so dac trung
     scaler_features = getattr(scaler, "n_features_in_", None)
@@ -133,15 +109,15 @@ def load_model_and_scaler():
     return model, scaler
 
 
-def print_model_info(model, scaler):
+def print_model_info(model, scaler, profile=DEFAULT_PROFILE):
     """In chi tiet thong so mo hinh va bo chuan hoa da tai."""
-    print("\n--- THONG SO MO HINH V4 DA TAI ---")
-    print(f"  Model version       : {MODEL_VERSION}")
-    print(f"  Model path          : {MODEL_PATH}")
-    print(f"  Scaler path         : {SCALER_PATH}")
+    print("\n--- THONG SO MO HINH DA TAI ---")
+    print(f"  Model version       : {profile['model_id']}")
+    print(f"  Model path          : {profile['path']}")
+    print(f"  Scaler path         : {profile['scaler_path']}")
     print(f"  Kich thuoc dau vao  : {N_FEATURES} dac trung")
     print(f"  Thu tu dac trung    : {FEATURES}")
-    print(f"  Nguong van hanh     : {THRESHOLD}")
+    print(f"  Nguong van hanh     : {profile['decision_threshold']}")
     print(f"  Nguong tham khao    : {THRESHOLD_DEFAULT}")
     print(f"  Offset model        : {model.offset_:.4f}")
     print(f"  So cay (estimators) : {model.n_estimators}")
@@ -155,23 +131,23 @@ def print_model_info(model, scaler):
 
 # ============ LOGGING ============
 
-def create_log_files(log_dir=None):
+def create_log_files(log_dir=None, version=DEFAULT_PROFILE["version"]):
     """
     Tao file CSV log voi ten duy nhat theo thoi gian.
     Khong bao gio ghi de du lieu thuc nghiem cu.
     """
     target_dir = log_dir or LOG_DIR
     os.makedirs(target_dir, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 
-    log_path = os.path.join(target_dir, f"realtime_v4_{timestamp}.csv")
-    error_path = os.path.join(target_dir, f"realtime_v4_{timestamp}_errors.csv")
+    log_path = os.path.join(target_dir, f"realtime_{version}_{timestamp}.csv")
+    error_path = os.path.join(target_dir, f"realtime_{version}_{timestamp}_errors.csv")
 
-    log_file = open(log_path, "w", newline="", encoding="utf-8")
+    log_file = open(log_path, "x", newline="", encoding="utf-8")
     log_writer = csv.DictWriter(log_file, fieldnames=LOG_COLUMNS)
     log_writer.writeheader()
 
-    error_file = open(error_path, "w", newline="", encoding="utf-8")
+    error_file = open(error_path, "x", newline="", encoding="utf-8")
     error_writer = csv.DictWriter(error_file, fieldnames=ERROR_LOG_COLUMNS)
     error_writer.writeheader()
 
@@ -180,13 +156,13 @@ def create_log_files(log_dir=None):
 
 # ============ SUY LUAN 1 MAU ============
 
-def process_sample(model, scaler, mV, mA, mW, rpm):
+def process_sample(model, scaler, mV, mA, mW, rpm, *, threshold=THRESHOLD):
     """
     Suy luan 1 mau tren mang 2D [mV, mA, mW, rpm].
     
     Tra ve dict gom:
       score      : Gia tri decision_function (so am = bat thuong theo sklearn)
-      AI_RAW     : 1 neu score < THRESHOLD (-0.0613), nguoc lai 0
+      AI_RAW     : 1 neu score < nguong model dang dung, nguoc lai 0
       AI_DEFAULT : 1 neu score < THRESHOLD_DEFAULT (0.0), nguoc lai 0
       RULE       : 1 neu (mA > 900) hoac (rpm < 15), nguoc lai 0 (giu nguyen logic)
       ALARM      : rule -> ANOMALY(Rule), ai_raw -> AI_Warn, else -> Normal
@@ -197,7 +173,7 @@ def process_sample(model, scaler, mV, mA, mW, rpm):
     x_scaled = scaler.transform(x_vec)
     score = float(model.decision_function(x_scaled)[0])
 
-    ai_raw = int(score < THRESHOLD)
+    ai_raw = int(score < threshold)
     ai_default = int(score < THRESHOLD_DEFAULT)
 
     # Logic luat vat ly: dong > 900mA hoac RPM < 15
@@ -289,37 +265,43 @@ def find_stm32_port():
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Realtime Inference V4 — Buoc 5.1 Evidence Collection"
+        description="Realtime inference with the registered PC model"
     )
     parser.add_argument("--port", default=None,
                         help="Cong Serial (mac dinh COM8 hoac tu dong tim STM32)")
     parser.add_argument("--self-test", action="store_true",
                         help="Chay kiem thu phan mem toan dien (khong can phan cung)")
+    parser.add_argument("--model", default=None,
+                        help="Phien ban trong registry, vi du v4 de quay lai model cu")
     args = parser.parse_args()
+    try:
+        profile = pc_model_profile(args.model) if args.model else DEFAULT_PROFILE
+    except ValueError as exc:
+        parser.error(str(exc))
+    threshold = profile["decision_threshold"]
 
     # Che do self-test
     if args.self_test:
-        success = run_self_test()
+        success = run_self_test(profile)
         sys.exit(0 if success else 1)
 
     print("=" * 70)
-    print("  HE THONG GIAM SAT & PHAT HIEN BAT THUONG MOTOR REALTIME (V4)")
-    print("  Buoc 5.1: Thu thap bang chung danh gia Isolation Forest V4")
+    print(f"  HE THONG GIAM SAT & PHAT HIEN BAT THUONG MOTOR REALTIME ({profile['version']})")
     print("=" * 70)
 
     # 1. Tai model va scaler
     try:
-        print("[i] Dang tai mo hinh Isolation Forest V4 va Scaler...")
-        model, scaler = load_model_and_scaler()
+        print("[i] Dang tai mo hinh Isolation Forest va scaler...")
+        model, scaler = load_model_and_scaler(profile)
         print("[+] Tai thanh cong!")
-        print_model_info(model, scaler)
+        print_model_info(model, scaler, profile)
     except Exception as e:
         print(f"[!] Loi nghiem trong khi tai mo hinh: {e}")
         sys.exit(1)
 
     # 2. Tao file log duy nhat
     log_file, log_writer, error_file, error_writer, log_path, error_path = (
-        create_log_files()
+        create_log_files(version=profile["version"])
     )
     print(f"[+] File log du lieu realtime : {log_path}")
     print(f"[+] File log loi cam bien/goi : {error_path}")
@@ -402,7 +384,7 @@ def main():
 
             # Do thoi gian xu ly suy luan
             t_start = time.perf_counter_ns()
-            res = process_sample(model, scaler, mV, mA, mW, rpm)
+            res = process_sample(model, scaler, mV, mA, mW, rpm, threshold=threshold)
             t_end = time.perf_counter_ns()
             latency_ms = (t_end - t_start) / 1_000_000.0
 
@@ -465,8 +447,8 @@ def main():
                 "AI_DEFAULT": res["AI_DEFAULT"],
                 "RULE": res["RULE"],
                 "ALARM": res["ALARM"],
-                "model_version": MODEL_VERSION,
-                "threshold": THRESHOLD,
+                "model_version": profile["model_id"],
+                "threshold": threshold,
                 "receive_time": receive_time.isoformat(),
                 "processing_latency_ms": f"{latency_ms:.3f}",
             })
@@ -500,32 +482,33 @@ def main():
 
 # ============ SELF-TEST (KIEM THU PHAN MEM) ============
 
-def run_self_test():
+def run_self_test(profile=DEFAULT_PROFILE):
     """
     Kiem thu toan dien phan mem truoc khi ket noi phan cung thuc te:
-      1. Tai model va scaler V4 tu active directory
+      1. Tai cap model va scaler tu registry
       2. Kiem tra so dac trung va thu tu
       3. Mau Normal (AI_RAW=0, AI_DEFAULT=0, RULE=0, ALARM=Normal)
       4. Mau Stall kẹt trục (mA > 900, rpm < 15) -> RULE=1, ALARM=ANOMALY(Rule)
       5. Mau Low RPM don le (rpm < 15, mA binh thuong) -> RULE=1 do OR logic
       6. Mau High Current don le (mA > 900, rpm binh thuong) -> RULE=1 do OR logic
-      7. Tinh nhat quan cua hai nguong (-0.0613 < 0.0)
+      7. Tinh nhat quan cua nguong model va nguong tham khao
       8. Nhan dien va phan biet loi cam bien INA219 (ms,ERR,ERR,ERR,rpm)
       9. Xu ly va ghi nhan du lieu rach/loi parse khong tro thanh Normal
       10. Ghi va doc kiem tra CSV logging day du 14 cot
       11. Do dac do tre suy luan processing_latency_ms (< 10 ms)
     """
-    print("\n=== BAT DAU KIEM THU PHAN MEM (SELF-TEST V4) ===\n")
+    print(f"\n=== BAT DAU KIEM THU PHAN MEM ({profile['version']}) ===\n")
     results = []
+    threshold = profile["decision_threshold"]
 
-    # T01: Tai model va scaler V4
+    # T01: Tai cap model va scaler
     try:
-        model, scaler = load_model_and_scaler()
+        model, scaler = load_model_and_scaler(profile)
         results.append((
             "T01_LoadModelAndScaler", "PASS",
-            f"Model {MODEL_VERSION}, offset={model.offset_:.4f}, n_est={model.n_estimators}"
+            f"Model {profile['model_id']}, offset={model.offset_:.4f}, n_est={model.n_estimators}"
         ))
-        print_model_info(model, scaler)
+        print_model_info(model, scaler, profile)
     except Exception as e:
         results.append(("T01_LoadModelAndScaler", "FAIL", str(e)))
         _print_summary(results)
@@ -541,7 +524,7 @@ def run_self_test():
     ))
 
     # T03: Mau Normal
-    r3 = process_sample(model, scaler, mV=11724.0, mA=450.0, mW=5275.0, rpm=85.0)
+    r3 = process_sample(model, scaler, mV=11724.0, mA=450.0, mW=5275.0, rpm=85.0, threshold=threshold)
     ok_t3 = (r3["AI_RAW"] == 0 and r3["AI_DEFAULT"] == 0 and r3["RULE"] == 0 and r3["ALARM"] == "Normal")
     results.append((
         "T03_NormalSample", "PASS" if ok_t3 else "FAIL",
@@ -550,7 +533,7 @@ def run_self_test():
     ))
 
     # T04: Mau Stall (mA > 900, rpm < 15)
-    r4 = process_sample(model, scaler, mV=11300.0, mA=1050.0, mW=11865.0, rpm=10.0)
+    r4 = process_sample(model, scaler, mV=11300.0, mA=1050.0, mW=11865.0, rpm=10.0, threshold=threshold)
     ok_t4 = (r4["RULE"] == 1 and r4["ALARM"] == "ANOMALY(Rule)")
     results.append((
         "T04_StallSample", "PASS" if ok_t4 else "FAIL",
@@ -558,7 +541,7 @@ def run_self_test():
     ))
 
     # T05: Mau Low RPM chi co rpm < 15 (mA binh thuong)
-    r5 = process_sample(model, scaler, mV=11700.0, mA=450.0, mW=5265.0, rpm=10.0)
+    r5 = process_sample(model, scaler, mV=11700.0, mA=450.0, mW=5265.0, rpm=10.0, threshold=threshold)
     ok_t5 = (r5["RULE"] == 1 and r5["ALARM"] == "ANOMALY(Rule)")
     results.append((
         "T05_LowRpmOnly", "PASS" if ok_t5 else "FAIL",
@@ -566,20 +549,20 @@ def run_self_test():
     ))
 
     # T06: Mau High Current chi co mA > 900 (rpm binh thuong)
-    r6 = process_sample(model, scaler, mV=11500.0, mA=950.0, mW=10925.0, rpm=85.0)
+    r6 = process_sample(model, scaler, mV=11500.0, mA=950.0, mW=10925.0, rpm=85.0, threshold=threshold)
     ok_t6 = (r6["RULE"] == 1 and r6["ALARM"] == "ANOMALY(Rule)")
     results.append((
         "T06_HighCurrentOnly", "PASS" if ok_t6 else "FAIL",
         f"score={r6['score']:.4f}, RULE={r6['RULE']} (mA=950 > 900 triggers rule)"
     ))
 
-    # T07: Tinh nhat quan cua hai nguong (-0.0613 < 0.0)
+    # T07: Tinh nhat quan cua hai nguong
     # Bat bien: Neu AI_RAW == 1 thi bat buoc AI_DEFAULT phai == 1
     t7_ok = True
-    test_scores = [-0.15, -0.0613, -0.0614, -0.03, 0.0, 0.05]
+    test_scores = [threshold - 0.0001, threshold, threshold + 0.0001, 0.0, 0.05]
     details = []
     for s in test_scores:
-        raw = int(s < THRESHOLD)
+        raw = int(s < threshold)
         default = int(s < THRESHOLD_DEFAULT)
         if raw == 1 and default == 0:
             t7_ok = False
@@ -613,7 +596,7 @@ def run_self_test():
     # T10: CSV Logging day du 14 cot du lieu va cot loi
     test_temp_dir = os.path.join(LOG_DIR, "_self_test_temp")
     try:
-        (l_f, l_w, e_f, e_w, l_p, e_p) = create_log_files(log_dir=test_temp_dir)
+        (l_f, l_w, e_f, e_w, l_p, e_p) = create_log_files(log_dir=test_temp_dir, version=profile["version"])
         l_w.writerow({
             "ms": 1000, "mV": 11724.0, "mA": 450.0, "mW": 5275.0, "rpm": 85.0,
             "score": f"{r3['score']:.6f}",
@@ -621,8 +604,8 @@ def run_self_test():
             "AI_DEFAULT": r3["AI_DEFAULT"],
             "RULE": r3["RULE"],
             "ALARM": r3["ALARM"],
-            "model_version": MODEL_VERSION,
-            "threshold": THRESHOLD,
+            "model_version": profile["model_id"],
+            "threshold": threshold,
             "receive_time": datetime.now().isoformat(),
             "processing_latency_ms": "0.150",
         })
@@ -636,11 +619,13 @@ def run_self_test():
         e_f.close()
 
         import pandas as pd
-        df_l = pd.read_csv(_resolve_data(l_p, version='v4'))
-        df_e = pd.read_csv(_resolve_data(e_p, version='v4'))
+        df_l = pd.read_csv(l_p)
+        df_e = pd.read_csv(e_p)
         ok_cols_l = list(df_l.columns) == LOG_COLUMNS
         ok_cols_e = list(df_e.columns) == ERROR_LOG_COLUMNS
-        ok_t10 = (len(df_l) == 1 and ok_cols_l and len(df_e) == 1 and ok_cols_e)
+        ok_t10 = (len(df_l) == 1 and ok_cols_l and len(df_e) == 1 and ok_cols_e
+                  and df_l.iloc[0]["model_version"] == profile["model_id"]
+                  and np.isclose(df_l.iloc[0]["threshold"], threshold, rtol=0, atol=1e-15))
         results.append((
             "T10_CSVLoggingIntegrity", "PASS" if ok_t10 else "FAIL",
             f"14 columns match: {ok_cols_l}, error columns match: {ok_cols_e}"
@@ -660,7 +645,7 @@ def run_self_test():
     latencies = []
     for _ in range(50):
         t0 = time.perf_counter_ns()
-        process_sample(model, scaler, 11720.0, 452.0, 5297.0, 84.0)
+        process_sample(model, scaler, 11720.0, 452.0, 5297.0, 84.0, threshold=threshold)
         t1 = time.perf_counter_ns()
         latencies.append((t1 - t0) / 1_000_000.0)
     avg_lat = sum(latencies) / len(latencies)

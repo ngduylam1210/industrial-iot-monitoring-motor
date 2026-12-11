@@ -95,6 +95,8 @@
 /* Chu kỳ lấy mẫu (ms) */
 
 #define SAMPLE_PERIOD_MS 100
+#define ML_BUTTON_DEBOUNCE_MS 40
+#define ML_STATE_HEARTBEAT_MS 1000
 
 
 
@@ -239,6 +241,9 @@ typedef enum {
 volatile AIProtectionState_t ai_state = AI_STATE_NORMAL;
 
 volatile uint8_t ai_alarm_flag = 0; /* 1 = AI báo bất thường ('A'), 0 = Bình thường ('N') */
+
+volatile uint8_t ml_state_stream_enabled = 0; /* PC opts in via USB CDC 'Q'. */
+static uint8_t ml_enable = 0;
 
 uint32_t ai_timer = 0;              /* Mốc thời gian đếm 2s chờ retry và đánh giá */
 
@@ -1011,6 +1016,41 @@ void Update_LCD(void) {
 
  */
 
+static uint8_t Send_ML_State(void) {
+  static uint32_t seq, last_sent;
+  static uint8_t sent, last_ml, last_motor, last_fault;
+  if (!ml_state_stream_enabled) {
+    sent = 0;
+    return 1;
+  }
+
+  uint32_t now = HAL_GetTick();
+  uint8_t running = motor_state != 0;
+  uint8_t fault = (uint8_t)current_fault;
+  if (sent && last_ml == ml_enable && last_motor == running && last_fault == fault &&
+      (uint32_t)(now - last_sent) < ML_STATE_HEARTBEAT_MS) {
+    return 1;
+  }
+
+  char message[80];
+  int len = snprintf(message, sizeof(message),
+                     "@STATE v=1 seq=%lu ml=%u motor=%u fault=%u\r\n",
+                     (unsigned long)seq, (unsigned int)ml_enable,
+                     (unsigned int)running, (unsigned int)fault);
+  if (len > 0 && len < (int)sizeof(message) &&
+      CDC_Transmit_FS((uint8_t *)message, (uint16_t)len) == USBD_OK) {
+    seq++;
+    sent = 1;
+    last_sent = now;
+    last_ml = ml_enable;
+    last_motor = running;
+    last_fault = fault;
+    return 1;
+  }
+  /* Do not send this sample ahead of a pending mode change. */
+  return 0;
+}
+
 void Send_Data(void) {
 
   /* 1. Kiểm tra quyền thu thập */
@@ -1184,62 +1224,13 @@ void Safety_Reset(void) {
 
 /**
 
- * @brief  Đọc 2 nút nhấn — debounce cạnh xuống, blocking 50 ms
-
- *         PB13 = Đảo chiều (Thuận <-> Nghịch)
-
- *         PB12 = Bật / Tắt động cơ / Reset lỗi bảo vệ
-
- * @note   Phát hiện cạnh XUỐNG (nhấn), chờ blocking 50 ms rồi đọc lại.
-
- *         Đảo chiều phải dừng motor ngắn để DRV8871 không vào brake mode.
+ * @brief  Xử lý PB12 bật/tắt động cơ và reset lỗi bảo vệ.
 
  */
 
 void Read_Buttons(void) {
-
-  static GPIO_PinState prev_pb13 = GPIO_PIN_SET;
-
   static GPIO_PinState prev_pb12 = GPIO_PIN_SET;
-
-
-
-  GPIO_PinState now_pb13 = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13);
-
   GPIO_PinState now_pb12 = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12);
-
-
-
-  /* --- PB13: Đảo chiều --- */
-
-  if (prev_pb13 == GPIO_PIN_SET && now_pb13 == GPIO_PIN_RESET) {
-
-    HAL_Delay(50); /* Debounce blocking */
-
-    if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13) == GPIO_PIN_RESET) {
-
-      if (motor_state != 0) {
-
-        Motor_Stop();
-
-        HAL_Delay(10); /* Cho DRV8871 về trạng thái tắt trước khi đảo chiều */
-
-      }
-
-      if (stall_state == STALL_STATE_NORMAL && !critical_flag)
-      motor_dir = (motor_dir == 1) ? 0 : 1;
-
-    }
-
-    prev_pb13 = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13);
-
-  } else {
-
-    prev_pb13 = now_pb13;
-
-  }
-
-
 
   /* --- PB12: Bật / Tắt motor / Reset lỗi bảo vệ --- */
 
@@ -1291,6 +1282,24 @@ void Read_Buttons(void) {
 
 }
 
+/* PB13 is active low. Arm only after a stable release, including at boot. */
+static void Read_ML_Button(void) {
+  static GPIO_PinState last_raw = GPIO_PIN_RESET;
+  static GPIO_PinState stable = GPIO_PIN_RESET;
+  static uint32_t changed_at;
+  GPIO_PinState raw = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13);
+  uint32_t now = HAL_GetTick();
+  if (raw != last_raw) {
+    last_raw = raw;
+    changed_at = now;
+  }
+  if (raw != stable && (uint32_t)(now - changed_at) >= ML_BUTTON_DEBOUNCE_MS) {
+    stable = raw;
+    if (stable == GPIO_PIN_RESET) {
+      ml_enable ^= 1U;
+    }
+  }
+}
 
 
 /* USER CODE END 0 */
@@ -1459,7 +1468,7 @@ int main(void)
 
     /* ============================================
 
-     * BUOC 0: DOC NUT NHAN (PB13 = Chieu, PB12 = Bat/Tat)
+     * BUOC 0: DOC PB12 (BAT/TAT MOTOR HOAC RESET LOI)
 
      * ============================================ */
 
@@ -1491,7 +1500,11 @@ int main(void)
 
      * ============================================ */
 
-    HAL_Delay(SAMPLE_PERIOD_MS);
+    /* Maintain the existing sample wait while polling PB13 between samples. */
+    uint32_t sample_wait_started = HAL_GetTick();
+    while ((uint32_t)(HAL_GetTick() - sample_wait_started) < SAMPLE_PERIOD_MS) {
+      Read_ML_Button();
+    }
 
 
 
@@ -1541,7 +1554,9 @@ int main(void)
 
      * ============================================ */
 
-    Send_Data();
+    if (Send_ML_State()) {
+      Send_Data();
+    }
 
 
 
@@ -2063,7 +2078,7 @@ static void MX_GPIO_Init(void)
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
-  /* Cau hinh PB13 (Dao chieu) va PB12 (Bat/Tat) la Input voi Pull-up noi */
+  /* PB13 (ML) and PB12 (motor) use internal pull-ups. */
 
   GPIO_InitStruct.Pin = GPIO_PIN_13 | GPIO_PIN_12;
 

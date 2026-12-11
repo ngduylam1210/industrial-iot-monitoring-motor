@@ -235,16 +235,21 @@ def test_physical_rules():
     return True
 
 
+# ============================================================
+# T06 — END TO END (synthetic)
+# ============================================================
 
 @register("T06")
 def test_end_to_end():
     """
     Kiem tra chuoi: Normal (20) -> Overload (15) -> Normal (15).
+    Dung train_normal_v3.csv neu co, sinh du lieu neu khong.
     """
     rng = np.random.default_rng(20261028)
     labels = np.r_[np.zeros(20, int), np.ones(15, int), np.zeros(15, int)]
     n = len(labels)
 
+    # mA: normal=100, overload=650
     mA = np.where(labels == 1, 650, 100) + rng.normal(0, 3, n)
     rpm = np.where(labels == 1, 65, 140) + rng.normal(0, 1.5, n)
 
@@ -469,6 +474,7 @@ def test_transition_boundary():
 def test_temporal_filter_sweep():
     """Kiem tra dac tinh tang dan do ngat cua k=3, 4, 5 trong cua so 5 mau."""
     rng = np.random.default_rng(42)
+    # 50 mau normal co nhieu ngau nhien (FP spikes)
     noise_stream = (rng.random(100) < 0.15).astype(int)
 
     filtered_3 = sliding_filter(noise_stream, k=3, window=5)

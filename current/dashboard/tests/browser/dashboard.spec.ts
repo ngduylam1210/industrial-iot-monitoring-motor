@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("điều khiển, khóa dừng khẩn, đặt lại và nhật ký", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?demo=1");
   await expect(page.getByText("Đã kết nối", { exact: true })).toBeVisible();
   const controls = page.locator("#control");
   await controls
@@ -30,7 +30,7 @@ test("điều khiển, khóa dừng khẩn, đặt lại và nhật ký", async 
 });
 
 test("tạo lỗi cảm biến không được hiển thị thành số 0", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?demo=1");
   const controls = page.locator("#control");
   await expect(
     controls.getByRole("button", { name: "Kiểm thử", exact: true }),
@@ -53,7 +53,7 @@ test("tạo lỗi cảm biến không được hiển thị thành số 0", asyn
 test("ngắt và kết nối lại; không hiển thị phép đo cũ như dữ liệu hiện tại", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?demo=1");
   await page.getByRole("button", { name: "Ngắt kết nối", exact: true }).click();
   await expect(
     page
@@ -76,7 +76,7 @@ test("ngắt và kết nối lại; không hiển thị phép đo cũ như dữ 
 test("bàn phím, hộp thoại và giao diện sáng lưu qua tải lại", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?demo=1");
   await page
     .getByRole("button", { name: "Chuyển sang giao diện sáng" })
     .focus();
@@ -95,7 +95,7 @@ for (const width of [1440, 1280, 1024, 768, 390, 320]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto("/");
+    await page.goto("/?demo=1");
     await expect(
       page
         .locator("#control")
@@ -129,3 +129,44 @@ for (const width of [1440, 1280, 1024, 768, 390, 320]) {
     }
   });
 }
+
+test("USB CDC: mẫu qua API, bật/tắt PB13 và reset cảnh báo PC", async ({ page }) => {
+  let mlEnabled = false;
+  let resetCount = 0;
+  const payload = (alarm = mlEnabled ? "ANOMALY" : "ML_OFF") => {
+    const sample = {
+      ms: 2100, mV: 12040, mA: 321, mW: 3865, rpm: 117,
+      ml_enabled: mlEnabled, alarm, received_at: "2026-12-10T09:00:00+07:00",
+    };
+    return {
+      connection: "Connected", port: "COM8", detail: "USB CDC · protocol v1",
+      ml_enabled: mlEnabled, motor_running: true, fault: 0, latest: sample,
+      history: [{ ...sample, ms: 2000 }, sample], quality: "OK",
+      model: "isolation_forest_v5_augmented", threshold: -0.01396,
+      decision_function: mlEnabled ? -0.03 : null,
+      consecutive: mlEnabled && !resetCount ? 22 : 0,
+      anomaly_seconds: mlEnabled && !resetCount ? 2.1 : 0,
+      confirmed: mlEnabled && !resetCount, alarm, model_error: null,
+    };
+  };
+  await page.route("**/api/motor/live", (route) => route.fulfill({ json: payload() }));
+  await page.route("**/api/motor/reset-alarm", async (route) => {
+    expect(route.request().method()).toBe("POST");
+    expect(route.request().headers()["x-motor-agent"]).toBe("1");
+    resetCount++;
+    await route.fulfill({ json: payload() });
+  });
+  await page.goto("/");
+  await expect(page.getByText("Connected · COM8")).toBeVisible();
+  await expect(page.getByText("PB13 · ML OFF")).toBeVisible();
+  await expect(page.getByRole("article", { name: "Điện áp" })).toContainText("12.040");
+  await expect(page.getByRole("table")).toContainText("117");
+  await expect(page.locator(".live-chart")).toHaveCount(4);
+  await expect(page.getByText(/nhiệt độ|°C/i)).toHaveCount(0);
+  mlEnabled = true;
+  await expect(page.getByText("PB13 · ML ON")).toBeVisible();
+  await expect(page.getByText("Cảnh báo đã duy trì đủ 2 giây.")).toBeVisible();
+  await page.getByRole("button", { name: "Reset cảnh báo PC" }).click();
+  await expect(page.getByText("Đã reset bộ đếm trên PC.")).toBeVisible();
+  expect(resetCount).toBe(1);
+});

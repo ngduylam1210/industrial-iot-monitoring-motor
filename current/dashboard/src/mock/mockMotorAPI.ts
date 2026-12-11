@@ -6,6 +6,7 @@ import {
   type TransportHandlers,
 } from "../types/motor.ts";
 
+/** Socket mô phỏng có độ trễ ACK và luồng đo 300 ms; không kết nối phần cứng. */
 export class MockMotorAPI implements MotorTransport {
   readonly simulated = true;
   private handlers = new Set<TransportHandlers>();
@@ -14,7 +15,6 @@ export class MockMotorAPI implements MotorTransport {
   private connected = false;
   private state: MotorState = { ...INITIAL_MOTOR };
   private sequence = 0;
-  private temperature = 29.2;
   private rpm = 0;
   private current = 0;
 
@@ -104,7 +104,6 @@ export class MockMotorAPI implements MotorTransport {
           direction: this.state.direction,
           targetDuty: this.state.targetDuty,
         };
-        this.temperature = 29.2;
         this.current = 0;
         this.rpm = 0;
         break;
@@ -135,7 +134,6 @@ export class MockMotorAPI implements MotorTransport {
         this.state.status = "fault";
         this.state.emergencyLatched = true;
         this.state.startedAt = null;
-        if (command.value === "overtemperature") this.temperature = 78;
         if (command.value === "overcurrent") this.current = 1450;
         break;
     }
@@ -160,9 +158,6 @@ export class MockMotorAPI implements MotorTransport {
       this.current = running
         ? Math.max(0, 54 + duty * 2.2 + ripple)
         : Math.max(0, this.current * 0.65);
-    if (this.state.fault !== "overtemperature")
-      this.temperature +=
-        ((running ? 31 + duty * 0.12 : 29.2) - this.temperature) * 0.009;
     const voltage =
       12.08 - this.current * 0.00022 + Math.sin(now / 1900) * 0.025;
     const lost = this.state.fault === "sensor";
@@ -174,7 +169,6 @@ export class MockMotorAPI implements MotorTransport {
         voltage: lost ? null : +voltage.toFixed(3),
         current: lost ? null : +this.current.toFixed(1),
         power: lost ? null : +((voltage * this.current) / 1000).toFixed(3),
-        temperature: +this.temperature.toFixed(1),
         rpm: Math.round(this.rpm) * (this.state.direction === "cw" ? 1 : -1),
         duty: Math.round(duty),
         simulated: true,

@@ -75,6 +75,19 @@ export function Header() {
             <span>{connected ? "Ngắt kết nối" : "Kết nối"}</span>
           </Button>
         </Tip>
+        <Tip label="Chuyển sang giao diện kết nối phần cứng thực tế (STM32).">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const url = new URL(window.location.href);
+              url.searchParams.delete("demo");
+              window.location.href = url.toString();
+            }}
+          >
+            Thiết bị thực
+          </Button>
+        </Tip>
         <Tip
           label={`Chuyển sang giao diện ${theme === "dark" ? "sáng" : "tối"}.`}
         >

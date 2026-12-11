@@ -83,7 +83,7 @@ export function AlertBanner() {
               : "Thông số vượt ngưỡng cảnh báo"}
           </strong>
           <span>
-            Kiểm tra dòng điện, nhiệt độ và trạng thái cảm biến trong các bảng
+            Kiểm tra dòng điện và trạng thái cảm biến trong các bảng
             đo.
           </span>
         </div>

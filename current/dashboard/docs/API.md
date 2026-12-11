@@ -1,5 +1,18 @@
 # Hợp đồng API động cơ
 
+## USB CDC trên màn hình chính
+
+Vite chuyển tiếp hai endpoint local sang motor agent ở `127.0.0.1:8765`.
+
+- `GET /api/motor/live` trả trạng thái kết nối, cổng COM, trạng thái PB13, mẫu mới
+  nhất và lịch sử gần đây. Telemetry dùng `ms,mV,mA,mW,rpm`. Kết quả AI gồm
+  `decision_function`, `threshold`, `consecutive`, `anomaly_seconds` và `alarm`
+  (`NORMAL`, `ANOMALY`, `ML_OFF` hoặc `null` khi chưa chấm được).
+- `POST /api/motor/reset-alarm` với header `X-Motor-Agent: 1` xóa bộ đếm trên PC.
+  Agent chỉ gửi `Q\n` qua CDC để đăng ký luồng dữ liệu và `@STATE`.
+
+## WebSocket tùy chọn cho trang demo
+
 ## 1. Ranh giới trách nhiệm
 
 `MotorTransport` trong `src/types/motor.ts` là giao diện dùng chung. Bộ mô phỏng và WebSocket thực cùng thực hiện giao diện này. Giao diện chỉ đổi trạng thái động cơ sau khi nhận trạng thái/ACK từ bộ chuyển tiếp; không coi thao tác nhấn nút là lệnh đã hoàn tất.
@@ -38,7 +51,7 @@ Sau khi mở kết nối, máy chủ phải gửi ngay trạng thái đầy đ�
 - `mode`: `manual`, `auto`, `test`; `test` trên thiết bị thực không bật chức năng tạo lỗi của bộ mô phỏng.
 - `direction`: `cw`, `ccw`.
 - `targetDuty`: giá trị đặt 0–100%; khác với PWM đầu ra khi động cơ đang dừng.
-- `fault`: `null`, `overcurrent`, `overtemperature`, `sensor`.
+- `fault`: `null`, `overcurrent`, `sensor`.
 - `startedAt`: thời gian bắt đầu chạy theo epoch mili giây hoặc `null`.
 
 ## 4. Bản tin phép đo
@@ -52,7 +65,6 @@ Sau khi mở kết nối, máy chủ phải gửi ngay trạng thái đầy đ�
     "voltage": 12.04,
     "current": 215.3,
     "power": 2.592,
-    "temperature": null,
     "rpm": 148,
     "duty": 65,
     "simulated": false
@@ -67,12 +79,13 @@ Sau khi mở kết nối, máy chủ phải gửi ngay trạng thái đầy đ�
 | `voltage`     | V                                                                              |
 | `current`     | mA                                                                             |
 | `power`       | W                                                                              |
-| `temperature` | °C; dùng `null` nếu không có cảm biến                                          |
 | `rpm`         | Vòng/phút có dấu theo chiều quay                                               |
 | `duty`        | PWM đầu ra thực tế 0–100%; không suy đoán từ RPM                               |
 | `simulated`   | Bộ chuyển tiếp WebSocket luôn đánh dấu dữ liệu thực là `false`                 |
 
-Các kênh `voltage`, `current`, `power`, `temperature`, `rpm` chấp nhận `null`. Không gửi chuỗi `ERR`, `NaN`, `Infinity` hoặc số 0 thay lỗi đo. Kênh nhiệt độ `null` không được tính là lỗi INA219. Luồng đo quá 2,5 giây không có dữ liệu mới sẽ bị đánh dấu cũ.
+Các kênh `voltage`, `current`, `power`, `rpm` chấp nhận `null`. Không gửi
+chuỗi `ERR`, `NaN`, `Infinity` hoặc số 0 thay lỗi đo. Luồng đo quá 2,5 giây
+không có dữ liệu mới sẽ bị đánh dấu cũ.
 
 Máy chủ phải công bố mất cảm biến trong `state.fault` và gửi `null` cho kênh bị lỗi. Nếu gói tin sai cấu trúc, dashboard loại bỏ và ghi cảnh báo; không thay bằng số 0.
 
@@ -152,7 +165,7 @@ Chuỗi USB `START`/`STOP` hiện bật/tắt **ghi dữ liệu**, không đồn
 
 1. Nhận được trạng thái ban đầu đúng với thiết bị đang dừng.
 2. V/I/P đúng đơn vị, thời gian và chiều RPM đúng quy ước.
-3. Thiếu nhiệt độ hiển thị `—`; mất INA219 được biểu diễn thành lỗi riêng.
+3. Mất INA219 được biểu diễn thành lỗi riêng, với các phép đo thiếu hiển thị `—`.
 4. ACK khởi động, tạm dừng, dừng và đặt lại đúng trạng thái đã đo.
 5. Dừng khẩn ưu tiên lệnh khởi động đang chờ; ACK cũ không được làm thiết bị chạy lại.
 6. Mất kết nối không được báo động cơ thực đã dừng nếu chưa có xác nhận. Firmware/gateway phải có chính sách độc lập khi mất liên lạc.
