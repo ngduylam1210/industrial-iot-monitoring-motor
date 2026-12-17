@@ -1,5 +1,233 @@
 backlog_version: 1
 items:
+  - id: P0-012
+    epic: protection
+    title: "Restore original ML scoring and red anomaly text"
+    priority: P0
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Owner removes UNCALIBRATED/SETTLING and requests original display with anomaly data in red."
+    acceptance:
+      - "Valid samples with ML ON use existing model/threshold at all PWM levels without abstention or settling delay."
+      - "Original ML OFF, fault/error handling and 2s anomaly confirmation remain; no model or firmware edits."
+      - "ANOMALY rows and current conclusion are red in light/dark themes; NORMAL/ML_OFF keep default text."
+      - "Forward-only PWM 0/75/100 and PB13-only mode retained; software evidence and remaining bench/Git gates recorded."
+    evidence:
+      - "engineering/P0-012-ORIGINAL-ML.md"
+    remaining: "143 Python and 17 Chrome PASS; web build PASS. Production agent restart/live behavior and Git acceptance pending."
+
+  - id: P0-011
+    epic: motor
+    title: "Forward-only control with PWM 0/75/100 and PB13-only ML mode"
+    priority: P0
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Owner removes reverse, web ML button and all PWM presets except 0%, 75%, 100%."
+    acceptance:
+      - "Web shows only PWM 0/75/100, run and halt; no direction or ML mode buttons."
+      - "API rejects all other PWM values and retired direction/ML commands before USB."
+      - "Firmware rejects retired operations, never drives reverse, and retains PB13/physical protection."
+      - "P0-012 supersedes the earlier uncalibrated-75% handling; forward-only control constraints remain."
+    evidence:
+      - "engineering/P0-011-FORWARD-ONLY.md"
+    remaining: "143 Python and 23 Chrome PASS; 2 ARM modules SKIPPED; builds PASS. No flash/production restart/bench/Git acceptance."
+
+  - id: P0-010
+    epic: protection
+    title: "Web ML enable with ACK and abstain at uncalibrated PWM"
+    priority: P0
+    status: PARTIALLY_SUPERSEDED_BY_P0_011
+    authorization: "Owner asks for web ML ON button and reports false anomaly at PWM 75%, 12152mV/53mA/648mW/92RPM."
+    acceptance:
+      - "Explicit ML ON/OFF requires dedicated permission, firmware capability, ACK and STM32 mode readback."
+      - "PB13 still toggles the same mode; ML commands do not start motor or clear protection faults."
+      - "Reduced PWM/unknown context/reverse reports uncalibrated, never fabricated Normal or automatic ML A/N."
+      - "Return to legacy 100% forward waits 2s; original anomaly confirmation resumes without threshold/model edits."
+      - "Log PWM/output/direction with samples; document missing per-PWM training and bench evidence."
+      - "Software checks and hardware ON/OFF/PWM/retry bench evidence, owner acceptance and Git traceability."
+    evidence:
+      - "engineering/P0-010-WEB-ML.md"
+    remaining: "Web ML control removed by owner in P0-011. Abstention/logging retained; genuine classification at 75% needs measured training/validation."
+
+  - id: P0-009
+    epic: motor
+    title: "Audit low-duty no-motion, reverse failure and PB13 ML report"
+    priority: P0
+    status: BLOCKED
+    authorization: "Owner report 2026-12-15: PWM 25/50% no visible motion, reverse does not run; PB13 ML ON."
+    acceptance:
+      - "Percent conversion uses ARR+1; 0/25/50/75/100% have correct scope duty in both directions."
+      - "Actual IN2 wiring, installed firmware and reverse ACK are confirmed."
+      - "Stationary encoder counts are measured; no fabricated RPM floor or CPR adjustment."
+      - "Minimum sustainable/startup duty is measured before choosing a boost or preset remap."
+      - "PB13 retains toggle/default OFF; owner clarified requested ML button is on web (P0-010)."
+      - "Build, bench evidence, owner acceptance and Git traceability recorded."
+    evidence:
+      - "engineering/P0-009-PWM-AUDIT.md"
+    remaining: "Exact duty arithmetic implemented; hardware symptom remains unresolved pending wiring/bench and PB13 clarification. Not Done."
+
+  - id: DOC-001
+    title: "Biên tập báo cáo IoT theo bố cục và văn phong kỹ thuật của báo cáo gốc"
+    priority: P1
+    status: VERIFIED_DOCUMENTS_PENDING_OWNER_REVIEW_AND_GIT
+    authorization: "Yêu cầu mới: sửa bản chính theo bố cục/văn phong báo cáo Học máy gốc, giữ năm chương; đổi tên môn/đề tài trên bìa, gom hạn chế cuối báo cáo và giữ số liệu/bảng/hình chính. Không sửa firmware/phần cứng."
+    acceptance:
+      - "Đọc báo cáo nguồn, đối chiếu mã/tài liệu; giữ tên đề tài và nguyên vẹn file nguồn."
+      - "Đủ đề xuất cấu trúc, báo cáo chính năm chương và danh mục cần bổ sung; ML là phần hỗ trợ."
+      - "Phân biệt kiểm thử phần mềm, bằng chứng lịch sử, Internet thực và bench/cloud còn thiếu; không thêm ESP32/MQTT như đã triển khai."
+      - "Có sơ đồ đúng kiến trúc, tài liệu tham khảo xác minh, mục lục/số trang và kiểm tra kết xuất Word."
+    evidence:
+      - "engineering/DOC-001-VERIFICATION.md"
+      - "engineering/DOC-001-REVISION-2.md"
+      - "current/baocao-moi/KIEM_TRA_TAI_LIEU.json"
+    remaining: "Chủ dự án duyệt nội dung; các phép thử phần cứng/mạng/cloud ghi riêng trong tài liệu số 03 và chưa được thực hiện bởi nhiệm vụ biên soạn. Chưa tạo commit."
+
+  - id: WEB-007
+    title: "Minh họa rotor động cơ quay dễ quan sát"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_GIT
+    authorization: "Chủ dự án yêu cầu thay hình GA25-370 bằng động cơ quay có animation rõ hơn."
+    acceptance:
+      - "Rotor lớn, có dấu nhận biết chiều quay; thân máy đứng yên."
+      - "Chỉ quay khi Connected, trạng thái firmware còn mới và motor_running=true; không tự quay khi mất kết nối."
+      - "Hỗ trợ sáng/tối, mobile, reduced-motion; tốc độ minh họa không giả làm RPM đo."
+      - "Build và kiểm thử animation/trạng thái đạt; không thay firmware/API."
+    evidence:
+      - "engineering/WEB-007-VERIFICATION.md"
+    remaining: "Build PASS; 22 Chrome liên quan PASS, đã xem ảnh mobile sáng. Không đổi firmware/API; chưa commit hoặc nghiệm thu bo."
+
+  - id: WEB-006
+    title: "Gọn nhãn thương hiệu và khôi phục nút sáng/tối"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_GIT
+    authorization: "Chủ dự án yêu cầu bỏ motor/INA219, KHÔNG GIAN THIẾT BỊ và thêm nút đổi sáng/tối."
+    acceptance:
+      - "Header chỉ giữ IoT Monitoring, không còn nhãn phụ cũ."
+      - "Nút nổi đổi sáng/tối, lưu lựa chọn khi tải lại; Login/Admin/dashboard đồng bộ."
+      - "Hai giao diện đồng màu, không tràn mobile; build và Chrome liên quan đạt."
+    evidence:
+      - "engineering/WEB-006-VERIFICATION.md"
+    remaining: "Build PASS; 34 Chrome PASS và 4 kiểm tra theme cuối PASS. Chưa tạo commit; không thay đổi firmware hoặc đóng P0."
+
+  - id: WEB-005
+    epic: integration
+    title: "IoT Monitoring, subpath, Named Tunnel và đồng bộ Supabase bất đồng bộ"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_CLOUD_BENCH_AND_GIT
+    authorization: "Chủ dự án yêu cầu triển khai Internet; không thay đổi firmware hoặc đóng P0 bàn thử."
+    acceptance:
+      - "Brand IoT Monitoring; root chuyển /iot-monitoring/, assets đúng base, API giữ /api/*."
+      - "Quick/Named Tunnel, Secure cookie, URL đầy đủ và PS UTF-8 BOM."
+      - "Cloud tùy chọn có queue giới hạn/retry nền; lỗi cloud không chặn USB/CSV/SQLite."
+      - "Giữ quyền trước queue/USB, ACK và Q; offline khóa UI, phiên phục hồi khi mạng trở lại."
+      - "Có SQL/RLS, hướng dẫn tiếng Việt, Python/core/build/E2E và parser PS đạt."
+    evidence:
+      - "engineering/WEB-005-VERIFICATION.md"
+    remaining: "51 Python PASS/2 ARM SKIP thiếu Unicorn; 15 core, build, 31 Chrome và 3 kiểm tra cuối PASS; PS parser/BOM/harness PASS. Named/Supabase thật, bàn thử và Git còn chờ."
+
+  - id: WEB-004
+    epic: integration
+    title: "Giao diện tối đồng màu, nút nổi toàn bộ và menu tài khoản gọn"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Yêu cầu chủ dự án: dark solid không gradient/glow, nút tactile trên mọi màn hình, Account Menu và giữ bảo vệ tài khoản/phần cứng."
+    acceptance:
+      - "Dashboard/Login/Admin dùng nền tối đồng màu, không blur/glow/gradient."
+      - "Mọi nút, nav, tab và hành động modal/Admin có cạnh nổi, hành trình nhấn, focus và trạng thái khóa."
+      - "Một Account Menu chứa thông tin, đổi mật khẩu, đăng xuất và liên kết Admin; Escape/focus/touch hoạt động."
+      - "Admin cấp/reset buộc đổi mật khẩu tạm một lần; các lần tự đổi sau cần Admin hoặc quyền change_password."
+      - "Giữ API/quyền trước queue/USB, ACK, start kèm stop, reset PC và Q như cũ; không thêm lệnh firmware."
+      - "Build, kiểm thử auth/USB giả và Chrome desktop/mobile; ghi rõ giới hạn bàn thử."
+    evidence:
+      - "engineering/WEB-004-VERIFICATION.md"
+    remaining: "Build PASS, 34 Python PASS, 29 Chrome PASS và 5 menu/hover PASS sau chỉnh cuối. Khởi động lại agent để áp dụng policy mới; kiểm chứng bo/Git và P0 vẫn mở."
+
+  - id: WEB-003
+    epic: integration
+    title: "Tài khoản Admin cấp, phân quyền tính năng và xác thực bắt buộc"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Chủ dự án yêu cầu tự triển khai tài khoản đóng, Admin bootstrap và khóa lệnh tại UI/API ngày 2026-12-14."
+    acceptance:
+      - "Không có đăng ký công khai; tất cả màn hình/API yêu cầu phiên."
+      - "Admin tạo tài khoản, reset mật khẩu, khóa và chỉnh quyền từng chức năng thực."
+      - "Mật khẩu băm, phiên riêng hết hạn/thu hồi; cấp/reset buộc đổi tạm một lần, các lần tự đổi sau cần Admin hoặc quyền change_password."
+      - "UI khóa thiếu quyền; API từ chối trước queue và kiểm tra lại ngay trước ghi USB."
+      - "Giữ nút 3D, mobile nav, ACK và firmware; kiểm thử quyền/thu hồi và hồi quy dashboard."
+    evidence:
+      - "engineering/WEB-003-VERIFICATION.md"
+      - "current/dashboard/docs/AUTHENTICATION.md"
+      - "Sửa UTF-8 BOM launcher: harness thực thi Windows PowerShell 5.1 PASS, không mở COM."
+    remaining: "28 kiểm thử Python và 34 kiểm thử Chrome đạt; build đạt. Kiểm chứng tài khoản/quyền với COM/bo thật và truy vết Git còn chờ."
+
+  - id: WEB-002
+    epic: integration
+    title: "Dashboard giám sát mới theo ui-ux.jpg, dùng đường điều khiển USB có ACK"
+    priority: P1
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Chủ dự án yêu cầu 2026-12-14: tự triển khai dashboard hoàn chỉnh, giữ dự án cũ và tích hợp hai chiều theo firmware thực tế."
+    acceptance:
+      - "Giao diện tiếng Việt kem/xanh lá; theo yêu cầu rút gọn mới, bỏ banner giới thiệu và truy cập demo/legacy."
+      - "Nút điều khiển có mặt nổi 3D, phản hồi nhấn và trạng thái theo readback; vùng chạm tối thiểu 44 px."
+      - "Điều hướng cố định đáy trên điện thoại, chừa safe-area và không che nội dung; kiểm tra cảm ứng dọc/ngang."
+      - "Bốn kênh đo đúng đơn vị, trạng thái từ firmware, lỗi/cũ hiển thị dấu gạch; không tự chuyển mô phỏng."
+      - "PWM/chạy/dừng/đảo chiều qua API và ACK hiện có; ưu tiên Dừng, không gửi lại RUN tự động."
+      - "Biểu đồ 30/60 giây, nhật ký yêu cầu/ACK/lỗi và CSV; build và kiểm thử trình duyệt trên sáu kích thước."
+      - "Ghi bằng chứng phần mềm riêng với nạp firmware, COM và kiểm chứng bo thật."
+    evidence:
+      - "engineering/WEB-002-VERIFICATION.md"
+      - "current/dashboard/docs/NEW_DASHBOARD.md"
+    remaining: "Nạp bo, kiểm chứng đo/điều khiển thực, các P0 hiện có và truy vết Git còn chờ. Không đánh dấu Done."
+
+  - id: WEB-001
+    epic: integration
+    title: "Authenticated web hosting and USB PWM/direction controls"
+    priority: P1
+    status: PUBLIC_QUICK_TUNNEL_VERIFIED_PENDING_BENCH_AND_GIT
+    authorization: "Owner request 2026-12-12: read project Markdown, move dashboard to web and add PWM/direction buttons."
+    acceptance:
+      - "Serve dashboard and API from the agent with authenticated access for web/LAN deployment."
+      - "PWM presets 0/25/50/75/100, run/halt and direction use firmware ACK; old firmware stays monitor-only."
+      - "Direction requires stopped state for 2 s and abs(RPM) < 1; halt preserves protection and cancels retries."
+      - "Correct reverse PWM for existing DRV8871 mapping; preserve pins, timers and protection thresholds."
+      - "Record software checks, public deployment and bench PWM/reversal/watchdog evidence separately."
+    evidence:
+      - "engineering/WEB-001-VERIFICATION.md"
+      - "current/dashboard/docs/WEB_DEPLOYMENT.md"
+      - "HUONG_DAN_WEB_VA_DU_LIEU.md: triển khai HTTPS, tài khoản/quyền, CSV và sao lưu/khôi phục."
+    remaining: "HTTPS Quick Tunnel đã chạy và kiểm tra Login/API ngày 2026-12-14. Còn URL/tên miền cố định, nạp bo, đo/điều khiển thực và truy vết Git. Không phát hiện STM32 CDC."
+
+  - id: P0-008
+    epic: protection
+    title: "Confirm stall for 2 s and evaluate three 1.5 s retries"
+    priority: P0
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Owner request 2026-12-11: same 15 RPM / 1000 mA stall threshold, 2 s confirmation and three 1.5 s retries."
+    acceptance:
+      - "Continuous abs(RPM) < 15 and current >= 1000 mA for 2 s enters stopped retry wait; transient recovery resets the timer."
+      - "Keep existing 2 s stopped wait; each of at most three retries lasts 1.5 s, then recover or lock after the third failure."
+      - "Recovery requires RPM >= 15, current < 1000 mA and no AI alarm, stable for the final 500 ms."
+      - "Keep startup grace and higher-priority sensor/overcurrent/undervoltage protections."
+      - "Q monitor receives retry telemetry within 1.5 s; legacy collector startup filter stays intact."
+      - "ARM behavior tests, full firmware build and bench stop/retry/reset evidence recorded."
+    evidence:
+      - "engineering/P0-008-VERIFICATION.json: 29 tests PASS, Debug and Release builds, source/artifact hashes."
+      - "engineering/TEST_LOG.md: P0-008 bench plan and limitations."
+    remaining: "Physical stop/retry/recovery/reset, Flash capacity/config verification and Git traceability pending; not Done."
+
+  - id: P0-007
+    epic: protection
+    title: "Connect confirmed PC ML alarm to existing STM32 AI protection"
+    priority: P0
+    status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+    authorization: "Owner approval in session 2026-12-11 after audit of missing A/N in motor_agent.py."
+    acceptance:
+      - "Send A after 2 s of continuous valid ML anomaly; reassert while confirmed."
+      - "Send N only on a valid scored Normal sample; OFF, errors, gaps and web reset never clear AI fault."
+      - "Preserve firmware thresholds, retry behavior, logging protocol and registered model."
+      - "Verify actual stop, retry and manual reset on STM32, including telemetry blackout during retry."
+    evidence:
+      - "engineering/TEST_LOG.md: P0-007 software verification and bench plan."
+    remaining: "No physical command ACK; bench stop/retry/reset pending, retry telemetry blackout unresolved, Git commit pending."
+
   - id: P1-004
     epic: integration
     title: "Toggle PC ML with PB13 and display live USB CDC telemetry"

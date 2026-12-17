@@ -30,8 +30,20 @@ vào `reports/live_monitor/`. Có thể chỉ định `--port COM8` hoặc
   PB13 bật/tắt ML, mặc định OFF sau reset. Nhấn PB13 khi motor đang chạy
   để chuyển giữa ML ON và OFF.
 - `Q\n` đăng ký telemetry và `@STATE v=1 seq=... ml=... motor=... fault=...`.
-  Agent chỉ đăng ký và đọc. Nút Reset trên web xóa bộ đếm PC. Cảnh báo
-  `ANOMALY` theo điểm Isolation Forest, kèm thời gian và số mẫu liên tục.
+  Agent gửi `A\n` khi `ANOMALY` liên tục đủ 2 giây và `N\n` khi một mẫu
+  hợp lệ được ML đánh giá Normal. Đây là yêu cầu bảo vệ, chưa có ACK lệnh.
+  Firmware xác nhận kẹt liên tục 2 giây sau grace khởi động 1,5 giây;
+  dừng nghỉ 2 giây rồi thử lại tối đa 3 lần, mỗi lần 1,5 giây. Nút Reset web chỉ xóa bộ đếm PC; tắt ML,
+  mất dữ liệu hoặc lỗi model không gửi N để xóa cờ AI. Dùng PB12 để reset
+  khóa lỗi theo firmware. Agent vẫn phải chạy trên PC; PB13 không khởi chạy Python.
+  Chế độ Q gửi telemetry ngay trong retry để agent có thể gửi N kịp thời;
+  collector START vẫn bỏ qua 2 giây đầu. Hồi phục cần |RPM| >= 15, dòng < 1000 mA,
+  không còn cờ AI và ổn định trong 500 ms cuối lần thử. Bảo vệ độc lập
+  không cần PC: kẹt khi |RPM| < 15 và dòng >= 1000 mA liên tục 2 giây.
+  Nếu chỉ phát hiện bằng ML, agent chờ 2 giây rồi firmware xác nhận thêm
+  2 giây; không gộp hai bộ đếm thành một. Quá dòng >= 1,3 A trong 500 ms,
+  thấp áp và mất cảm biến vẫn có quyền dừng sớm hơn.
+  Chưa nghiệm thu chu trình dừng/retry/reset trên bo thật.
 - Dừng agent bằng Ctrl+C trước khi chạy script thu thủ công. Script cũ
   vẫn dùng `START/STOP` và CSV năm trường. Agent không chạy thu dữ liệu
   huấn luyện hoặc huấn luyện lại mô hình.

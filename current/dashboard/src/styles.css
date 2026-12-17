@@ -1,6 +1,31 @@
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+.data-source-nav {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--shell-bg);
+  color: var(--text);
+}
+.data-source-nav a {
+  padding: 8px 14px;
+  border: 1px solid var(--text-muted);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  text-align: center;
+}
+.data-source-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
 /* Bảng màu dựa trên hai PNG đã được xác nhận. Màu cảnh báo chỉ dành cho trạng thái. */
 :root {
   font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
@@ -646,7 +671,6 @@ h1 {
 }
 .button-primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--accent) 86%, var(--text-muted));
-  box-shadow: 0 3px 15px #00000010;
 }
 .button-secondary {
   background: var(--panel-raised);

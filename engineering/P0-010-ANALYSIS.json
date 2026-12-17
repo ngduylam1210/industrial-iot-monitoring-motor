@@ -1,0 +1,56 @@
+{
+  "task_id": "P0-010",
+  "date": "2026-12-15",
+  "registered_model": "isolation_forest_v5_augmented",
+  "threshold": -0.013960601199091038,
+  "reported_samples": [
+    [
+      12152,
+      53,
+      646,
+      92
+    ],
+    [
+      12152,
+      53,
+      648,
+      92
+    ]
+  ],
+  "reproduced_scores": [
+    -0.03956180373638274,
+    -0.03956180373638274
+  ],
+  "training_normal_count": 23134,
+  "training_normal_extrema": {
+    "mV": {
+      "min": 11140.0,
+      "max": 12124.0
+    },
+    "mA": {
+      "min": 62.0,
+      "max": 497.0
+    },
+    "mW": {
+      "min": 754.0,
+      "max": 5817.0
+    },
+    "rpm": {
+      "min": 74.0,
+      "max": 149.0
+    }
+  },
+  "hashes": {
+    "path": "9085856626e97e94000b6125b92df96c007802f2e101073f39c0632e852ce7ce",
+    "scaler_path": "1bc98f5290a756db326ad282859f9dd74e356b44ad3e889631c34ed6d31d49b6",
+    "training_dataset": "c635c35423d7c3ecb744e741450cf7eea83860fc8d2a1a83a7d4a8c6cde1ed6b"
+  },
+  "matches_registry": {
+    "path": true,
+    "scaler_path": true,
+    "training_dataset": true
+  },
+  "has_pwm_column": false,
+  "bench_performed": false,
+  "firmware_flashed": false
+}

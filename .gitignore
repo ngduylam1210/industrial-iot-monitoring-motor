@@ -10,6 +10,7 @@ __pycache__/
 .npm-cache/
 
 # Local credentials (keep configuration examples)
+current/.local/
 .env
 .env.*
 !.env.example

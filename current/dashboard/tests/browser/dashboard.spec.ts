@@ -1,134 +1,4 @@
-import { test, expect } from "@playwright/test";
-
-test("điều khiển, khóa dừng khẩn, đặt lại và nhật ký", async ({ page }) => {
-  await page.goto("/?demo=1");
-  await expect(page.getByText("Đã kết nối", { exact: true })).toBeVisible();
-  const controls = page.locator("#control");
-  await controls
-    .getByRole("button", { name: "Khởi động", exact: true })
-    .click();
-  await expect(
-    controls.getByRole("button", { name: "Khởi động", exact: true }),
-  ).toBeDisabled();
-  await expect(
-    page.getByText("ĐANG CHẠY", { exact: true }).first(),
-  ).toBeVisible();
-  await controls
-    .getByRole("button", { name: "Dừng khẩn", exact: true })
-    .click();
-  await expect(page.getByRole("alert")).toContainText(
-    "Dừng khẩn đang được giữ",
-  );
-  await expect(
-    controls.getByRole("button", { name: "Khởi động", exact: true }),
-  ).toBeDisabled();
-  await controls.getByRole("button", { name: "Đặt lại", exact: true }).click();
-  await expect(
-    controls.getByRole("button", { name: "Khởi động", exact: true }),
-  ).toBeEnabled();
-  await expect(page.locator("#logs")).toContainText("Đặt lại hệ thống");
-});
-
-test("tạo lỗi cảm biến không được hiển thị thành số 0", async ({ page }) => {
-  await page.goto("/?demo=1");
-  const controls = page.locator("#control");
-  await expect(
-    controls.getByRole("button", { name: "Kiểm thử", exact: true }),
-  ).toBeEnabled();
-  await controls.getByRole("button", { name: "Kiểm thử", exact: true }).click();
-  await controls
-    .getByRole("button", { name: "Khởi động", exact: true })
-    .click();
-  await controls
-    .getByRole("button", { name: "Mất cảm biến", exact: true })
-    .click();
-  await expect(page.getByRole("alert")).toContainText("Mất cảm biến");
-  await expect(
-    page
-      .getByRole("article", { name: "Dòng điện", exact: true })
-      .locator(".kpi-value strong"),
-  ).toHaveText("—");
-});
-
-test("ngắt và kết nối lại; không hiển thị phép đo cũ như dữ liệu hiện tại", async ({
-  page,
-}) => {
-  await page.goto("/?demo=1");
-  await page.getByRole("button", { name: "Ngắt kết nối", exact: true }).click();
-  await expect(
-    page
-      .getByRole("article", { name: "Điện áp", exact: true })
-      .locator(".kpi-value strong"),
-  ).toHaveText("—");
-  await expect(
-    page
-      .locator("#control")
-      .getByRole("button", { name: "Khởi động", exact: true }),
-  ).toBeDisabled();
-  await page.getByRole("button", { name: "Kết nối", exact: true }).click();
-  await expect(
-    page
-      .locator("#control")
-      .getByRole("button", { name: "Khởi động", exact: true }),
-  ).toBeEnabled();
-});
-
-test("bàn phím, hộp thoại và giao diện sáng lưu qua tải lại", async ({
-  page,
-}) => {
-  await page.goto("/?demo=1");
-  await page
-    .getByRole("button", { name: "Chuyển sang giao diện sáng" })
-    .focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: "Cài đặt", exact: true }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-});
-
-for (const width of [1440, 1280, 1024, 768, 390, 320]) {
-  test(`bố cục ${width}px không tràn trang ở cả hai giao diện`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: 1000 });
-    await page.goto("/?demo=1");
-    await expect(
-      page
-        .locator("#control")
-        .getByRole("button", { name: "Khởi động", exact: true }),
-    ).toBeEnabled();
-    for (const theme of ["dark", "light"]) {
-      if (theme === "light")
-        await page
-          .getByRole("button", { name: "Chuyển sang giao diện sáng" })
-          .click();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      expect(
-        await page
-          .locator(".chart-container")
-          .evaluate((el) => el.getBoundingClientRect().height),
-      ).toBeGreaterThanOrEqual(220);
-      if (width < 768) {
-        await expect(page.locator(".mobile-controls")).toBeVisible();
-        const control = await page.locator("#control").boundingBox(),
-          kpi = await page.locator(".kpi-grid").boundingBox();
-        expect(control!.y).toBeLessThan(kpi!.y);
-      }
-      await page.screenshot({
-        path: `test-results/dashboard-${width}-${theme}.png`,
-        fullPage: true,
-      });
-    }
-  });
-}
+import { test, expect } from "./fixtures";
 
 test("USB CDC: mẫu qua API, bật/tắt PB13 và reset cảnh báo PC", async ({ page }) => {
   let mlEnabled = false;
@@ -156,17 +26,57 @@ test("USB CDC: mẫu qua API, bật/tắt PB13 và reset cảnh báo PC", async 
     resetCount++;
     await route.fulfill({ json: payload() });
   });
-  await page.goto("/");
-  await expect(page.getByText("Connected · COM8")).toBeVisible();
+  await page.goto("/iot-monitoring/");
+  await expect(page.getByText("USB · COM8")).toBeVisible();
   await expect(page.getByText("PB13 · ML OFF")).toBeVisible();
-  await expect(page.getByRole("article", { name: "Điện áp" })).toContainText("12.040");
+  await expect(page.getByRole("article", { name: "Điện áp", exact: true })).toContainText("12,04");
+  await page.getByRole("button", { name: "Mẫu đo · 2" }).click();
   await expect(page.getByRole("table")).toContainText("117");
-  await expect(page.locator(".live-chart")).toHaveCount(4);
+  await expect(page.locator(".monitor-chart")).toHaveCount(4);
   await expect(page.getByText(/nhiệt độ|°C/i)).toHaveCount(0);
   mlEnabled = true;
   await expect(page.getByText("PB13 · ML ON")).toBeVisible();
-  await expect(page.getByText("Cảnh báo đã duy trì đủ 2 giây.")).toBeVisible();
+  await expect(page.getByRole("alert")).toContainText("Bất thường liên tục ≥ 2 giây");
   await page.getByRole("button", { name: "Reset cảnh báo PC" }).click();
-  await expect(page.getByText("Đã reset bộ đếm trên PC.")).toBeVisible();
+  await page.getByRole("button", { name: "Sự kiện", exact: false }).click();
+  await expect(page.locator(".monitor-events")).toContainText("Đã reset bộ đếm trên PC.");
   expect(resetCount).toBe(1);
+});
+
+
+test("web motor controls send presets and lock direction while running", async ({ page }) => {
+  let running = false;
+  let pwm = 50;
+  let direction = "cw";
+  const commands: Array<{ type: string; value?: number | string }> = [];
+  await page.route("**/api/motor/live", async (route) => {
+    await route.fulfill({ json: {
+      connection: "Connected", port: "COM8", detail: "USB CDC", ml_enabled: false,
+      motor_running: running, fault: 0, latest: null, history: [], quality: "NO_DATA",
+      model: "v5_augmented", decision_function: null, threshold: -0.01,
+      consecutive: 0, anomaly_seconds: 0, confirmed: false, alarm: "ML_OFF", model_error: null,
+      control_supported: true, pwm, output_pwm: running ? pwm : 0, direction, retry_state: 0,
+    }});
+  });
+  await page.route("**/api/motor/command", async (route) => {
+    const command = route.request().postDataJSON();
+    commands.push(command);
+    if (command.type === "pwm") pwm = command.value;
+    if (command.type === "run") running = true;
+    if (command.type === "halt") running = false;
+    if (command.type === "direction") direction = command.value;
+    await route.fulfill({ json: { accepted: true, id: commands.length } });
+  });
+  await page.goto("/iot-monitoring/");
+  const controls = page.getByRole("region", { name: "Điều khiển PWM" });
+  await controls.getByRole("button", { name: "PWM 75%", exact: true }).click();
+  await expect(controls.getByRole("button", { name: "PWM 75%", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await controls.getByRole("button", { name: "Chạy động cơ", exact: true }).click();
+  await expect(controls.getByRole("button", { name: "Nghịch", exact: true })).toBeDisabled();
+  await controls.getByRole("button", { name: "Dừng động cơ", exact: true }).click();
+  await expect(controls.getByRole("button", { name: "Nghịch", exact: true })).toBeEnabled();
+  await controls.getByRole("button", { name: "Nghịch", exact: true }).click();
+  await expect.poll(() => commands).toEqual([
+    { type: "pwm", value: 25 }, { type: "run" }, { type: "halt" }, { type: "direction", value: "ccw" },
+  ]);
 });

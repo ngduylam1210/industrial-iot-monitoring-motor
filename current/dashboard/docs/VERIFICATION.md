@@ -1,5 +1,12 @@
 # Hồ sơ kiểm tra dashboard
 
+WEB-004: xem [biên bản dark solid và Account Menu](../../../engineering/WEB-004-VERIFICATION.md)
+cho trạng thái build, kiểm tra focus, nút nổi, auth/API và responsive hiện hành.
+
+WEB-002, 2026-12-14: bản mới build thành công và đã chạy Chrome; xem
+[biên bản hiện hành](../../../engineering/WEB-002-VERIFICATION.md).
+Các ghi nhận bị chặn bên dưới là lịch sử của những phiên triển khai cũ.
+
 ## Cập nhật sau di chuyển ORG-001 — 15/11/2026
 
 - Vị trí mới: `current/dashboard/` tại gốc dự án.
@@ -57,3 +64,9 @@ npm run test:e2e
 Đối chiếu ảnh tại `test-results/dashboard-<width>-<theme>.png` với hai PNG tham chiếu. Kiểm tra thêm phông tiếng Việt, tooltip, trạng thái đang xử lý, thông báo lỗi và biểu đồ khi thu gọn sidebar.
 
 Chỉ cập nhật UI-001 thành hoàn thành khi các tiêu chí nghiệm thu và bằng chứng cần thiết đã có. Không thay đổi trạng thái P0 phần cứng dựa trên kết quả của dashboard mô phỏng.
+# Kiểm chứng hiện hành WEB-005
+
+Xem [biên bản IoT Monitoring](../../../engineering/WEB-005-VERIFICATION.md):
+51 Python PASS/2 ARM SKIP, 15 core, production build, 31 Chrome và 3 ca cuối PASS;
+PS parser/BOM/harness PASS. Named/Supabase thật và bo vật lý chưa nghiệm thu.
+URL hiện hành `/iot-monitoring/`; các biên bản phía trên giữ vai trò lịch sử.

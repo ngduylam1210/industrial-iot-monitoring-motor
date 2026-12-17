@@ -1,3 +1,29 @@
+iot_course_report:
+  task_id: DOC-001
+  status: VERIFIED_DOCUMENTS_PENDING_OWNER_REVIEW_AND_GIT
+  directory: current/baocao-moi
+  chapters: 5
+  revision: 2
+  report_pages: 35
+  preserve_original_cover_layout: true
+  cover_text_updated: true
+  source_unchanged: true
+  scope: "Biên soạn theo hệ thống IoT gateway PC; không thay firmware, dữ liệu hoặc kiến trúc đang vận hành."
+  evidence: engineering/DOC-001-REVISION-2.md
+  missing_evidence: current/baocao-moi/03_NHUNG_NOI_DUNG_CAN_BO_SUNG.docx
+
+internet_upgrade:
+  task_id: WEB-005
+  status: VERIFIED_SOFTWARE_PENDING_CLOUD_BENCH_AND_GIT
+  brand: IoT Monitoring
+  base_path: /iot-monitoring/
+  api_path: /api/
+  hostname_convention: iot-monitoring.<your-domain>
+  cloud_sync: "Supabase tùy chọn, queue RAM giới hạn; local CSV/SQLite độc lập, không tự backfill"
+  evidence: engineering/WEB-005-VERIFICATION.md
+  verification: "51 Python PASS/2 ARM SKIP; 15 core; build PASS; 31 Chrome + 3 kiểm tra cuối PASS; PS 5.1 parser/BOM/harness PASS"
+  firmware_changed: false
+
 project:
   id: motor-monitor-ml
   title: "Thiết kế mạch đo giám sát thiết bị và phát hiện bất thường ứng dụng Machine Learning"
@@ -6,6 +32,73 @@ project:
   methodology: "Embedded Scrum + Engineering Gates + AI Agent Protocol"
   current_phase: "P0 hardware/measurement stabilization"
   sprint_length_days: 7
+
+dashboard_accounts:
+  task_id: WEB-003
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  bootstrap_username: admin
+  password_change_required: true
+  self_password_change: "Chỉ Admin mặc định; tài khoản thường cần quyền change_password do Admin cấp."
+  temporary_password_policy: "Mọi tài khoản mới/reset phải đổi mật khẩu tạm đúng một lần; sau đó user thường cần change_password để tự đổi thêm."
+  database: current/.local/motor-auth.sqlite3
+  public_registration: false
+  loopback_authentication_required: true
+  launcher_encoding: "UTF-8 BOM; thực thi harness PowerShell 5.1 PASS sau sửa lỗi mã hóa"
+  guide: current/dashboard/docs/AUTHENTICATION.md
+  evidence: engineering/WEB-003-VERIFICATION.md
+  firmware_changed: false
+  python_tests: "34 PASS trong WEB-004, gồm agent/web/auth/public guard"
+  browser_tests: "29 PASS; kiểm tra lại 5 Account Menu/hover PASS sau chỉnh cuối"
+
+new_monitor_dashboard:
+  task_id: WEB-002
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  reference: current/designs/templates/ui-ux.jpg
+  component: current/dashboard/src/components/MonitoringDashboard.tsx
+  route: "/iot-monitoring/"
+  legacy_route: null
+  demo_route: null
+  compact_layout: "Bỏ banner giới thiệu, thanh chọn nguồn, mô phỏng và Dashboard trước theo yêu cầu chủ dự án."
+  transport: "REST cùng origin → agent PC hiện có → USB CDC có ACK"
+  history_samples: 600
+  controls_style: "Nút nổi cạnh cứng trên mọi màn hình, hành trình nhấn 3 px; trạng thái từ readback STM32"
+  theme: "WEB-006: sáng/tối đồng màu, lưu lựa chọn; không gradient, blur hoặc glow"
+  theme_evidence: engineering/WEB-006-VERIFICATION.md
+  motor_animation: "WEB-007: rotor lớn quay theo trạng thái STM32 còn mới, có chiều thuận/nghịch; dừng hình khi mất đồng bộ; tốc độ minh họa không đại diện RPM"
+  motor_animation_evidence: engineering/WEB-007-VERIFICATION.md
+  account_menu: "Một nút Tài khoản; dialog desktop và sheet mobile, có Escape/focus trap"
+  latest_ui_task: WEB-004
+  latest_ui_evidence: engineering/WEB-004-VERIFICATION.md
+  mobile_navigation: "Cố định đáy, bốn mục; vùng chạm từ 44 px và safe-area"
+  guide: current/dashboard/docs/NEW_DASHBOARD.md
+  evidence: engineering/WEB-002-VERIFICATION.md
+  hardware_acceptance: VERIFY_REQUIRED
+  firmware_changed: false
+
+remote_motor_web:
+  task_id: WEB-001
+  status: PUBLIC_QUICK_TUNNEL_VERIFIED_PENDING_BENCH_AND_GIT
+  architecture: "Single-origin agent hosting, HTTPS tunnel or LAN, existing USB CDC bridge."
+  launch_script: current/tools/start_web.ps1
+  deployment_guide: current/dashboard/docs/WEB_DEPLOYMENT.md
+  evidence: engineering/WEB-001-VERIFICATION.md
+  public_url: "https://thunder-rear-relief-hit.trycloudflare.com"
+  public_url_type: "Quick Tunnel tạm; đổi khi khởi động lại tunnel"
+  public_checked_on: "2026-12-14"
+  public_launcher: "current/tools/start_web.ps1 -Internet"
+  public_stop_script: current/tools/stop_internet.ps1
+  public_guide: current/dashboard/docs/INTERNET.md
+  operations_and_data_guide: HUONG_DAN_WEB_VA_DU_LIEU.md
+  public_verification: "HTTPS 200; API 401 khi chưa đăng nhập; Chrome Login PASS"
+  public_runtime: "Agent và tunnel đang chạy nền; thông tin PID/URL ở current/.local/web/latest.json"
+  local_monitor_url: "http://127.0.0.1:18764/"
+  frontend_build: "PASS on hardware-screen follow-up, 2026-12-12"
+  runtime_usb: "2026-12-14: không phát hiện STM32 CDC 0483:5740; chưa có telemetry thật."
+  firmware_flash_status: NOT_FLASHED
+  bench_status: VERIFY_REQUIRED
+  actual_dir_pin_from_source: PB0
+  direction_wiring: VERIFY_REQUIRED
+  note: "Historical confirmed_targets.dir_pin PA1 conflicts with main.h/.ioc PB0; no pin remapping performed."
 
 system:
   mcu: STM32F103C8T6
@@ -150,3 +243,93 @@ file_layout:
   relocation_manifest: engineering/ORG-001-moves.json
   verification: engineering/ORG-001-VERIFICATION.md
   git_traceability: "Git initialized on upload/project-20261211; commit BLOCKED by .git/index.lock write permission. Publication also blocked by unavailable Git proxy and read-only connector. See engineering/GIT-PUBLICATION.md."
+
+pc_ml_protection_bridge:
+  task_id: P0-007
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  agent: current/STM32_Project/scripts/motor_agent.py
+  behavior: "A after 2 s continuous ML anomaly; N only after valid ML Normal; no clear on OFF/error/web reset."
+  firmware_changed: false
+  bench_status: VERIFY_REQUIRED
+  remaining: "Actual stop/retry/reset, retry telemetry blackout, no command ACK, Git traceability."
+
+stall_retry_policy:
+  task_id: P0-008
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  configuration_status: OWNER_REQUESTED_BENCH_VERIFY_REQUIRED
+  stall_abs_rpm_below: 15
+  stall_current_ma_at_least: 1000
+  confirm_ms: 2000
+  startup_grace_ms: 1500
+  stopped_wait_ms: 2000
+  retry_run_ms: 1500
+  max_retries: 3
+  final_recovery_stable_ms: 500
+  retry_telemetry: "Q only bypasses startup filter; START unchanged."
+  evidence: engineering/P0-008-VERIFICATION.json
+  flash_configuration: "VERIFY_REQUIRED: existing linker 128K; Debug text+data 68572 B exceeds 64K; Release text+data 42108 B fits 64K."
+
+low_duty_reverse_audit:
+  task_id: P0-009
+  status: BLOCKED
+  pwm_arr: 3599
+  pwm_cycle_ticks: 3600
+  commanded_percent: [0, 75, 100]
+  drive_ticks: [0, 2700, 3600]
+  actual_in2_wiring: VERIFY_REQUIRED
+  low_duty_startup_threshold: VERIFY_REQUIRED
+  stationary_encoder_noise: VERIFY_REQUIRED
+  pb13_report: "Clarified: owner requests web ML ON/OFF, tracked as P0-010; physical PB13 unchanged."
+  flashed: false
+  evidence: engineering/P0-009-PWM-AUDIT.md
+
+web_ml_control:
+  task_id: P0-010
+  status: PARTIALLY_SUPERSEDED_BY_P0_011
+  permission: ml
+  protocol: "M<id> ML 0/1; ACK then STATE readback; mlctl=1 required"
+  pb13_retained: true
+  inference_scope: "Legacy 100% commanded/output forward only; bench acceptance remains open"
+  unsupported_pwm: ML_UNCALIBRATED
+  settling_seconds: 2
+  retry_transition_settling: false
+  model_threshold_artifacts_changed: false
+  python_tests: "43 PASS; 2 ARM modules SKIPPED (Unicorn absent)"
+  chrome_tests: "24 PASS; mocked monitor/auth including mobile"
+  builds: "Web and Release firmware PASS; Flash text+data 43416 B"
+  deployed: false
+  flashed: false
+  evidence: engineering/P0-010-WEB-ML.md
+
+forward_only_control:
+  task_id: P0-011
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  selected_pwm_percent: [0, 75, 100]
+  direction: cw
+  reverse_enabled: false
+  web_ml_control: false
+  ml_mode_source: PB13
+  protection_warning_reduction_retained: true
+  uncalibrated_75_percent_ml_state_retained: false
+  python_tests: "143 PASS; 2 ARM modules SKIPPED (Unicorn absent)"
+  chrome_tests: "23 PASS"
+  builds: "Web and Release firmware PASS; Flash text+data 43288 B"
+  deployed: false
+  flashed: false
+  evidence: engineering/P0-011-FORWARD-ONLY.md
+
+original_ml_results:
+  task_id: P0-012
+  status: VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT
+  inference_policy: "Original per-valid-sample model scoring when ML ON, independent of PWM"
+  pwm_abstention: false
+  settling_delay: false
+  model_and_threshold_changed: false
+  original_anomaly_confirmation_seconds: 2
+  anomaly_text: "Red table row and current conclusion in both themes"
+  python_tests: "143 PASS"
+  chrome_tests: "17 PASS"
+  web_build: PASS
+  firmware_changed: false
+  production_agent_restarted: false
+  evidence: engineering/P0-012-ORIGINAL-ML.md

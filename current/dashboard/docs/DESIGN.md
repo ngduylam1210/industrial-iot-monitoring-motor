@@ -1,5 +1,20 @@
 # Đặc tả thiết kế đã xác nhận
 
+Thiết kế hiện hành WEB-004 theo yêu cầu mới: dark solid charcoal/slate,
+không gradient/blur/glow, kể cả SVG motor; các nút dùng highlight và bóng
+cạnh cứng không blur, nhấn xuống 3 px, active/locked và focus rõ. Account
+Menu dùng dialog desktop/sheet mobile; thông tin người dùng, đổi mật khẩu,
+đăng xuất và truy cập quản trị được gom vào đó. Login/Admin dùng cùng theme.
+Các bảng màu kem, sáng/tối và thiết kế cũ phía dưới là hồ sơ trước thay đổi.
+
+WEB-002, 2026-12-14: màn hình mặc định hiện theo `ui-ux.jpg`, nền kem/xanh
+lá và bốn KPI phần cứng thực. Xem [thiết kế và vận hành mới](NEW_DASHBOARD.md).
+Đặc tả bên dưới giữ làm hồ sơ UI-001/mô phỏng trước đây.
+
+Bổ sung WEB-002 theo yêu cầu chủ dự án: nút nổi có gờ đáy và hành trình
+nhấn 3 px; trạng thái chọn lấy từ readback. Điều hướng desktop bên trái,
+điện thoại cố định đáy với bốn mục, vùng chạm tối thiểu 44 px và safe-area.
+
 ## Nguồn tham chiếu
 
 - Chính: `../../designs/templates/templates_design.png` — bố cục ghép khối, sidebar hẹp, nền than chì, khung sáng.
