@@ -24,6 +24,7 @@
 /* USER CODE BEGIN INCLUDE */
 #include "main.h"
 #include <string.h>
+#include <stdlib.h>
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,7 +97,7 @@ uint8_t UserTxBufferFS[APP_TX_DATA_SIZE];
 
 /* USER CODE BEGIN PRIVATE_VARIABLES */
 extern volatile uint8_t ai_alarm_flag;
-static char stream_command[6];
+static char stream_command[48];
 static uint8_t stream_command_length;
 static uint8_t stream_command_discard;
 /* USER CODE END PRIVATE_VARIABLES */
@@ -266,6 +267,26 @@ static int8_t CDC_Control_FS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
   */
 static void Handle_CDC_Command(const char *command)
 {
+  if (command[0] == 'M') {
+    char *end;
+    unsigned long id = strtoul(command + 1, &end, 10);
+    if (!id || id > 0x7FFFFFFFUL || *end != ' ') return;
+    const char *operation = end + 1;
+    uint8_t op = 0, value = 0;
+    if (strcmp(operation, "RUN") == 0) op = 1;
+    else if (strcmp(operation, "HALT") == 0) op = 2;
+    /* Recognize retired commands only so main returns a negative ACK. */
+    else if (strcmp(operation, "ML 0") == 0) { op = 5; value = 0; }
+    else if (strcmp(operation, "ML 1") == 0) { op = 5; value = 1; }
+    else if (strncmp(operation, "PWM ", 4) == 0) {
+      unsigned long duty = strtoul(operation + 4, &end, 10);
+      if (end == operation + 4 || *end || duty > 100) return;
+      op = 3; value = (uint8_t)duty;
+    } else if (strcmp(operation, "CW") == 0) { op = 4; value = 1; }
+    else if (strcmp(operation, "CCW") == 0) { op = 4; value = 0; }
+    if (op) Motor_Remote_Queue((uint32_t)id, op, value);
+    return;
+  }
   if (strcmp(command, "START") == 0 || strcmp(command, "S") == 0) {
     ml_state_stream_enabled = 0;
     data_logging_enabled = 1;
@@ -280,7 +301,7 @@ static void Handle_CDC_Command(const char *command)
     return;
   }
   switch (command[0]) {
-    case 'Q': /* Subscribe to telemetry and versioned status. */
+    case 'Q': Motor_Remote_Heartbeat(); /* Subscribe to telemetry and versioned status. */
       data_logging_enabled = 1;
       ml_state_stream_enabled = 1;
       break;

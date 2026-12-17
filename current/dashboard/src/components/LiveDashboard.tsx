@@ -1,3 +1,4 @@
+import { LiveMotorControl, WebLogin } from "./LiveMotorControl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
@@ -55,6 +56,11 @@ interface Sample {
 }
 
 interface LiveState {
+  control_supported?: boolean;
+  pwm?: number;
+  output_pwm?: number;
+  direction?: "cw" | "ccw";
+  retry_state?: number;
   connection: "Connected" | "Reconnecting" | "Disconnected";
   port: string | null;
   detail: string;
@@ -90,7 +96,7 @@ const qualityLabels: Record<string, string> = {
 
 const navItems = [
   { id: "dashboard", label: "Tổng quan", icon: LayoutDashboard },
-  { id: "control", label: "ML & PB13", icon: SlidersHorizontal },
+  { id: "control", label: "Điều khiển & ML", icon: SlidersHorizontal },
   { id: "charts", label: "Biểu đồ", icon: ChartNoAxesCombined },
   { id: "logs", label: "Nhật ký", icon: ListFilter },
 ] as const;
@@ -138,6 +144,7 @@ function LiveSparkline({ values, tone }: { values: number[]; tone: string }) {
 }
 
 export function LiveDashboard() {
+  const [loginRequired, setLoginRequired] = useState(false);
   const [data, setData] = useState<LiveState | null>(null);
   const [resetResult, setResetResult] = useState<"idle" | "waiting" | "ok" | "error">("idle");
   const [windowSamples, setWindowSamples] = useState<300 | 600>(300);
@@ -162,10 +169,16 @@ export function LiveDashboard() {
     async function poll() {
       const generation = requestGeneration.current;
       try {
-        const response = await fetch("/api/motor/live", { signal: request.signal });
+        const response = await fetch("/api/motor/live", {
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(2500)]),
+        });
+        if (response.status === 401) setLoginRequired(true);
         if (!response.ok) throw new Error("Agent unavailable");
         const snapshot: LiveState = await response.json();
-        if (!request.signal.aborted && generation === requestGeneration.current) setData(snapshot);
+        if (!request.signal.aborted && generation === requestGeneration.current) {
+          setData(snapshot);
+          setLoginRequired(false);
+        }
       } catch {
         if (!request.signal.aborted && generation === requestGeneration.current) setData(null);
       } finally {
@@ -188,7 +201,7 @@ export function LiveDashboard() {
         headers: { "X-Motor-Agent": "1" },
       });
       if (!response.ok) throw new Error("Reset failed");
-      setData(await response.json());
+      await response.json();
       setResetResult("ok");
     } catch {
       setResetResult("error");
@@ -332,6 +345,8 @@ export function LiveDashboard() {
     ];
     downloadFile(rows.join("\r\n"), `motor-live-${Date.now()}.csv`);
   };
+
+  if (loginRequired) return <WebLogin onLogin={() => setLoginRequired(false)} />;
 
   return (
     <TooltipProvider>
@@ -609,7 +624,8 @@ export function LiveDashboard() {
                 </div>
               </section>
 
-              <section id="control" className="panel control-panel" aria-labelledby="ml-panel-title">
+              <LiveMotorControl data={data} />
+              <section id="ml-control" className="panel control-panel" aria-labelledby="ml-panel-title">
                 <div className="panel-heading">
                   <div>
                     <span className="eyebrow">PHÁT HIỆN BẤT THƯỜNG</span>
@@ -679,7 +695,7 @@ export function LiveDashboard() {
                     <Activity size={18} />
                   </span>
                 </div>
-                <MotorDrawing running={Boolean(connected && data?.motor_running)} reverse={false} />
+                <MotorDrawing running={Boolean(connected && data?.motor_running)} reverse={data?.direction === "ccw"} />
                 <div className="status-list">
                   <div>
                     <span>Kết nối USB CDC</span>

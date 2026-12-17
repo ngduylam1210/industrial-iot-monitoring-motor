@@ -1,5 +1,72 @@
 # Hợp đồng API động cơ
 
+## P0-011 — Chỉ quay thuận, PWM 0% / 75% / 100%
+
+`POST /api/motor/command` chỉ nhận `run`, `halt` và `pwm` với giá trị nguyên
+0, 75 hoặc 100. Lệnh `direction` và `ml` bị từ chối HTTP 400 kể cả Admin;
+không đưa xuống USB. ML bật/tắt bằng PB13. Firmware trả ACK từ chối các lệnh
+CW/CCW/ML cũ, giới hạn mức PWM được chọn và không phát chiều nghịch.
+`ml_control_supported` luôn false; firmware mới quảng bá `mlctl=0`.
+RUN/PWM khác 0 bị khóa nếu readback từ firmware cũ không phải chiều thuận.
+PWM 0 dừng; chọn 75/100 khi đang dừng không tự RUN. Mức giảm công suất do
+bảo vệ quá tải vẫn độc lập với ba mức người dùng chọn.
+
+PB13 vẫn đổi cùng biến chế độ; OFF không xóa cờ AI, lỗi chốt hay chạy motor.
+P0-012 khôi phục chấm điểm gốc: khi ML ON, mẫu hợp lệ dùng model/ngưỡng
+đã đăng ký ở mọi mức PWM, không chặn theo PWM và không chờ ổn định. Kết quả
+`NORMAL`/`ANOMALY`; khi tắt là `ML_OFF`. ANOMALY hiển thị chữ đỏ trên web.
+Vẫn cần 2 giây bất thường liên tục để gửi A; đây là xác nhận cảnh báo gốc,
+không phải khoảng chờ ổn định đã bỏ. Không gửi N khi OFF/lỗi/mất dữ liệu.
+Log vẫn giữ cột PWM/output/direction; cột ml_reason cũ để trống tương thích.
+Model/ngưỡng không thay nên cảnh báo nhầm theo chế độ PWM vẫn có thể xảy ra.
+
+## WEB-003 — xác thực đóng và quyền trên từng lệnh
+
+API và giao diện đã thay mã chung bằng username/password, không có đăng ký.
+Xem [AUTHENTICATION.md](AUTHENTICATION.md) cho endpoint phiên/tài khoản,
+ma trận quyền, bootstrap Admin và thu hồi lệnh trước lúc ghi USB. Mọi
+API loopback cũng yêu cầu phiên; `MOTOR_WEB_TOKEN` không còn được dùng.
+`reset-alarm` trả `{ok:true}`, không trả snapshot để tránh lộ dữ liệu cho
+tài khoản chỉ có quyền reset. Mô tả cũ bên dưới giữ để đối chiếu giao thức.
+
+## WEB-002 — giao diện mới
+
+Màn hình mặc định dùng REST cùng origin của WEB-001, không dùng giao thức
+WebSocket đề xuất ở phần lịch sử phía dưới. Bộ đệm `/api/motor/live` hiện
+giữ 600 mẫu; reconnect xóa bộ đệm phiên cũ. Bốn KPI chỉ hiện khi kết nối
+và `quality=OK`. Tài liệu vận hành đầy đủ ở [NEW_DASHBOARD.md](NEW_DASHBOARD.md).
+
+## WEB-001 — điều khiển USB có ACK và web cùng origin
+
+Agent với `--web` phục vụ `dist` và API trên cùng cổng 8765, yêu cầu
+`MOTOR_WEB_TOKEN` ít nhất 20 ký tự. `POST /api/motor/login` nhận JSON
+`{"token":"..."}`, đặt cookie HttpOnly/SameSite=Strict; thêm `--secure-cookie`
+khi dùng HTTPS. API cần cookie đó và mọi POST cần `X-Motor-Agent: 1`.
+
+`POST /api/motor/command` nhận một trong các JSON:
+
+```json
+{"type":"pwm","value":75}
+{"type":"run"}
+{"type":"halt"}
+```
+
+Agent gửi `M<id> PWM 75\n`, `M<id> RUN\n` hoặc
+`M<id> HALT\n`. Firmware trả `@ACK id=<id> ok=0|1`. HTTP 200 có
+`accepted:true` chỉ sau ACK hợp lệ; 409 cho lệnh bị từ chối, 504 khi kết quả
+chưa xác định sau 3 giây. Không tự gửi lại. HALT ưu tiên hủy lệnh đang chờ.
+
+Bản tin `@STATE v=1 ... fault=<n>` được mở rộng tùy chọn bằng
+`pwm=<0..100> dir=<0|1> retry=<0..3> out=<0..100>`; dir=1 là thuận.
+CSV 5 trường giữ nguyên. API live bổ sung `control_supported`, `pwm`,
+`direction` (`cw`/`ccw`), `retry_state`, `output_pwm`. Chỉ cho phép điều khiển
+khi nhận bản tin mở rộng mới dưới 3,5 giây; firmware cũ tiếp tục giám sát.
+Agent phát Q mỗi giây; RUN từ xa dừng nếu firmware mất Q quá 3,5 giây.
+
+Giao thức WebSocket phía dưới vẫn là đề xuất riêng cho trang demo, không
+phải giao thức USB được bổ sung ở đây. Các đoạn mô tả agent chỉ có hai
+endpoint là baseline trước WEB-001. Xem [triển khai web](WEB_DEPLOYMENT.md).
+
 ## USB CDC trên màn hình chính
 
 Vite chuyển tiếp hai endpoint local sang motor agent ở `127.0.0.1:8765`.

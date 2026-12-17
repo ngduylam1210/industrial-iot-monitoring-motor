@@ -1,5 +1,51 @@
 # Motor INA219 — Trạm giám sát
 
+WEB-004: giao diện hiện dùng nền tối đồng màu, viền rõ và nút nổi cạnh
+cứng trên mọi màn hình. Nút **Tài khoản** mở menu thông tin/đổi mật khẩu/
+đăng xuất và lối vào quản trị Admin. Không có lựa chọn theme sáng, gradient,
+blur hoặc glow. Cấp/reset tài khoản buộc đổi mật khẩu tạm một lần; các lần
+tự đổi sau vẫn cần Admin hoặc quyền `change_password`.
+
+Hướng dẫn tổng hợp: [Đưa lên web và quản lý dữ liệu](../../HUONG_DAN_WEB_VA_DU_LIEU.md).
+Bao gồm tài khoản/quyền, CSV/log, vị trí dữ liệu và sao lưu/khôi phục.
+
+Để truy cập qua Internet: dừng agent local cũ, chạy
+`current/tools/start_web.ps1 -Internet` từ gốc repository rồi mở URL HTTPS
+được in ra. Xem [hướng dẫn Internet](docs/INTERNET.md). PC giữ USB vẫn phải
+chạy; URL Quick Tunnel là địa chỉ tạm, đổi khi chạy lại.
+
+Cập nhật theo yêu cầu chủ dự án: giao diện chỉ còn giám sát/điều khiển phần
+cứng và quản trị tài khoản. Đã bỏ banner giới thiệu lớn, thanh chọn nguồn,
+mô phỏng và Dashboard trước. `?demo=1`/`?legacy=1` không mở giao diện riêng
+nữa; những mô tả demo/legacy phía dưới là hồ sơ lịch sử.
+
+## Tài khoản Admin và phân quyền — WEB-003
+
+Mọi màn hình/API hiện bắt buộc đăng nhập; mã truy cập chung WEB-001 đã được
+thay bằng tài khoản riêng. Cài mới: **admin / MotorAdmin!2026**, phải đổi
+mật khẩu trước khi sử dụng. Chỉ Admin cấp tài khoản, khóa và reset mật khẩu;
+vào **Tài khoản → Quản lý tài khoản** để chỉnh quyền từng tính năng. Hướng dẫn hiện hành:
+[AUTHENTICATION.md](docs/AUTHENTICATION.md). Các đoạn mô tả mã truy cập chung
+bên dưới là lịch sử trước WEB-003 và không còn là quy trình đăng nhập.
+
+## Dashboard mới theo ui-ux.jpg — WEB-002
+
+Mở `/` để dùng giao diện mới nền tối đồng màu: bốn KPI thực, điều khiển có
+ACK, biểu đồ 30/60 giây, trạng thái bảo vệ/ML và nhật ký xuất CSV.
+Chỉ có màn hình phần cứng và Admin; không có route demo/legacy riêng.
+Các nút màn hình mới có mặt nổi 3D và phản hồi nhấn xuống; điện thoại có
+thanh điều hướng cố định đáy, vùng chạm từ 44 px và khoảng chừa vùng an toàn.
+Hướng dẫn hiện hành: [NEW_DASHBOARD.md](docs/NEW_DASHBOARD.md).
+Các phần mô tả UI-001 bên dưới là tính năng của màn hình mô phỏng cũ.
+
+## Truy cập từ web và điều khiển PWM/đảo chiều
+
+Đã bổ sung mã phục vụ giao diện cùng API, đăng nhập bằng mã truy cập và các
+nút PWM 0/25/50/75/100%, chạy/dừng, thuận/nghịch qua giao thức USB có ACK.
+Xem [hướng dẫn triển khai Internet/LAN](docs/WEB_DEPLOYMENT.md). Cần firmware
+mới; firmware cũ chỉ giám sát. Chưa xuất bản URL công khai hoặc kiểm chứng
+điều khiển trên bo thật. Phần hướng dẫn local bên dưới vẫn dùng để phát triển.
+
 Ứng dụng React + TypeScript để giám sát **STM32 qua motor agent trên PC**. Màn hình chính hiện bốn kênh INA219/encoder, trạng thái USB CDC và PB13, điểm Isolation Forest, ngưỡng và log. Mở `/?demo=1` để chạy màn hình mô phỏng của UI-001.
 
 ## Chạy ứng dụng
@@ -18,7 +64,10 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Mở `http://127.0.0.1:5173`. Vite chuyển tiếp API tới agent trên loopback
+Mở `http://127.0.0.1:18764/` để xem **phần cứng thật**; dùng thanh **Nguồn dữ liệu**
+để chuyển qua lại với mô phỏng (`/?demo=1`). Cổng riêng 18764 tránh nhầm với
+ứng dụng khác đang dùng 5173; nếu cổng bị chiếm, Vite báo lỗi thay vì tự đổi cổng.
+Vite chuyển tiếp API tới agent trên loopback
 `127.0.0.1:8765`. Nhấn PB12 để bật motor, chờ khoảng 2 giây để STM32 phát
 telemetry, rồi nhấn PB13 để đổi ML ON/OFF. Nút **Reset cảnh báo PC** chỉ xóa
 bộ đếm ML của agent. Dừng agent trước khi mở `collect_data.py` để cổng COM
@@ -100,3 +149,9 @@ Chỉ `src/store/motorStore.ts` chọn bộ chuyển tiếp. Các component khô
 ## Trạng thái bàn giao
 
 Xem [docs/VERIFICATION.md](docs/VERIFICATION.md) để phân biệt kiểm thử đã chạy với kịch bản mới chuẩn bị. Không coi việc có mã giao diện là bằng chứng phần cứng đã được nghiệm thu.
+# IoT Monitoring — cập nhật WEB-005
+
+URL production `/iot-monitoring/`, API `/api/*`; Vite dev cũng dùng base này.
+Chạy từ gốc: ` .\current\tools\start_web.ps1`; mở
+`http://127.0.0.1:8765/iot-monitoring/`. [Named Tunnel](docs/INTERNET.md),
+[Supabase và audit](docs/CLOUD_DATA.md). Không đặt key cloud trong frontend.

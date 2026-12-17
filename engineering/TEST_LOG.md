@@ -1,5 +1,69 @@
 # Verification Evidence Log
 
+DOC-001, 2026-12-15: biên soạn ba DOCX IoT 7/37/7 trang, bản chính đúng năm chương;
+Word chạy ẩn cập nhật mục lục và kết xuất PDF. Hai bìa trùng pixel với nguồn; SHA-256
+báo cáo gốc không đổi. Kiểm tra gói, caption, nguồn dẫn, bounds và field PASS; không
+đổi firmware/mạng, mở USB hoặc chạy motor. Chưa commit; xem DOC-001-VERIFICATION.md.
+
+WEB-004: dark solid không gradient/blur/glow, nút nổi toàn bộ và Account
+Menu responsive. TypeScript/Vite PASS, 34 kiểm thử Python PASS, toàn bộ
+29 kiểm thử Chrome PASS; sau bỏ bóng hover cũ, kiểm tra lại 5 menu/hover
+PASS. Giữ API/ACK/USB giả, policy mật khẩu tạm một lần và quyền tự đổi về
+sau. Không mở COM/đổi firmware. Chi tiết WEB-004-VERIFICATION.md.
+
+WEB-001/003 tài liệu vận hành theo yêu cầu chủ dự án: bổ sung
+`HUONG_DAN_WEB_VA_DU_LIEU.md`, liên kết từ README và các hướng dẫn Internet/
+Auth. Đối chiếu đường dẫn, schema CSV, giới hạn bộ đệm và chính sách quyền
+với mã nguồn hiện hành. Các lệnh sao lưu/khôi phục chỉ là ví dụ cho chủ dự
+án thực hiện; không dừng web, không copy/xóa dữ liệu hoặc đổi firmware.
+Kiểm tra 4 liên kết nội bộ trong bộ hướng dẫn: PASS, không có liên kết
+hỏng; state/backlog phân tích bằng PyYAML và diff-check: PASS.
+
+WEB-001 Internet, 2026-12-14: HTTPS Quick Tunnel thực đã khởi động; GET `/`
+200, auth/session và motor/live chưa đăng nhập 401. Chrome tải Login qua
+URL Internet PASS. Cloudflared 2026.12.0 kết nối sin24 HTTP/2; 5 kiểm thử
+gate Admin PASS, harness launcher và dừng PID PASS. Agent hiện chạy nền,
+không có STM32 CDC, không gửi lệnh chạy motor. Chi tiết WEB-001-VERIFICATION.md.
+
+WEB-003 quyền tự đổi mật khẩu: mặc định chỉ Admin; user cần Admin cấp
+`change_password`, chặn cả API và UI. Build PASS, 29 kiểm thử Python PASS,
+5 kiểm thử auth Chrome PASS. Kiểm tra cấp/thu hồi quyền, cờ tạm DB cũ,
+HTTP trực tiếp và đóng form khi thu hồi. Không mở COM hoặc đổi firmware.
+
+WEB-002 rút gọn theo yêu cầu chủ dự án: bỏ banner giới thiệu, thanh chọn
+nguồn, mô phỏng và Dashboard trước; giữ trạng thái kết nối gọn. Build PASS;
+22/22 kiểm thử Chrome hiện hành PASS, 29,9 giây. Bỏ kịch bản demo/chuyển
+nguồn tương ứng tính năng đã gỡ khỏi web. Không đổi firmware hoặc mở COM.
+
+WEB-003 sửa launcher PowerShell: người dùng gặp lỗi mã hóa sau build. Đã
+thêm BOM cho `start_web.ps1` và thực thi harness trên Windows PowerShell
+5.1.26100.10248: PASS thông báo tiếng Việt, luồng build/agent giả, tham số
+và khôi phục cwd. Không mở COM. Xem WEB-003-VERIFICATION.md.
+
+WEB-003, 2026-12-14: 28 kiểm thử Python agent/web/auth PASS; 34 kiểm thử
+Chrome PASS; 15 kiểm thử lõi mô phỏng PASS; TypeScript/Vite build PASS.
+Sau sửa race phản hồi phiên cũ, 4 kịch bản auth Chrome PASS. PowerShell
+phân tích script khởi động PASS. Không mở COM hoặc nạp firmware trong phiên.
+Xem [WEB-003-VERIFICATION.md](WEB-003-VERIFICATION.md).
+
+WEB-002 bổ sung nút 3D/mobile, 2026-12-14: build cuối PASS; toàn bộ 30
+kiểm thử Chrome PASS (48,0 giây), 15 kiểm thử lõi PASS. Kiểm tra nhấn giữ,
+readback ON/OFF, vùng chạm ≥ 44 px và nav đáy không che footer ở cảm ứng
+320×740, 390×844, 844×390. Lần đầu phát hiện CSS 41 px, đã sửa và kiểm tra
+lại đạt. Bằng chứng chi tiết: [WEB-002-VERIFICATION.md](WEB-002-VERIFICATION.md).
+Chưa nạp bo/mở COM hay kiểm tra Safari trên điện thoại thật.
+
+WEB-002, 2026-12-14: build production/TypeScript PASS; 23 kiểm thử Python
+agent/web PASS, 15 kiểm thử lõi dashboard PASS; toàn bộ 25 kiểm thử Chrome
+PASS. Sau tinh chỉnh CSS, 13 kiểm thử màn hình mới/chuyển nguồn PASS.
+Đã xem ảnh desktop 1440 và điện thoại 390 px. API trong kiểm thử trình duyệt
+là giả lập; không mở COM, không nạp firmware, không nghiệm thu bo thật.
+Chi tiết và các bước bàn thử: [WEB-002-VERIFICATION.md](WEB-002-VERIFICATION.md).
+
+WEB-002 kiểm tra cuối: 11 kiểm thử `monitor.spec.ts` PASS sau hoàn thiện
+CSV/nhật ký (gồm tải tệp, số RPM âm, một BOM); build production cuối PASS.
+PyYAML phân tích state/backlog PASS; diff-check phạm vi thay đổi PASS.
+
 | Date | Task ID | Test | Expected | Actual | Instrument/Method | Result | Evidence |
 |---|---|---|---|---|---|---|---|
 | 2026-10-13 | T-ENC-01 | Encoder TIM3 RPM readout | RPM > 0, delta pulse ~ 495 @ 150 RPM | Counter active, RPM verified on LCD | LCD + TIM3 CNT live inspect | PASS | Counter active, loose wire on PA6/PA7 resolved |
@@ -150,3 +214,152 @@ Các đoạn V5 cùng phiên nguồn và chưa có đánh giá realtime/phiên �
 - For motor tests: record supply voltage, duty, load condition and duration.
 - For sensor validation: record reference instrument and comparison error.
 - Never overwrite a failed result; add a new row with the corrective run.
+
+
+## P0-007 — PC ML A/N protection bridge, 2026-12-11
+
+- Owner approved connecting the confirmed dashboard ML alarm to firmware
+  protection. Acceptance is recorded in backlog.yaml. Static audit covered
+  motor_agent.py, realtime/realtime_inference.py, main.c Check_Protection,
+  Motor_Stop, Send_Data and CDC A/N parsing; firmware was not edited.
+- CONFIRMED_FROM_SOURCE: current stall conditions are RPM < 15 and current
+  >= 1000 mA, or AI A; grace 1500 ms, confirmation 1200 ms, wait 2000 ms,
+  retry evaluation 2000 ms, maximum 3 retries. Older backlog text with
+  950 mA / 20 RPM is historical and does not describe current source.
+- Agent sends A after continuous scored anomaly >= 2 s and reasserts on
+  confirmed samples; N only on valid scored Normal. ML OFF, errors, gaps,
+  reconnect subscription, web reset and shutdown never synthesize N.
+- Software verification command:
+  `python -B -m pytest -q -p no:cacheprovider current/STM32_Project/scripts/tests/test_motor_agent.py`.
+  Result: 10/10 PASS (including actual registered model loading, simulated
+  serial Q/A/A/N, 2 s boundary, repeated A, Normal recovery, PC reset,
+  model/sensor errors, gaps, OFF, reconnect and short writes).
+  One unrelated pytz utcfromtimestamp deprecation warning.
+- No firmware build claimed because firmware is unchanged. No real COM
+  opened, no motor run and no physical safety acceptance claimed.
+- Bench REQUIRED: restart updated agent; confirm installed CDC v1 firmware;
+  record PB13, samples, sent A, fault state and physical PWM stop timestamps.
+  Confirm no A before 2 s, firmware grace/confirmation, 2 s wait/3 retries,
+  Normal recovery N, persistent-fault locking and PB12 reset. Verify OFF,
+  unplug and web reset do not release a set AI flag. Observe cleared-load
+  retries: the 2 s telemetry blackout may prevent timely N (R-016).
+- Status VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT, not Done. Suggested commit:
+  `P0-007: forward confirmed PC ML alarms to STM32 protection`.
+
+
+## P0-008 — 2 s stall confirmation, three 1.5 s retries, 2026-12-11
+
+- Owner-requested policy implemented in main.c: |RPM| < 15 AND current >=
+  1000 mA for 2000 ms after existing 1500 ms startup grace. Transient recovery
+  resets the confirmation timer. Stop and wait 2000 ms; at most three retries
+  of 1500 ms each; third failure locks. Recovery needs RPM >= 15, current <
+  1000 mA and no AI A stable for the final 500 ms. LCD shows RETRY n/3 1.5s.
+- Sensor loss, >=1.3 A for 500 ms and undervoltage for 800 ms retain priority
+  over all retry transitions. No timing is a measured thermal safety limit.
+- Q monitor receives retry CSV immediately; START collectors still suppress
+  the first 2 s. Ordinary startup filtering and five-field CSV are preserved.
+- PASS: 19 tests execute extracted production Check_Protection, Safety_Reset
+  and Send_Data as ARM instructions with Unicorn 2.1.4 and HAL/CDC stubs.
+  Coverage: threshold boundaries/sign, transient recovery, grace, tick wrap,
+  exact wait/retry boundaries, all three failures, locked reset, 499/500 ms
+  final stability, AI Normal recovery, priority faults during normal/retry,
+  Q-only telemetry and stopped/critical telemetry guards. Motor_Stop is stubbed;
+  tests prove requests/state transitions, not DRV8871 output behavior.
+- Agent regression tests 10/10 PASS, including real registered model load.
+  Combined 29/29 PASS; one unrelated pytz deprecation warning.
+  Reproduce with test-only Unicorn available on PYTHONPATH:
+  `python -B -m pytest -q -p no:cacheprovider -p no:faulthandler current/STM32_Project/scripts/tests/test_stall_protection.py current/STM32_Project/scripts/tests/test_motor_agent.py`.
+- Full GNU Arm 14.3.1 builds use the 35 generated Debug source-list entries,
+  STM32F103xB/USE_HAL_DRIVER, Cortex-M3 Thumb soft-float, nano/nosys specs,
+  function/data sections, gc-sections, printf float and existing linker script.
+  Debug -O0: text 67724, data 848, bss 8496 B. Release -Os (existing Release
+  optimization): text 41260, data 848, bss 8488 B. Startup/vector symbols
+  checked. Both retain the pre-existing RWX LOAD-segment linker warning.
+- IMPORTANT P0 FINDING R-017: linker declares 128K while project identifies
+  C8. Debug text+data exceeds 64K; Release text+data is 42108 B and its HEX
+  addresses were checked within 0x08000000..0x0800FFFF. No assumption that
+  the board has 128K, and no linker capacity change made. Use Release artifact
+  for subsequent reviewed bench setup, not the oversized Debug image.
+- Initial test-harness linker/enum and build startup-enumeration failures were
+  fixed in verification tooling; see P0-008-VERIFICATION.json for hashes,
+  artifacts and limits. No source logic altered to satisfy a failing test.
+- BENCH REQUIRED: verify installed image and actual MCU Flash capacity;
+  record sensor/current/RPM and PWM timestamps for stall <2 s recovery,
+  continuous stall, each 2 s wait/1.5 s retry, recovery on retries 1/2/3,
+  persistent third failure, PB12 reset, Q Normal/N and higher-priority faults.
+  No flashing, COM access, real motor operation or hardware acceptance claimed.
+- Status VERIFIED_SOFTWARE_PENDING_BENCH_AND_GIT, not Done. Suggested commit:
+  `P0-008: confirm stall for 2s and evaluate three 1.5s retries`.
+# WEB-001 — 2026-12-12
+
+Owner-requested web hosting and PWM/direction controls implemented across
+dashboard, PC agent and USB firmware. 22 Python tests and 15 frontend core
+tests PASS; TypeScript PASS; full 35-source Release firmware build PASS.
+Frontend production build blocked by sandbox `spawn EPERM`; browser tests
+not run. Two ARM behavioral suites skipped because `unicorn` is unavailable.
+No firmware flashing, public URL or bench acceptance. Details and remaining
+gates: [WEB-001-VERIFICATION.md](WEB-001-VERIFICATION.md).
+# WEB-005 — 2026-12-14
+
+IoT Monitoring `/iot-monitoring/`, Named Tunnel, Supabase tùy chọn và audit.
+51 Python PASS, 2 ARM SKIP thiếu Unicorn; 15 core PASS; production build PASS;
+31 Chrome E2E PASS và 3 ca Login/mất mạng cuối PASS. PS 5.1 parser/BOM và harness
+launcher/cleanup PASS, không mở COM. Chi tiết engineering/WEB-005-VERIFICATION.md.
+Chưa chạy Named/Supabase thật, chưa bàn thử, không đóng P0 và chưa có commit Git.
+# WEB-006 — 2026-12-14
+
+Bỏ nhãn phụ header, thêm ThemeProvider và nút sáng/tối lưu qua reload.
+Production build PASS; 34 Chrome PASS; 4 ca theme cuối PASS (Login/Admin,
+320/390/1440 px, dialog và điều khiển offline). Không thay backend/firmware.
+Chi tiết WEB-006-VERIFICATION.md; chưa commit, không đóng P0.
+# WEB-007 — 2026-12-14
+
+Minh họa rotor quay lớn theo trạng thái STM32, có reverse và dấu nhận biết chiều.
+Build PASS; 22 Chrome liên quan PASS (34,6 giây), xem ảnh mobile sáng đạt.
+Không thay backend/firmware hoặc mở COM; các P0 vẫn mở. Xem WEB-007-VERIFICATION.md.
+# WEB-001 / WEB-005 — Chẩn đoán 502 gián đoạn ngày 2026-12-15
+
+- Chủ dự án báo URL Quick Tunnel trả 502 lúc 01:36:44 UTC (08:36:44 ICT).
+- Log `current/.local/web/tunnel-20261215-081050-138.log`: mất edge lúc 01:36:39 UTC, `connection with edge closed`; đăng ký lại thành công lúc 01:37:00 UTC. Trước đó có DNS timeout lúc 01:21:00 và TCP tới Cloudflare cổng 7844 timeout; kết nối lại lúc 01:23:53.
+- Kiểm tra sau sự cố: launcher PID 2832, cloudflared PID 9416 và Python PID 20388 còn chạy. GET local `/iot-monitoring/` HTTP 200; GET local `/api/auth/session` không có cookie HTTP 401 đúng xác thực; GET URL HTTPS do chủ dự án cung cấp HTTP 200.
+- Kết luận: có bằng chứng gián đoạn kết nối connector–Cloudflare trùng thời điểm 502; dịch vụ đã phục hồi tại thời điểm kiểm tra. Chưa xác định nguyên nhân gốc thuộc Wi-Fi/router/ISP/VPN hay Cloudflare; không có bằng chứng agent đã chết. HTTP 200 sau sự cố không chứng minh origin khỏe suốt lúc xảy ra lỗi.
+- Không restart tiến trình, thay cấu hình mạng, sửa firmware hoặc gửi lệnh motor. Không coi Named Tunnel là bảo đảm sửa lỗi đường truyền. Chưa xác minh độ ổn định dài hạn hoặc đóng gate phần cứng/Git.
+
+## P0-009 ? 2026-12-15, owner-reported motor fault
+
+Release build PASS (35 sources, Flash text+data 43264 B); 2 ARM test modules
+SKIPPED (Unicorn absent). Corrected duty scaling to ARR+1; no board flashed.
+No-motion/reverse/PB13 diagnosis BLOCKED pending actual IN2 wiring, installed
+image, stationary encoder evidence and owner clarification. Not Done.
+See [P0-009-PWM-AUDIT.md](P0-009-PWM-AUDIT.md).
+# P0-010 — Web ML and PWM false-alarm software verification, 2026-12-15
+
+43 Python PASS; 2 ARM modules SKIPPED (Unicorn absent). 24 Chrome monitor/auth
+tests PASS with mocked HTTP, including new ML ACK/readback/capability/permission
+and reduced-PWM abstention cases. Web/Release builds PASS; Flash text+data
+43416 B. Registered model/scaler/training hashes match. Reproduced owner sample
+score -0.0395618 < -0.0139606. No real bench measurement or flash performed.
+Retry recovery within the 1.5 s window has a dedicated PC regression check.
+See [P0-010-WEB-ML.md](P0-010-WEB-ML.md). Not Done; deployment/bench/Git pending.
+
+
+## P0-011 - Forward-only PWM 0/75/100, 2026-12-15
+
+143 Python PASS; 2 ARM modules SKIPPED (Unicorn absent); 23 Chrome monitor/auth
+PASS. Web build and Release firmware PASS (Flash text+data 43288 B). Retired
+ML/direction and 98 other integer PWM values are rejected before USB. No COM
+opened, firmware flash, production restart or bench acceptance. Existing
+physical protection and 75% ML abstention retained. Initial static-serving
+failure from concurrent dist rebuild cleared on sequential rerun; no production
+change to mask it. Evidence: engineering/P0-011-FORWARD-ONLY.md. Not Done.
+
+
+## P0-012 - Original ML display and red anomaly text, 2026-12-15
+
+143 Python agent/web/auth PASS; 17 Chrome monitor PASS; TypeScript/Vite build
+PASS. Immediate original scoring at 75% and PWM transitions verified; original
+confirmation/A-N, invalid-data handling and forward-only controls retained.
+Computed red text verified on anomaly table cells and current conclusion in
+both themes; Normal/OFF default colors retained. No firmware edits, real COM
+or production agent restart. Known 75% false-positive risk remains. Evidence:
+engineering/P0-012-ORIGINAL-ML.md. Live/bench and Git acceptance pending.

@@ -49,25 +49,6 @@ export function MotorDrawing({
         role="img"
         aria-label="Minh họa động cơ GA25-370 có encoder"
       >
-        <defs>
-          <linearGradient
-            id="motor-body"
-            x1="120"
-            y1="40"
-            x2="120"
-            y2="145"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="var(--motor-top)" />
-            <stop offset="0.48" stopColor="var(--motor-front)" />
-            <stop offset="1" stopColor="var(--motor-bottom)" />
-          </linearGradient>
-          <linearGradient id="motor-shaft">
-            <stop stopColor="var(--text-muted)" />
-            <stop offset="0.5" stopColor="var(--accent)" />
-            <stop offset="1" stopColor="var(--text-muted)" />
-          </linearGradient>
-        </defs>
         <ellipse
           cx="132"
           cy="149"
@@ -78,7 +59,7 @@ export function MotorDrawing({
         />
         <path
           d="M58 58L147 34L207 62V117L119 143L58 112Z"
-          fill="url(#motor-body)"
+          fill="var(--motor-front)"
           stroke="var(--motor-line)"
           strokeWidth="1.2"
         />
@@ -108,7 +89,7 @@ export function MotorDrawing({
         />
         <path
           d="M155 90L225 71C236 68 244 81 235 87L165 107Z"
-          fill="url(#motor-shaft)"
+          fill="var(--motor-top)"
           stroke="var(--motor-line)"
         />
         <ellipse

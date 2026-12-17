@@ -1,0 +1,39 @@
+{
+  "task": "P0-008",
+  "sources": 35,
+  "build_dir": "C:\\Users\\HP\\AppData\\Local\\Temp\\motor-p0-008-build-4_4vm3hv",
+  "artifacts": "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\dashboard\\.verification\\p0-008\\release",
+  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  41260\t    848\t   8488\t  50596\t   c5a4\tC:\\Users\\HP\\AppData\\Local\\Temp\\motor-p0-008-build-4_4vm3hv\\motor.elf\n",
+  "warnings": [
+    "C:/ST/STM32CubeIDE_2.2.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: warning: C:\\Users\\HP\\AppData\\Local\\Temp\\motor-p0-008-build-4_4vm3hv\\motor.elf has a LOAD segment with RWX permissions\n"
+  ],
+  "tests": "29 passed (19 ARM protection + 10 agent)",
+  "bench": "VERIFY_REQUIRED",
+  "debug_build": {
+    "task": "P0-008",
+    "sources": 35,
+    "build_dir": "C:\\Users\\HP\\AppData\\Local\\Temp\\motor-p0-008-build-zixzez1i",
+    "artifacts": "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\dashboard\\.verification\\p0-008",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  67724\t    848\t   8496\t  77068\t  12d0c\tC:\\Users\\HP\\AppData\\Local\\Temp\\motor-p0-008-build-zixzez1i\\motor.elf\n",
+    "warnings": [
+      "C:/ST/STM32CubeIDE_2.2.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: warning: C:\\Users\\HP\\AppData\\Local\\Temp\\motor-p0-008-build-zixzez1i\\motor.elf has a LOAD segment with RWX permissions\n"
+    ],
+    "tests": "29 passed (19 ARM protection + 10 agent)",
+    "bench": "VERIFY_REQUIRED"
+  },
+  "release_flash_end_exclusive": "0x800a484",
+  "source_hashes": {
+    "current\\STM32_Project\\motor\\Core\\Src\\main.c": "f6f3772b5ce0e3fd905d7782826f62196218a25982db57ce3561ab946f3cbee2",
+    "current\\STM32_Project\\scripts\\tests\\test_stall_protection.py": "eaec4042569335eb98589f3b4b53ae4d65a154a059814342ee8dd78ca04ab672"
+  },
+  "artifact_hashes": {
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\dashboard\\.verification\\p0-008\\release\\motor.elf": "c92628204f6a0e777fc75186980fd967d08500b6d8d2c1debbe9bc624b60a991",
+    "D:\\HK1_Nam5\\Du-an-cua-toi\\motor_INA219_roadmap\\embedded_motor_roadmap\\current\\dashboard\\.verification\\p0-008\\release\\motor.hex": "0a6b26260fb961aaa86cac92208b28e03df34c3468226db0e273ae2c3139ac2b"
+  },
+  "test_dependency": "unicorn 2.1.4 (test-only, installed in TEMP/motor-protection-testdeps)",
+  "initial_verification_failures": [
+    "Harness linker missing end; fixed test linker.",
+    "Harness assumed 32-bit enums; fixed reading ELF symbol sizes.",
+    "Build source enumeration initially omitted S_SRCS; corrected and verified Reset_Handler and vector symbols in full 35-source build."
+  ]
+}

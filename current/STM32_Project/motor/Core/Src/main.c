@@ -68,11 +68,11 @@
 
 /* PWM: 72MHz / ((0+1) * (3599+1)) = 20 kHz */
 
-#define PWM_PERIOD 3599   /* ARR = 3599 -> duty 0..3599 */
+#define PWM_PERIOD 3599   /* ARR; one PWM cycle contains ARR + 1 ticks */
 
-#define PWM_DUTY_100 3599 /* Duty 100% */
+#define PWM_DUTY_100 3600 /* CCR > ARR holds PWM1 continuously HIGH */
 
-#define PWM_DUTY_50 1799  /* Duty 50% */
+#define PWM_DUTY_50 1800  /* Exactly half of the 3600-tick cycle */
 
 #define PWM_DUTY_0 0      /* Duty 0% (dừng) */
 
@@ -124,22 +124,21 @@
 
  * Tải bình thường: 250 - 370 mA, RPM: 100 - 140.
 
- * Khi kẹt motor: Trục đứng yên (RPM < 15), dòng tăng cao (> 500 mA).
+ * Kẹt theo phép đo: |RPM| < 15 và dòng >= 1000 mA đồng thời.
 
- * Thời gian trễ 1.2s: Đủ ghi nhận mẫu thử nghiệm, tự ngắt an toàn trước khi
-
- * nóng cháy cuộn dây/DRV8871. */
+ * Owner policy: confirm continuous stall for 2 s; then rest 2 s and
+ * evaluate up to 3 retries of 1.5 s. Physical safety remains bench-required. */
 
 #define STALL_CURRENT_MA 1000.0f  /* Dòng kẹt trục tối thiểu (mA) */
 
 #define STALL_RPM_THRESHOLD 15.0f /* Vòng/phút kẹt tải (gần như đứng yên) */
 
-#define STALL_TIMEOUT_MS 1200
+#define STALL_TIMEOUT_MS 2000
 
 #define STARTUP_GRACE_MS 1500
 
 #define STALL_RETRY_DELAY_MS 2000
-#define STALL_RETRY_RUN_MS 2000
+#define STALL_RETRY_RUN_MS 1500
 #define STALL_MAX_RETRIES 3
 #define RETRY_STABLE_MS 500
 
@@ -375,44 +374,28 @@ void Safety_Reset(void);
 
  * @brief  Điều khiển motor qua DRV8871 (Sơ đồ: IN1 = PA0, IN2 = PA1)
 
- * @param  dir: 1 = quay thuận (IN2 = LOW), 0 = quay nghịch (IN2 = HIGH)
+ * @param  dir: 1 = quay thuận (IN2 = LOW); giá trị khác dừng motor
 
  * @param  duty: 0..PWM_PERIOD (tương ứng 0%..100%)
 
- * @note   DRV8871: IN1 = PWM (PA0 / TIM2_CH1), IN2 = GPIO (PA1)
+ * @note   DRV8871: IN1 = PWM (PA0 / TIM2_CH1), IN2 = motor_dir macro (PB0).
 
  *         - Thuận: IN1 = PWM, IN2 = LOW
 
- *         - Nghịch: IN1 = PWM, IN2 = HIGH
+ *         - Chỉ quay thuận; yêu cầu nghịch bị từ chối.
 
  */
 
+#include "motor_remote.inc"
+
 void Motor_Control(uint8_t dir, uint16_t duty) {
 
-  if (duty > PWM_PERIOD)
-
-    duty = PWM_PERIOD;
-
-
-
-  if (dir == 1) {
-
-    /* Quay thuận: IN1 = PWM, IN2 = LOW */
-
-    HAL_GPIO_WritePin(motor_dir_GPIO_Port, motor_dir_Pin, GPIO_PIN_RESET);
-
-    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, duty);
-
-  } else {
-
-    /* Quay nghịch: IN1 = PWM, IN2 = HIGH */
-
-    HAL_GPIO_WritePin(motor_dir_GPIO_Port, motor_dir_Pin, GPIO_PIN_SET);
-
-    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, duty);
-
-  }
-
+  if (duty > PWM_DUTY_100) duty = PWM_DUTY_100;
+  if (!duty) { Motor_Stop(); return; }
+  /* Forward only. Reject unexpected direction by coasting, never reverse. */
+  if (dir != 1) { Motor_Stop(); return; }
+  HAL_GPIO_WritePin(motor_dir_GPIO_Port, motor_dir_Pin, GPIO_PIN_RESET);
+  __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, duty);
 }
 
 
@@ -478,7 +461,7 @@ void Read_Encoder(void) {
   uint32_t dt_ms = now_tick - last_tick;
 
 
-
+++
   /* Bỏ qua nếu dt_ms = 0 để tránh chia 0 */
 
   if (dt_ms == 0)
@@ -695,9 +678,9 @@ void Check_Protection(void) {
   }
 
   if (stall_state == STALL_STATE_RETRYING) {
-    /* Danh gia do on dinh o CUOI lan thu 2 giay.
+    /* Danh gia do on dinh o CUOI lan thu 1.5 giay.
        AI can gui 'N' de xoa co 'A' truoc khi ket thuc thu. */
-    if (!stall_detected && current_mA < WARNING_CURRENT_A * 1000.0f &&
+    if (!stall_detected && current_mA < STALL_CURRENT_MA &&
         abs_rpm >= STALL_RPM_THRESHOLD) {
       if (retry_stable_tick == 0) retry_stable_tick = now;
     } else retry_stable_tick = 0;
@@ -940,7 +923,7 @@ void Update_LCD(void) {
 
     /* Đang thử chạy lại để đánh giá tình trạng kẹt */
 
-    snprintf(lcd_buf, sizeof(lcd_buf), "RETRY %u/3  2SEC", (unsigned)stall_retry_count);
+    snprintf(lcd_buf, sizeof(lcd_buf), "RETRY %u/3 1.5s", (unsigned)stall_retry_count);
 
   } else if (critical_flag) {
 
@@ -1019,6 +1002,8 @@ void Update_LCD(void) {
 static uint8_t Send_ML_State(void) {
   static uint32_t seq, last_sent;
   static uint8_t sent, last_ml, last_motor, last_fault;
+  static uint8_t last_pwm, last_dir, last_retry;
+  static uint16_t last_output;
   if (!ml_state_stream_enabled) {
     sent = 0;
     return 1;
@@ -1028,15 +1013,19 @@ static uint8_t Send_ML_State(void) {
   uint8_t running = motor_state != 0;
   uint8_t fault = (uint8_t)current_fault;
   if (sent && last_ml == ml_enable && last_motor == running && last_fault == fault &&
+      last_pwm == remote_pwm && last_dir == motor_dir && last_retry == (uint8_t)stall_state &&
+      last_output == motor_output_duty &&
       (uint32_t)(now - last_sent) < ML_STATE_HEARTBEAT_MS) {
     return 1;
   }
 
-  char message[80];
+  char message[160];
   int len = snprintf(message, sizeof(message),
-                     "@STATE v=1 seq=%lu ml=%u motor=%u fault=%u\r\n",
+                     "@STATE v=1 seq=%lu ml=%u motor=%u fault=%u pwm=%u dir=%u retry=%u out=%u mlctl=0\r\n",
                      (unsigned long)seq, (unsigned int)ml_enable,
-                     (unsigned int)running, (unsigned int)fault);
+                     (unsigned int)running, (unsigned int)fault, remote_pwm, motor_dir,
+                     (unsigned int)stall_state,
+                     (unsigned int)(running ? (uint32_t)motor_output_duty * 100U / PWM_DUTY_100 : 0));
   if (len > 0 && len < (int)sizeof(message) &&
       CDC_Transmit_FS((uint8_t *)message, (uint16_t)len) == USBD_OK) {
     seq++;
@@ -1045,6 +1034,10 @@ static uint8_t Send_ML_State(void) {
     last_ml = ml_enable;
     last_motor = running;
     last_fault = fault;
+    last_pwm = remote_pwm;
+    last_dir = motor_dir;
+    last_retry = (uint8_t)stall_state;
+    last_output = motor_output_duty;
     return 1;
   }
   /* Do not send this sample ahead of a pending mode change. */
@@ -1129,7 +1122,10 @@ void Send_Data(void) {
 
   /* 3. Bỏ qua 2 giây đầu khởi động để lọc bỏ dữ liệu quá độ không ổn định */
 
-  if (HAL_GetTick() - motor_start_tick < 2000) {
+  /* Q monitor needs retry samples to clear AI A within the 1.5 s window.
+     Legacy START collectors retain their startup filter. */
+  if (HAL_GetTick() - motor_start_tick < 2000 &&
+      !(ml_state_stream_enabled && stall_state == STALL_STATE_RETRYING)) {
 
     return;
 
@@ -1472,6 +1468,7 @@ int main(void)
 
      * ============================================ */
 
+    Motor_Remote_Poll();
     Read_Buttons();
 
 
@@ -1485,13 +1482,17 @@ int main(void)
     /* Mot state machine duy nhat: Check_Protection quan ly retry va lock. */
     if (critical_flag || stall_state == STALL_STATE_LOCKED ||
         stall_state == STALL_STATE_WAIT_RETRY || motor_state == 0) {
+      motor_output_duty = 0;
       Motor_Stop();
     } else if (stall_state == STALL_STATE_RETRYING) {
-      Motor_Control(motor_dir, PWM_DUTY_100);
+      motor_output_duty = (uint32_t)PWM_DUTY_100 * remote_pwm / 100U;
+      Motor_Control(motor_dir, motor_output_duty);
     } else if (warning_flag) {
-      Motor_Control(motor_dir, PWM_DUTY_50);
+      motor_output_duty = (uint32_t)PWM_DUTY_100 * (remote_pwm < 50 ? remote_pwm : 50) / 100U;
+      Motor_Control(motor_dir, motor_output_duty);
     } else {
-      Motor_Control(motor_dir, PWM_DUTY_100);
+      motor_output_duty = (uint32_t)PWM_DUTY_100 * remote_pwm / 100U;
+      Motor_Control(motor_dir, motor_output_duty);
     }
 
     /* ============================================
@@ -1504,6 +1505,7 @@ int main(void)
     uint32_t sample_wait_started = HAL_GetTick();
     while ((uint32_t)(HAL_GetTick() - sample_wait_started) < SAMPLE_PERIOD_MS) {
       Read_ML_Button();
+      Motor_Remote_Poll();
     }
 
 

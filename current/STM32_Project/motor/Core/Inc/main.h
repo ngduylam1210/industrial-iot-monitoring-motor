@@ -59,6 +59,8 @@ void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
 void Safety_Reset(void);
+void Motor_Remote_Queue(uint32_t id, uint8_t op, uint8_t value);
+void Motor_Remote_Heartbeat(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/

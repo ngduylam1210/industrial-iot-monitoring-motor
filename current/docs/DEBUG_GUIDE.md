@@ -189,3 +189,12 @@ if (HAL_GetTick() - last_telemetry_tick >= 100)
     }
 }
 ```
+
+## P0-009 ? current PWM audit, 2026-12-15
+
+Current source drives IN1 on PA0 and IN2 on PB0, not historical PA1 prose
+above. Verify wiring before changing pins. ARR=3599 means 3600 ticks: CCR
+900/1800/2700/3600 for forward 25/50/75/100%; reverse complements PA0.
+Small arithmetic correction is not proof that low-duty/reverse no-motion
+is fixed. PB13 toggles ML on the PC; default OFF. See
+[bench requirements](../../engineering/P0-009-PWM-AUDIT.md).

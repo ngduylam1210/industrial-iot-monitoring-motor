@@ -2,6 +2,30 @@
 
 Industrial Equipment Monitoring and Machine Learning-Based Anomaly Detection System.
 
+**Hướng dẫn vận hành:** [Đưa dashboard lên web và quản lý dữ liệu](HUONG_DAN_WEB_VA_DU_LIEU.md)
+— chạy/dừng HTTPS, quản lý tài khoản/quyền, tìm CSV, sao lưu và khôi phục.
+
+## Hình ảnh hệ thống
+
+### Phần cứng
+
+![Phần cứng hệ thống giám sát động cơ](hardware/hardware.png)
+
+### Màn hình đăng nhập
+
+![Màn hình đăng nhập dashboard](hardware/login.png)
+
+### Giao diện giám sát
+
+![Giao diện dashboard giám sát động cơ](hardware/interface.png)
+
+### Sơ đồ mạch và PCB
+
+Hai bản vẽ PDF có thể mở qua các liên kết sau:
+
+- [Sơ đồ nguyên lý — SCH_Anomaly.pdf](hardware/SCH_Anomaly.pdf)
+- [Bản vẽ PCB — PCB_Anomaly.pdf](hardware/PCB_Anomaly.pdf)
+
 ## Cấu trúc làm việc
 
 ```text
@@ -16,7 +40,7 @@ current/                         # Các nhánh mới nhất đang sử dụng
     models/                      # Model/scaler V4 và các lần huấn luyện lại
     reports/                     # Kết quả và registry hiện tại
     docs/
-  dashboard/                     # Dashboard mô phỏng đang phát triển
+  dashboard/                     # Dashboard phần cứng, tài khoản/quyền và truy cập HTTPS
   designs/                       # Ảnh tham chiếu dashboard
   docs/                          # Hướng dẫn kỹ thuật
   tools/                         # Công cụ đường dẫn và kiểm tra bố cục
